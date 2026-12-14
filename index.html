@@ -6,7 +6,7 @@
 <style>[hidden]{display:none!important} :root{color-scheme:light} body{margin:0} img{max-width:100%}</style>
 <title>Cripta dos Ecos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700;900&family=Almendra:wght@400;700&display=swap">
 <style>
 /* Layout: HUD em faixa no topo, palco 3D (câmera sobre o ombro, duelo no combate) no meio, painel de controles embaixo. Visual escuro e fixo. */
 :root{
@@ -213,9 +213,125 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
 @media (min-width:520px){ #cv{height:440px} }
 @media (max-width:420px){ .bars{grid-template-columns:1fr} h1{font-size:26px} }
 @media (prefers-reduced-motion:reduce){ .bar > i{transition:none} .pop{animation-duration:.01s; animation-fill-mode:none} }
+
+/* ===== Tema medieval mágico ===== */
+:root{
+  --bg:#0e0b12; --panel:#1a1421; --line:#6b5230; --ink:#f0e4c8; --muted:#a8997f; --accent:#e8bb5a;
+  --font-display:"Cinzel", "Cinzel Decorative", Georgia, "Times New Roman", serif;
+  --font-title:"Cinzel Decorative", "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body:"Almendra", "Palatino Linotype", Georgia, serif;
+  --c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='rotate%280 11 11%29'%3E%3Cpath d='M1 21V7q0-6 6-6h14' fill='none' stroke='%23e8bb5a' stroke-width='1.6'/%3E%3Cpath d='M5 18V9q0-4 4-4h9' fill='none' stroke='%238a6a2e' stroke-width='1'/%3E%3Cpath d='M1 1h5L1 6z' fill='%23e8bb5a'/%3E%3Ccircle cx='9' cy='9' r='1.6' fill='%23e8bb5a'/%3E%3C/g%3E%3C/svg%3E"); --c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='rotate%2890 11 11%29'%3E%3Cpath d='M1 21V7q0-6 6-6h14' fill='none' stroke='%23e8bb5a' stroke-width='1.6'/%3E%3Cpath d='M5 18V9q0-4 4-4h9' fill='none' stroke='%238a6a2e' stroke-width='1'/%3E%3Cpath d='M1 1h5L1 6z' fill='%23e8bb5a'/%3E%3Ccircle cx='9' cy='9' r='1.6' fill='%23e8bb5a'/%3E%3C/g%3E%3C/svg%3E"); --c3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28180 11 11%29'%3E%3Cpath d='M1 21V7q0-6 6-6h14' fill='none' stroke='%23e8bb5a' stroke-width='1.6'/%3E%3Cpath d='M5 18V9q0-4 4-4h9' fill='none' stroke='%238a6a2e' stroke-width='1'/%3E%3Cpath d='M1 1h5L1 6z' fill='%23e8bb5a'/%3E%3Ccircle cx='9' cy='9' r='1.6' fill='%23e8bb5a'/%3E%3C/g%3E%3C/svg%3E"); --c4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28270 11 11%29'%3E%3Cpath d='M1 21V7q0-6 6-6h14' fill='none' stroke='%23e8bb5a' stroke-width='1.6'/%3E%3Cpath d='M5 18V9q0-4 4-4h9' fill='none' stroke='%238a6a2e' stroke-width='1'/%3E%3Cpath d='M1 1h5L1 6z' fill='%23e8bb5a'/%3E%3Ccircle cx='9' cy='9' r='1.6' fill='%23e8bb5a'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{font-size:16px}
+h1,.panel h2,.shop h3,.mmbox h2,.mmbox h3{font-family:var(--font-title); letter-spacing:.05em}
+h1,.mmbox h2{background:linear-gradient(180deg,#fff0c0,#e8bb5a 55%,#a8741f); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 10px rgba(232,187,90,.35))}
+.mmbox h2{font-size:30px}
+.shop h3{color:#f4d27a; text-shadow:0 1px 0 #000, 0 0 10px rgba(232,187,90,.4)}
+.hud,.panel,.tell,.mmbox .mmkeys{background-color:var(--panel); background-image:var(--c1), var(--c2), var(--c3), var(--c4), linear-gradient(180deg, rgba(255,225,160,.05), rgba(0,0,0,.18)); background-repeat:no-repeat; background-size:22px 22px, 22px 22px, 22px 22px, 22px 22px, 100% 100%; background-position:3px 3px, right 3px top 3px, right 3px bottom 3px, left 3px bottom 3px, 0 0; border:2px solid var(--line); border-radius:8px; box-shadow:inset 0 0 0 1px #000, inset 0 0 22px rgba(0,0,0,.55), 0 0 0 1px #000}
+.stage{border:2px solid var(--line); border-radius:8px; box-shadow:inset 0 0 0 1px #000, 0 0 0 1px #000, 0 0 26px rgba(232,187,90,.10)}
+button{font-family:var(--font-display); letter-spacing:.02em; border:1px solid var(--line); background:linear-gradient(180deg,#2e2334,#181220); box-shadow:inset 0 1px 0 rgba(255,225,160,.14), inset 0 0 0 1px rgba(0,0,0,.55)}
+button:hover:not(:disabled){border-color:var(--accent); box-shadow:inset 0 1px 0 rgba(255,225,160,.2), inset 0 0 0 1px rgba(0,0,0,.55), 0 0 10px rgba(232,187,90,.35)}
+button .d,button .sd,.so .sd,.shop .so .sn small,.classes button .stats{font-family:var(--font-body)}
+button .t{font-family:var(--font-title); letter-spacing:.04em}
+.primary{background:linear-gradient(180deg,#f2cf7a,#c4912f); color:#20140a; border-color:#f6dc92; text-shadow:0 1px 0 rgba(255,240,200,.5)}
+.mmbox button.mb{font-family:var(--font-title); letter-spacing:.06em; font-size:15px; border:2px solid var(--line); background:linear-gradient(180deg,#33263a,#1a1222)}
+.mmbox button.mb:hover:not(:disabled){border-color:var(--accent); box-shadow:0 0 14px rgba(232,187,90,.4)}
+.mmenu{background:radial-gradient(ellipse at center, rgba(20,12,28,.55), rgba(6,4,10,.93))}
+.skbar button.sk{border:2px solid #9a762f; background:linear-gradient(160deg,#352742,#16101e); box-shadow:inset 0 0 0 1px #000, inset 0 0 10px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.6)}
+.skbar button.sk:hover:not(:disabled){border-color:#ffe08a; box-shadow:inset 0 0 0 1px #000, 0 0 12px rgba(255,224,138,.55)}
+.skbar button.sk.off{border-color:#3d3346}
+.pcard .hpbar,.bar{border:1px solid #9a762f; box-shadow:inset 0 0 0 1px #000}
+.pcard .pcn{font-size:16px; color:#f4d27a}
+.pcard .pst{font-size:12px; font-family:var(--font-body)}
+.pcard .pbag{border:1px solid #9a762f}
+.msgs{font-size:15px}
+.tell{border-left:4px solid var(--accent)}
+.tell .k{font-family:var(--font-display)}
+.mm{border:2px solid #9a762f; box-shadow:0 0 0 1px #000, 0 2px 8px rgba(0,0,0,.6); pointer-events:auto; cursor:zoom-in}
+.mm.big{width:min(270px,78%); height:min(270px,78vw); cursor:zoom-out; z-index:6}
+/* tela cheia: interface e mapa maiores */
+.fs .pcard{transform:scale(1.3); transform-origin:top left}
+.fs .skbar{transform:scale(1.3); transform-origin:bottom center}
+.fs .foes{transform:scale(1.25); transform-origin:top right}
+.fs .mm{width:170px; height:170px}
+.fs .mm.big{width:min(54vh,520px); height:min(54vh,520px)}
+.fs .sktip{font-size:15px}
+.fs .hasbar .turnlab{bottom:112px}
+.fs .xpbar{bottom:88px; width:min(370px,88%); height:17px}
+.fs .xpbar > span{font-size:12px}
+.xpbar{border-color:#9a762f}
+
+.sktip{white-space:normal; width:max-content; max-width:min(300px,86%); text-align:left; line-height:1.35; padding:6px 10px; border:2px solid #9a762f; box-shadow:0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.7); z-index:8}
+.sktip b{display:block; color:#f4d27a; font-family:var(--font-display); font-size:14px; margin-bottom:2px}
+.sktip span{display:block; font-size:13px}
+.sktip em{display:block; color:#ffb27a; font-style:normal; font-size:12px; margin-top:3px}
+.skbar button.sk{touch-action:manipulation; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none}
+#ohp{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2}
+.ohp{position:absolute; left:0; top:0; width:84px; text-align:center; will-change:transform}
+.ohp .on{display:block; font-family:var(--font-display); font-size:11px; line-height:1.2; color:#fff; text-shadow:0 1px 0 #000, 0 0 3px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px}
+.ohp .ob{height:8px; border:1px solid #9a762f; background:rgba(10,6,14,.85); border-radius:2px; overflow:hidden; box-shadow:0 0 0 1px #000}
+.ohp .ob > i{display:block; height:100%; width:100%; background:linear-gradient(180deg,#ee7a63,#b0332a)}
+.ohp.sel .on{color:#ffe08a}
+.ohp.sel .ob{border-color:#ffe08a}
+.ohp.prot{opacity:.55}
+.fs .ohp{width:108px}
+.fs .ohp .on{font-size:13px}
+.fs .ohp .ob{height:10px}
+
+.rwd{position:absolute; left:50%; top:6px; transform:translateX(-50%); z-index:29; width:min(360px,92%); max-height:calc(100% - 12px); overflow-y:auto; display:grid; gap:4px; padding:9px 12px; background-color:var(--panel); background-image:var(--c1), var(--c2), var(--c3), var(--c4), linear-gradient(180deg, rgba(255,225,160,.06), rgba(0,0,0,.2)); background-repeat:no-repeat; background-size:22px 22px, 22px 22px, 22px 22px, 22px 22px, 100% 100%; background-position:3px 3px, right 3px top 3px, right 3px bottom 3px, left 3px bottom 3px, 0 0; border:2px solid var(--line); border-radius:8px; box-shadow:inset 0 0 0 1px #000, 0 0 0 1px #000, 0 8px 28px rgba(0,0,0,.7); animation:rwin .35s ease-out}
+@keyframes rwin{from{opacity:0; transform:translate(-50%,-10px)} to{opacity:1; transform:translate(-50%,0)}}
+.rwd h3{margin:0; text-align:center; font-family:var(--font-title); font-size:19px; letter-spacing:.06em; color:#f4d27a; text-shadow:0 1px 0 #000, 0 0 12px rgba(232,187,90,.45)}
+.rwd .rws{text-align:center; font-size:13px; color:var(--muted)}
+.rwd .rr{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:3px 8px; border-top:1px solid rgba(154,118,47,.35); font-size:14px}
+.rwd .rr .rk{font-family:var(--font-display); font-size:13px; letter-spacing:.04em; color:var(--ink)}
+.rwd .rr .rv{font-weight:700; font-variant-numeric:tabular-nums; text-align:right}
+.rwd .rr.xp .rv{color:#7ec8ff}
+.rwd .rr.gold .rv{color:#ffd36a}
+.rwd .rr.item .rv{color:#9be08f}
+.rwd .rr.none .rv{color:var(--muted); font-weight:400}
+.rwd .rwn{font-size:13px; color:#ffb27a; text-align:center; line-height:1.35}
+.rwd .rwb{justify-self:center; text-align:center; min-height:0; padding:5px 22px; font-size:14px}
+.fs .rwd{width:min(440px,92%); font-size:1.12em}
+
+.ecoPr{position:absolute; left:50%; bottom:92px; transform:translateX(-50%); z-index:12; padding:7px 16px; font-family:var(--font-display); font-size:14px; letter-spacing:.03em; background:rgba(27,35,43,.94); color:#f4d27a; border:2px solid #9a762f; border-radius:8px; cursor:pointer; box-shadow:0 0 0 1px #000, 0 0 14px rgba(190,150,255,.5); animation:ecop 1.6s ease-in-out infinite; touch-action:manipulation}
+@keyframes ecop{0%,100%{box-shadow:0 0 0 1px #000, 0 0 8px rgba(190,150,255,.35)} 50%{box-shadow:0 0 0 1px #000, 0 0 20px rgba(190,150,255,.8)}}
+.fs .ecoPr{font-size:17px; bottom:120px}
+.eco{z-index:31; gap:5px}
+.eco .ecoS{text-align:center; font-size:13px; min-height:32px; line-height:1.3; color:var(--ink)}
+.eco .ecp{display:flex; gap:7px; justify-content:center; min-height:14px}
+.eco .ecp i{width:13px; height:13px; border-radius:50%; border:2px solid #9a762f; background:rgba(0,0,0,.4)}
+.eco .ecp i.ok{background:#9be08f; border-color:#9be08f}
+.eco .ecc{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.eco .ecc button{min-height:54px; padding:2px 0; border-radius:8px; border:2px solid rgba(0,0,0,.6); color:#fff; font-size:24px; line-height:1; text-shadow:0 1px 2px #000; cursor:pointer; position:relative; touch-action:manipulation; transition:transform .08s, filter .08s, box-shadow .08s}
+.eco .ecc button{display:flex; flex-direction:column; align-items:center; justify-content:center}
+.eco .ecc button small{display:block; font-size:11px; opacity:.85; margin-top:3px}
+.eco .ecc button[data-n="0"]{background:#2f7fd0}
+.eco .ecc button[data-n="1"]{background:#2f9a4a}
+.eco .ecc button[data-n="2"]{background:#c23a3a}
+.eco .ecc button[data-n="3"]{background:#c79a1e}
+.eco .ecc button:disabled{opacity:.6; cursor:default}
+.eco .ecc button.on{opacity:1; filter:brightness(1.7); transform:scale(1.08); box-shadow:0 0 18px 2px rgba(255,255,255,.7)}
+.eco .ecoH{text-align:center; font-size:13px; color:#ffb27a; min-height:0}
+.eco .ecb{display:flex; gap:8px; justify-content:center}
+.fs .eco{width:min(480px,92%); font-size:1.1em}
+
+.woodCnt{position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:14; padding:6px 16px; font-family:var(--font-display); font-size:15px; letter-spacing:.04em; color:#ffe08a; background:rgba(27,35,43,.94); border:2px solid #9a762f; border-radius:8px; box-shadow:0 0 0 1px #000, 0 0 14px rgba(255,200,90,.4); pointer-events:none; white-space:nowrap; animation:woodin .25s ease-out}
+@keyframes woodin{from{opacity:0; transform:translate(-50%,-8px)} to{opacity:1; transform:translate(-50%,0)}}
+.fs .woodCnt{font-size:19px; top:16px}
+.ecoPr:disabled{opacity:.82; cursor:default; animation:none; filter:grayscale(.35)}
+
+#runeP{width:min(560px,94%); gap:5px; padding:10px 16px}
+#runeP h3{font-size:1.35em; margin:0}
+.rnLead{font-size:1.2em; text-align:center; line-height:1.3; color:#f4e6c0}
+.rnSteps{margin:0; padding:0 0 0 1.3em; font-size:1.08em; line-height:1.35; display:grid; gap:3px; color:#eadfc6}
+.rnSteps b{color:#ffd36a}
+.fs #runeP{width:min(680px,94%)} .fs #runeP .rnLead{font-size:1.4em} .fs #runeP .rnSteps{font-size:1.25em}
+.runeSeq{display:flex; gap:18px; justify-content:center; padding:4px 0; font-size:50px; line-height:1}
+.runeSeq span{display:flex; flex-direction:column; align-items:center; font-family:var(--font-display); text-shadow:0 0 8px currentColor}
+.runeSeq small{font-size:19px; font-weight:700; color:#d8c9a0; text-shadow:none}
+#dk{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; opacity:0; transition:opacity .3s}
+.fs #flameHud{top:70px!important}
 </style>
-</head>
-<body>
 
 <div class="wrap">
   <div>
@@ -280,6 +396,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       <div class="shsub">Poções de essência (efeito até o fim do jogo, máx. 2 ativas)</div>
       <div class="shown" id="shAct"></div>
       <div class="shlist" id="shEssList"></div>
+      <div class="shsub">Vender essências (7 de ouro cada)</div>
+      <div class="shlist" id="shSellList"></div>
       <div class="shsub">Pedras de reviver (raras: estoque limitado, usadas ao morrer)</div>
       <div class="shown" id="shStone"></div>
       <div class="shlist" id="shStoneList"></div>
@@ -314,7 +432,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
         <button type="button" class="mb" id="mmFs">Tela cheia</button>
         <div class="mmkeys">
           <div><b>W A S D</b> ou setas: andar e girar &nbsp; <b>Q E</b>: passo lateral &nbsp; <b>Shift</b>: correr</div>
-          <div><b>Mouse</b>: arraste a cena para girar a câmera</div>
+          <div><b>Mouse</b>: arraste a cena para girar a câmera &nbsp; <b>N</b> ou clique no mapa: ampliar o mapa</div>
+          <div><b>Toque</b>: metade esquerda da tela = analógico invisível para andar; metade direita = girar a câmera</div>
           <div><b>1 a 6</b>: habilidades no combate &nbsp; <b>5</b>: poção &nbsp; <b>T</b>: trocar alvo</div>
           <div><b>M</b>: mochila &nbsp; <b>P</b>/<b>O</b>: poção / super poção &nbsp; <b>F</b>: tela cheia &nbsp; <b>Esc</b>: fechar loja</div>
         </div>
@@ -322,6 +441,39 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       </div>
     </div>
     <button type="button" class="fsb" id="fsBtn" title="Tela cheia (tecla F)" hidden>⛶ Tela cheia (F)</button>
+    <div id="ohp" hidden></div>
+    <canvas id="dk" hidden></canvas>
+    <div class="woodCnt" id="flameHud" hidden style="top:58px"></div>
+    <div class="woodCnt" id="woodCnt" hidden></div>
+    <button type="button" class="ecoPr" id="brPrompt" hidden>Construir a ponte (Enter)</button>
+    <button type="button" class="ecoPr" id="rnPrompt" hidden>Tocar a runa (Enter)</button>
+    <div class="rwd eco" id="runeP" hidden>
+      <h3>Tábua das Runas</h3>
+      <div class="rnLead" id="runeLead">Toque as 4 runas do mapa nesta ordem:</div>
+      <div class="runeSeq" id="runeSeq"></div>
+      <ol class="rnSteps" id="runeSteps">
+        <li>Ache as <b>4 runas</b> pelas Terras Cinzentas (veja o minimapa).</li>
+        <li>Perto de uma runa, aperte <b>Enter</b> (ou toque no botão).</li>
+        <li>Acenda na <b>ordem acima</b>: 1, 2, 3, 4. Errou? <b>Todas se apagam</b>.</li>
+      </ol>
+      <div class="ecb"><button type="button" class="rwb" id="runeX">Fechar (Esc)</button></div>
+    </div>
+    <button type="button" class="ecoPr" id="ecoPrompt" hidden>✦ Ouvir a Estátua do Eco (Enter)</button>
+    <div class="rwd eco" id="eco" hidden>
+      <h3>Estátua do Eco</h3>
+      <div class="rws" id="ecoR">Rodada 1 de 3 · 3 sons</div>
+      <div class="ecoS" id="ecoS"></div>
+      <div class="ecp" id="ecoP"></div>
+      <div class="ecc" id="ecoC">
+        <button type="button" data-n="0" disabled aria-label="Cristal azul"><span>◆</span><small>1</small></button>
+        <button type="button" data-n="1" disabled aria-label="Cristal verde"><span>▲</span><small>2</small></button>
+        <button type="button" data-n="2" disabled aria-label="Cristal vermelho"><span>●</span><small>3</small></button>
+        <button type="button" data-n="3" disabled aria-label="Cristal dourado"><span>★</span><small>4</small></button>
+      </div>
+      <div class="ecoH" id="ecoH"></div>
+      <div class="ecb"><button type="button" class="rwb" id="ecoAgain">Ouvir de novo (R)</button><button type="button" class="rwb" id="ecoX">Sair (Esc)</button></div>
+    </div>
+    <div class="rwd" id="rwd" hidden><h3 id="rwT">Vitória!</h3><div class="rws" id="rwS"></div><div class="rwl" id="rwL"></div><div class="rwn" id="rwN"></div><button type="button" class="rwb" id="rwOk">Continuar</button></div>
     <div class="skbar" id="skbar" hidden></div>
     <div class="sktip" id="skTip" hidden></div>
     <div class="turnlab" id="turnLab" hidden></div>
@@ -405,7 +557,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   /* ---------- constantes e dados ---------- */
-  var T = 2.5, N = 80, HT = [-0.7, 0.5, 1.9, 3.3];
+  var T = 2.5, N = 92, HT = [-0.7, 0.5, 1.9, 3.3];
+  mmc.width = mmc.height = N * 2;
   var PAL = [
     ["#2f5873", "#4b7d58", "#668c52", "#8a8576"],
     ["#2c3a52", "#596074", "#6c6a7a", "#8a8594"],
@@ -420,7 +573,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     evilmage:{hp:160, atk:16, def:1, xp:52}, imp:{hp:200, atk:15, def:4, xp:56}, fox:{hp:220, atk:16, def:4, xp:58}
   };
   var BIGKEYS = ["slime", "goblin", "skeleton", "evilmage", "imp", "fox"];
-  var ORAD = {tree:1.35, rock:1.5, dtree:1.2, tomb:1.3, pillar:1.4, ctree:1.2, brock:1.6};
+  var ORAD = {tree:1.35, rock:1.5, dtree:1.2, tomb:1.3, pillar:1.4, ctree:1.2, brock:1.6, twall:1.45, tgate:1.45, tstat:1.3, tthr:1.2, gwall:1.45, ggate:1.45, gtomb:1.6, owall:1.45, ogate:1.45, cwall:1.45, cgate:1.45};
+  var TEMPLE_OBJ = {twall:1, tgate:1, tstat:1, tthr:1, gwall:1, ggate:1, gtomb:1, owall:1, ogate:1, cwall:1, cgate:1};
   var ETYPES = {
     slime:    {name:"Gosma",           lvl:1, hp:34,  atk:3, def:0, xp:8,  spd:1.8, ar:9,  cr:1.7, pas:["para"]},
     goblin:   {name:"Goblin",          lvl:1, hp:46,  atk:5, def:1, xp:10, spd:3.1, ar:12, cr:1.7, pas:["poison"]},
@@ -428,8 +582,10 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     evilmage: {name:"Mago do Mal",     lvl:3, hp:60,  atk:8, def:0, xp:20, spd:2.3, ar:13, cr:1.8, pas:["empower"]},
     imp:      {name:"Diabrete",        lvl:5, hp:96,  atk:10, def:2, xp:30, spd:3.0, ar:12, cr:1.6, pas:["reset"]},
     fox:      {name:"Raposa",          lvl:5, hp:110, atk:11, def:2, xp:34, spd:3.2, ar:12, cr:1.7, pas:["fox"]},
-    ogre:     {name:"Ogro das Cinzas", lvl:8, hp:420, atk:15, def:4, xp:0,  spd:2.4, ar:13, cr:2.6, boss:true, mid:true, pas:["poison", "para", "dodge", "empower", "reset", "double"]},
-    necro:    {name:"Necromante Demoníaco", lvl:11, hp:680, atk:17, def:5, xp:0,  spd:2.2, ar:14, cr:2.9, boss:true, final:true, pas:[]}
+    kgob:     {name:"Rei Goblin",      lvl:5, hp:345, atk:11, def:3, xp:0,  spd:2.9, ar:12, cr:2.4, boss:true, mid:true, coin:12, up:"fire", pas:["poison", "empower"]},
+    kskel:    {name:"Cavaleiro Ossudo", lvl:6, hp:465, atk:13, def:4, xp:0,  spd:2.6, ar:12, cr:2.5, boss:true, mid:true, coin:16, up:"ward", pas:["dodge", "empower"]},
+    ogre:     {name:"Ogro das Cinzas", lvl:7, hp:630, atk:15, def:4, xp:0,  spd:2.4, ar:13, cr:2.6, boss:true, mid:true, coin:20, up:"storm", pas:["poison", "para", "dodge", "empower", "reset", "double"]},
+    necro:    {name:"Necromante Demoníaco", lvl:11, hp:1020, atk:17, def:5, xp:0,  spd:2.2, ar:14, cr:2.9, boss:true, final:true, pas:[]}
   };
   var CLASSES = {
     guerreiro:{name:"Guerreiro", hp:60, atk:9,  def:3, color:"#c9774a", skill:"Escudo Leal"},
@@ -634,6 +790,57 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var sl = w.lv[st.y][st.x], bl = w.lv[bs.y][bs.x];
     area(st, 2, function(fx, fy){ w.lv[fy][fx] = sl; });
     area(bs, 3, function(fx, fy){ w.lv[fy][fx] = bl; });
+    var tp = null;
+    (function(){
+      var ax0 = bs.x - st.x, ay0 = bs.y - st.y;
+      var tcx = clamp(Math.round(st.x + ax0 * 0.16) - 6, 12, N - 13), tcy = clamp(Math.round(st.y + ay0 * 0.16) + 6, 10, N - 17);
+      var tl = clamp(w.lv[tcy][tcx], 1, 2);
+      tp = {cx:tcx, cy:tcy, tl:tl};
+      for (var yy = tcy - 9; yy <= tcy + 14; yy++) for (var xx = tcx - 11; xx <= tcx + 11; xx++){
+        if (xx < 1 || yy < 1 || xx >= N - 1 || yy >= N - 1) continue;
+        var dxo = Math.max(0, Math.abs(xx - tcx) - 8), dyo = yy < tcy - 6 ? tcy - 6 - yy : yy > tcy + 11 ? yy - tcy - 11 : 0, dd = Math.max(dxo, dyo);
+        if (dd <= 1) w.lv[yy][xx] = tl;
+        else if (dd <= 3) w.lv[yy][xx] = Math.max(1, clamp(w.lv[yy][xx], tl - 1, tl + 1));
+      }
+    })();
+    var gv = null;
+    (function(){
+      var ax1 = bs.x - st.x, ay1 = bs.y - st.y;
+      var gcx = clamp(Math.round(st.x + ax1 * 0.36) + 7, 15, N - 16), gcy = clamp(Math.round(st.y + ay1 * 0.36) - 7, 15, N - 14);
+      var gtl = clamp(w.lv[gcy][gcx], 1, 2);
+      gv = {cx:gcx, cy:gcy, tl:gtl};
+      for (var yy = gcy - 12; yy <= gcy + 12; yy++) for (var xx = gcx - 13; xx <= gcx + 13; xx++){
+        if (xx < 1 || yy < 1 || xx >= N - 1 || yy >= N - 1) continue;
+        var dxo = Math.max(0, Math.abs(xx - gcx) - 6), dyo = Math.max(0, Math.abs(yy - gcy) - 5), dd = Math.max(dxo, dyo);
+        if (dd <= 1 || dd === 4) w.lv[yy][xx] = gtl;
+        else if (dd === 2 || dd === 3) w.lv[yy][xx] = 0;
+        else if (dd <= 6) w.lv[yy][xx] = Math.max(1, clamp(w.lv[yy][xx], gtl - 1, gtl + 1));
+      }
+    })();
+    var sh = null;
+    (function(){
+      var ax1 = bs.x - st.x, ay1 = bs.y - st.y;
+      var scx = clamp(Math.round(st.x + ax1 * 0.6) - 7, 14, N - 15), scy = clamp(Math.round(st.y + ay1 * 0.6) + 7, 16, N - 13);
+      var stl = clamp(w.lv[scy][scx], 1, 2);
+      sh = {cx:scx, cy:scy, tl:stl};
+      for (var yy = scy - 10; yy <= scy + 10; yy++) for (var xx = scx - 11; xx <= scx + 11; xx++){
+        if (xx < 1 || yy < 1 || xx >= N - 1 || yy >= N - 1) continue;
+        var dxo = Math.max(0, Math.abs(xx - scx) - 4), dyo = Math.max(0, Math.abs(yy - scy) - 3), dd = Math.max(dxo, dyo);
+        if (dd <= 1) w.lv[yy][xx] = stl;
+        else if (dd <= 4) w.lv[yy][xx] = Math.max(1, clamp(w.lv[yy][xx], stl - 1, stl + 1));
+      }
+    })();
+    var cr = null;
+    (function(){
+      var ccx = clamp(bs.x, 12, N - 10), ccy = clamp(bs.y, 11, N - 9), ctl = clamp(w.lv[ccy][ccx], 1, 2);
+      cr = {cx:ccx, cy:ccy, tl:ctl};
+      for (var yy = ccy - 13; yy <= ccy + 12; yy++) for (var xx = ccx - 13; xx <= ccx + 13; xx++){
+        if (xx < 1 || yy < 1 || xx >= N - 1 || yy >= N - 1) continue;
+        var dxo = Math.max(0, Math.abs(xx - ccx) - 8), dyo = yy < ccy - 8 ? ccy - 8 - yy : yy > ccy + 7 ? yy - ccy - 7 : 0, dd = Math.max(dxo, dyo);
+        if (dd <= 1) w.lv[yy][xx] = ctl;
+        else if (dd <= 4) w.lv[yy][xx] = Math.max(1, clamp(w.lv[yy][xx], ctl - 1, ctl + 1));
+      }
+    })();
     var axx = bs.x - st.x, ayy = bs.y - st.y, L2 = axx * axx + ayy * ayy;
     for (y = 0; y < N; y++) for (x = 0; x < N; x++) w.U[y][x] = clamp(((x - st.x) * axx + (y - st.y) * ayy) / L2, 0, 1);
     for (y = 0; y < N; y++) for (x = 0; x < N; x++){
@@ -648,6 +855,38 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     }
     area(st, 4, function(fx, fy){ w.obj[fy][fx] = null; });
     area(bs, 5, function(fx, fy){ w.obj[fy][fx] = null; });
+    if (tp){
+      for (y = tp.cy - 9; y <= tp.cy + 14; y++) for (x = tp.cx - 11; x <= tp.cx + 11; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+      for (x = tp.cx - 5; x <= tp.cx + 5; x++){ w.obj[tp.cy][x] = (x >= tp.cx - 1 && x <= tp.cx + 1) ? "tgate" : "twall"; w.obj[tp.cy + 8][x] = "twall"; }
+      for (y = tp.cy + 1; y <= tp.cy + 7; y++){ w.obj[y][tp.cx - 5] = "twall"; w.obj[y][tp.cx + 5] = "twall"; }
+      w.obj[tp.cy + 7][tp.cx] = "tthr"; w.obj[tp.cy - 3][tp.cx] = "tstat";
+      w.temple = tp;
+    }
+    if (gv){
+      for (y = gv.cy - 12; y <= gv.cy + 12; y++) for (x = gv.cx - 13; x <= gv.cx + 13; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+      for (x = gv.cx - 6; x <= gv.cx + 6; x++){ w.obj[gv.cy - 5][x] = (x >= gv.cx - 1 && x <= gv.cx + 1) ? "ggate" : "gwall"; w.obj[gv.cy + 5][x] = "gwall"; }
+      for (y = gv.cy - 4; y <= gv.cy + 4; y++){ w.obj[y][gv.cx - 6] = "gwall"; w.obj[y][gv.cx + 6] = "gwall"; }
+      w.obj[gv.cy + 4][gv.cx] = "gtomb";
+      [[-4, -2], [4, -2], [-4, 1], [4, 1], [-2, 3], [2, 3]].forEach(function(o){ w.obj[gv.cy + o[1]][gv.cx + o[0]] = "tomb"; });
+      w.grave = gv;
+    }
+    if (sh){
+      for (y = sh.cy - 8; y <= sh.cy + 8; y++) for (x = sh.cx - 9; x <= sh.cx + 9; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+      for (x = sh.cx - 4; x <= sh.cx + 4; x++){ w.obj[sh.cy - 3][x] = (x >= sh.cx - 1 && x <= sh.cx + 1) ? "ogate" : "owall"; w.obj[sh.cy + 3][x] = "owall"; }
+      for (y = sh.cy - 2; y <= sh.cy + 2; y++){ w.obj[y][sh.cx - 4] = "owall"; w.obj[y][sh.cx + 4] = "owall"; }
+      w.shrine = sh;
+    }
+    if (cr){
+      for (y = cr.cy - 10; y <= cr.cy + 9; y++) for (x = cr.cx - 10; x <= cr.cx + 10; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+      for (x = cr.cx - 8; x <= cr.cx + 8; x++){
+        if (x < cr.cx - 1 || x > cr.cx + 1) w.obj[cr.cy - 8][x] = "cwall";
+        w.obj[cr.cy + 7][x] = "cwall";
+      }
+      for (y = cr.cy - 7; y <= cr.cy + 6; y++){ w.obj[y][cr.cx - 8] = "cwall"; w.obj[y][cr.cx + 8] = "cwall"; }
+      for (x = cr.cx - 3; x <= cr.cx + 3; x++) w.obj[cr.cy + 3][x] = (x >= cr.cx - 1 && x <= cr.cx + 1) ? "cgate" : "cwall";
+      for (y = cr.cy + 4; y <= cr.cy + 6; y++){ w.obj[y][cr.cx - 3] = "cwall"; w.obj[y][cr.cx + 3] = "cwall"; }
+      w.crypt = cr;
+    }
     var q = [[st.x, st.y]], qi = 0, count = 1;
     w.dist[st.y][st.x] = 0;
     while (qi < q.length){
@@ -658,12 +897,12 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       }
     }
     var cand = [];
-    for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (w.dist[y][x] >= 4) cand.push({x:x, y:y, d:w.dist[y][x], z:zoneOfU(w.U[y][x])});
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (w.dist[y][x] >= 4 && !(tp && Math.abs(x - tp.cx) <= 13 && y >= tp.cy - 10 && y <= tp.cy + 15) && !(gv && Math.abs(x - gv.cx) <= 14 && Math.abs(y - gv.cy) <= 13) && !(sh && Math.abs(x - sh.cx) <= 12 && Math.abs(y - sh.cy) <= 10) && !(cr && Math.abs(x - cr.cx) <= 12 && y >= cr.cy - 12 && y <= cr.cy + 10)) cand.push({x:x, y:y, d:w.dist[y][x], z:zoneOfU(w.U[y][x])});
     for (i = cand.length - 1; i > 0; i--){ j = Math.floor(rng() * (i + 1)); var tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp; }
     var picked = [{x:bs.x, y:bs.y}, {x:st.x, y:st.y}];
     function freeSpot(c, gap){ return picked.every(function(pp){ return Math.max(Math.abs(pp.x - c.x), Math.abs(pp.y - c.y)) >= gap; }); }
-    w.enemies.push({t:"necro", x:bs.x, y:bs.y});
-    var qEn = [0, 9, 9, 9, 12], cnt = [0, 0, 0, 0, 0], ogreIn = false;
+    if (cr) w.enemies.push({t:"necro", x:cr.cx, y:cr.cy + 5, stay:true, dormant:true, crypt:true}); else w.enemies.push({t:"necro", x:bs.x, y:bs.y});
+    var qEn = [0, 10, 10, 10, 13], cnt = [0, 0, 0, 0, 0], ogreIn = true, kgIn = false, ksIn = false;
     cand.forEach(function(c){
       if (cnt[c.z] >= qEn[c.z]) return;
       if (c.z === 4 && Math.max(Math.abs(c.x - bs.x), Math.abs(c.y - bs.y)) < 8) return;
@@ -673,17 +912,49 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       if (c.z === 3 && !ogreIn){ t = "ogre"; ogreIn = true; }
       cnt[c.z]++; picked.push({x:c.x, y:c.y}); w.enemies.push({t:t, x:c.x, y:c.y, big:c.z === 4});
     });
-    var qCh = [0, 5, 5, 7, 8], cc = [0, 0, 0, 0, 0];
+    if (tp){
+      w.enemies.push({t:"goblin", x:tp.cx - 2, y:tp.cy + 3, stay:true, guard:true, grp:"t", dormant:true});
+      w.enemies.push({t:"goblin", x:tp.cx + 2, y:tp.cy + 3, stay:true, guard:true, grp:"t", dormant:true});
+      w.enemies.push({t:"goblin", x:tp.cx, y:tp.cy + 4, stay:true, guard:true, grp:"t", dormant:true});
+      w.enemies.push({t:"kgob", x:tp.cx, y:tp.cy + 5, stay:true, dormant:true, temple:true});
+    }
+    if (gv){
+      w.enemies.push({t:"skeleton", x:gv.cx - 2, y:gv.cy - 1, stay:true, guard:true, grp:"g1", dormant:true});
+      w.enemies.push({t:"skeleton", x:gv.cx + 2, y:gv.cy - 1, stay:true, guard:true, grp:"g1", dormant:true});
+      w.enemies.push({t:"skeleton", x:gv.cx, y:gv.cy, stay:true, guard:true, grp:"g1", dormant:true});
+      w.enemies.push({t:"kskel", x:gv.cx, y:gv.cy + 2, stay:true, dormant:true, hidden:true, grave:true});
+    }
+    if (sh) w.enemies.push({t:"ogre", x:sh.cx, y:sh.cy + 1, stay:true, dormant:true, lair:true});
+    var qCh = [0, 6, 6, 8, 9], cc = [0, 0, 0, 0, 0];
     cand.forEach(function(c){
       if (cc[c.z] >= qCh[c.z] || !freeSpot(c, 4)) return;
       cc[c.z]++; picked.push({x:c.x, y:c.y}); w.chests.push({x:c.x, y:c.y});
     });
-    var qCa = [0, 1, 2, 2, 2], ca = [0, 0, 0, 0, 0];
+    var qCa = [0, 1, 2, 2, 3], ca = [0, 0, 0, 0, 0];
     cand.forEach(function(c){
       if (ca[c.z] >= qCa[c.z] || c.d < 10 || !freeSpot(c, 8)) return;
       ca[c.z]++; picked.push({x:c.x, y:c.y}); w.camps.push({x:c.x, y:c.y});
     });
-    w.ok = w.dist[bs.y][bs.x] >= 0 && count >= 1700 && cnt[1] >= 6 && cnt[2] >= 6 && cnt[3] >= 5 && cnt[4] >= 6 && cc[1] >= 3 && cc[2] >= 3 && cc[3] >= 3 && cc[4] >= 3;
+    var plk = [];
+    [10, 7, 5].forEach(function(gap){
+      cand.forEach(function(c){
+        if (plk.length >= 4 || c.z !== 2 || !freeSpot(c, gap)) return;
+        plk.push({x:c.x, y:c.y}); picked.push({x:c.x, y:c.y});
+      });
+    });
+    w.planks = plk;
+    var rn = [];
+    [12, 8, 6, 4].forEach(function(gap){
+      cand.forEach(function(c){
+        if (rn.length >= 4 || c.z !== 3 || !freeSpot(c, gap)) return;
+        rn.push({x:c.x, y:c.y}); picked.push({x:c.x, y:c.y});
+      });
+    });
+    w.runes = rn;
+    var rsq = [0, 1, 2, 3];
+    for (i = 3; i > 0; i--){ j = Math.floor(rng() * (i + 1)); var rtm = rsq[i]; rsq[i] = rsq[j]; rsq[j] = rtm; }
+    w.rseq = rsq;
+    w.ok = (cr ? w.dist[cr.cy - 9][cr.cx] >= 0 : w.dist[bs.y][bs.x] >= 0) && (!tp || w.dist[tp.cy - 5][tp.cx] >= 0) && (!gv || (w.dist[gv.cy - 9][gv.cx] >= 0 && plk.length === 4)) && (!sh || (w.dist[sh.cy - 5][sh.cx] >= 0 && rn.length === 4)) && count >= 1900 && cnt[1] >= 6 && cnt[2] >= 6 && cnt[3] >= 5 && cnt[4] >= 6 && cc[1] >= 3 && cc[2] >= 3 && cc[3] >= 3 && cc[4] >= 3;
     return w;
   }
 
@@ -751,6 +1022,25 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   function hasPot(k){ return !!(S && S.pots && S.pots.indexOf(k) >= 0); }
   var ARENA = {x0:7, x1:29, y0:9, y1:21, spawn:{x:9, y:15}, merchant:{x:11, y:17},
                bosses:[{t:"necro", x:27, y:16}, {t:"ogre", x:20, y:11}]};
+  function stripTemple(w){
+    var tp = w.temple, gv = w.grave, sh0 = w.shrine, cr0 = w.crypt, x, y;
+    if (tp) for (y = tp.cy - 9; y <= tp.cy + 14; y++) for (x = tp.cx - 11; x <= tp.cx + 11; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+    if (gv) for (y = gv.cy - 12; y <= gv.cy + 12; y++) for (x = gv.cx - 13; x <= gv.cx + 13; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+    if (sh0) for (y = sh0.cy - 8; y <= sh0.cy + 8; y++) for (x = sh0.cx - 9; x <= sh0.cx + 9; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+    if (cr0) for (y = cr0.cy - 10; y <= cr0.cy + 9; y++) for (x = cr0.cx - 10; x <= cr0.cx + 10; x++) if (x >= 1 && y >= 1 && x < N - 1 && y < N - 1) w.obj[y][x] = null;
+    w.enemies = w.enemies.filter(function(e){ return !e.guard && !e.temple && !e.grave && !e.lair && !e.crypt && !e.cz; });
+    w.temple = null; w.grave = null; w.planks = []; w.shrine = null; w.runes = []; w.crypt = null;
+  }
+  function newEcoSeq(){
+    var sq = [], i, d;
+    for (i = 0; i < 5; i++){
+      var v = Math.floor(Math.random() * 4);
+      if (i >= 2 && sq[i - 1] === v && sq[i - 2] === v) v = (v + 1 + Math.floor(Math.random() * 3)) % 4;
+      sq.push(v);
+    }
+    d = 0; for (i = 0; i < 4; i++) if (sq.indexOf(i) >= 0) d++;
+    return d < 3 ? newEcoSeq() : sq;
+  }
   function carveArena(w){
     var x, y, A = ARENA;
     for (y = A.y0 - 3; y <= A.y1 + 3; y++) for (x = A.x0 - 3; x <= A.x1 + 3; x++){
@@ -789,9 +1079,9 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var seed = Math.floor(Math.random() * 1e9), w = null, ws = 0;
     if (fixedSeed != null){ w = genWorld(fixedSeed); ws = fixedSeed; }
     else for (var t = 0; t < 200; t++){ ws = seed + t * 131; w = genWorld(ws); if (w.ok) break; }
-    if (arena) carveArena(w);
+    if (arena){ stripTemple(w); carveArena(w); }
     var st = {
-      cls:null, hp:1, maxHp:1, vhp:1, atk:0, def:0, lvl:1, xp:0, picks:[], pend:0, coins:0, superP:0, potSel:"pot", ess:{slime:0, goblin:0, skeleton:0, evilmage:0}, pots:[], stones:{simple:1, adv:0, supreme:0}, stock:{simple:5, adv:3, supreme:1}, revive:false, reviveSkip:false, bpend:0, ogreDead:false, capMsg:false, potions:3, combat:null, msgs:[], chestsOpened:0,
+      cls:null, hp:1, maxHp:1, vhp:1, atk:0, def:0, lvl:1, xp:0, picks:[], pend:0, coins:0, superP:0, potSel:"pot", ess:{slime:0, goblin:0, skeleton:0, evilmage:0}, pots:[], stones:{simple:1, adv:0, supreme:0}, stock:{simple:5, adv:3, supreme:1}, revive:false, reviveSkip:false, bpend:0, bdone:{5:false, 6:false, 7:false}, ogreDead:false, capMsg:false, potions:3, combat:null, msgs:[], chestsOpened:0,
       lv:w.lv, obj:w.obj, dist:w.dist, U:w.U, seen:[], pitch:0.24, intro:0, rig:null, selRigs:[], pmoving:false,
       poison:[], pstun:false, zoneIdx:1, maxZone:1, respawn:[], up:{fire:1, ward:1, storm:1}, wardT:0, stormT:0, stormDmg:0, dodgeT:0,
       p:arena ? {x:ARENA.spawn.x * T, z:ARENA.spawn.y * T, y:0, yaw:Math.PI / 2} : {x:w.start.x * T, z:w.start.y * T, y:0, yaw:0},
@@ -799,7 +1089,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
         var b = mobBase(e.t, e.big);
         return {id:ei, key:e.t, big:!!e.big, name:b.name, lvl:b.lvl, pas:b.pas, paraCd:0, hp:b.hp, maxHp:b.hp, vhp:b.hp, atk:b.atk, def:b.def, xp:b.xp, boss:!!b.boss, mid:!!b.mid, final:!!b.final,
                 spd:b.spd, ar:b.ar, cr:b.cr, x:e.x * T, z:e.y * T, y:0, hx:e.x * T, hz:e.y * T, yaw:Math.random() * 6.28,
-                cool:0, aggro:false, wt:0, tx:e.x * T, tz:e.y * T, moving:false, rig:null, alert:null, slide:null, stay:!!e.stay};
+                cool:0, aggro:false, wt:0, tx:e.x * T, tz:e.y * T, moving:false, rig:null, alert:null, slide:null, stay:!!e.stay, guard:!!e.guard, dormant:!!e.dormant, temple:!!e.temple, grp:e.grp || null, hidden:!!e.hidden, grave:!!e.grave, lair:!!e.lair, crypt:!!e.crypt, cz:!!e.cz};
       }),
       chests:w.chests.map(function(c, ci){ return {id:ci, x:c.x, y:c.y, wx:c.x * T, wz:c.y * T, g:null, sp:null}; }),
       camps:w.camps.map(function(c, ci){ return {id:ci, x:c.x, y:c.y, wx:c.x * T, wz:c.y * T, used:false, g:null, fl:null, light:null}; })
@@ -813,11 +1103,36 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
         st.seen.push(false);
       }
     }
+    if (w.temple){
+      var tq = w.temple;
+      for (var ty0 = tq.cy - 7; ty0 <= tq.cy + 12; ty0++) for (var tx0 = tq.cx - 9; tx0 <= tq.cx + 9; tx0++) if (tx0 >= 0 && ty0 >= 0 && tx0 < N && ty0 < N) st.VH[ty0][tx0] = HT[tq.tl];
+      st.temple = {cx:tq.cx, cy:tq.cy, tl:tq.tl, gy:HT[tq.tl], sx:tq.cx * T, sz:(tq.cy - 3) * T, solved:false, round:0, seq:newEcoSeq(), guardsDone:false, gateOpen:false, gateT:0, gate:null, statue:null, pulse:[0, 0, 0, 0]};
+    } else st.temple = null;
+    if (w.grave){
+      var gq = w.grave, gyv = HT[gq.tl];
+      for (var gy0 = gq.cy - 9; gy0 <= gq.cy + 9; gy0++) for (var gx0 = gq.cx - 10; gx0 <= gq.cx + 10; gx0++){
+        if (gx0 < 0 || gy0 < 0 || gx0 >= N || gy0 >= N) continue;
+        var gdd = Math.max(Math.max(0, Math.abs(gx0 - gq.cx) - 6), Math.max(0, Math.abs(gy0 - gq.cy) - 5));
+        if (gdd <= 1 || gdd === 4) st.VH[gy0][gx0] = gyv;
+      }
+      st.grave = {cx:gq.cx, cy:gq.cy, tl:gq.tl, gy:gyv, sx:gq.cx * T, sz:(gq.cy - 9) * T, bx0:(gq.cx - 1.5) * T, bx1:(gq.cx + 1.5) * T, bz0:(gq.cy - 9) * T, bz1:(gq.cy - 6) * T, deckY:gyv,
+                  bridge:false, bridgeT:0, gateOpen:false, gateT:0, wave:0, gate:null, bridgeG:null, stumps:null, lid:null, lidT:0, light:null};
+    } else st.grave = null;
+    st.planks = (w.planks || []).map(function(q, qi){ return {id:qi, x:q.x, y:q.y, wx:q.x * T, wz:q.y * T, active:false, got:false, g:null}; });
+    st.wood = 0; st.puzzleAll = false;
+    if (w.shrine){
+      var sq = w.shrine;
+      st.shrine = {cx:sq.cx, cy:sq.cy, tl:sq.tl, gy:HT[sq.tl], seq:w.rseq.slice(), step:0, solved:false, gateT:0, gate:null, tx:(sq.cx + 3) * T, tz:(sq.cy - 5) * T};
+    } else st.shrine = null;
+    st.runes = (w.runes || []).map(function(q, qi){ return {id:qi, x:q.x, y:q.y, wx:q.x * T, wz:q.y * T, sym:qi, lit:false, g:null, orb:null, on:null, off:null}; });
+    if (w.rseq) st.runes.forEach(function(r, qi){ r.sym = w.rseq[qi]; });
+    if (w.crypt){
+      var cq = w.crypt;
+      st.crypt = {cx:cq.cx, cy:cq.cy, tl:cq.tl, gy:HT[cq.tl], solved:false, gateT:0, gate:null, flame:0, spawnT:5, dk:0, wake:0, tx:cq.cx * T, tz:(cq.cy - 6) * T,
+        bras:[[-6, -5], [6, -5], [-6, 1], [6, 1]].map(function(o, bi){ return {i:bi, wx:(cq.cx + o[0]) * T, wz:(cq.cy + o[1]) * T, lit:false, g:null, fl:null}; })};
+    } else st.crypt = null;
     var cz1 = [], cz2 = [];
     st.chests.forEach(function(c){ var zz = zoneOfU(w.U[c.y][c.x]); if (zz === 1) cz1.push(c); else if (zz === 2) cz2.push(c); });
-    if (cz1[0]) cz1[0].up = "fire";
-    if (cz2[0]) cz2[0].up = "ward";
-    if (cz2[1]) cz2[1].up = "storm";
     st.merchant = makeMerchantData(w, st, arena);
     st.arena = !!arena; st.wseed = ws;
     var boss = st.enemies[0];
@@ -827,6 +1142,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
 
   /* ---------- terreno: altura e colisão ---------- */
   function hAt(wx, wz){
+    var gv0 = S && S.grave;
+    if (gv0 && gv0.bridge && wx >= gv0.bx0 && wx <= gv0.bx1 && wz >= gv0.bz0 && wz <= gv0.bz1) return gv0.deckY;
     var fx = clamp(wx / T, 0, N - 1.0001), fz = clamp(wz / T, 0, N - 1.0001);
     var i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, H = S.VH;
     var a = H[j][i], b = H[j][i + 1], c = H[j + 1][i], d = H[j + 1][i + 1];
@@ -1032,7 +1349,27 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     r.mats.forEach(function(m){ if (m.color && m.color.lerp){ m.color.lerp(zc, 0.6); if (m.color.multiplyScalar) m.color.multiplyScalar(0.85); } });
     r.zombie = true;
   }
+  var MINIB = {kgob:{base:"goblin", sc:1.6}, kskel:{base:"skeleton", sc:1.5}};
   function enemyRig(key){
+    var mb = MINIB[key];
+    if (!mb) return enemyRig0(key);
+    var r = enemyRig0(mb.base), d = r.dims, hr = d.hr, P = r.parts, gold = pmat("#e8b53a", {emissive:"#6a4a08"});
+    if (key === "kgob"){
+      P.head.add(cyl(hr * 0.92, hr * 0.98, hr * 0.34, gold, 0, hr * 1.95, 0, 10));
+      for (var q = 0; q < 5; q++){ var a = q / 5 * Math.PI * 2; P.head.add(cone(hr * 0.13, hr * 0.5, gold, Math.sin(a) * hr * 0.8, hr * 2.3, Math.cos(a) * hr * 0.8, 4)); }
+      P.head.add(sph(hr * 0.1, pmat("#c0242c", {emissive:"#601014"}), 0, hr * 1.98, hr * 0.97));
+      P.torso.add(box(d.tw * 1.2, d.th * 0.16, d.td * 1.3, gold, 0, d.th * 0.55, 0));
+    } else {
+      var iron = pmat("#44464f"), red = pmat("#8a1f2a");
+      P.head.add(box(hr * 2.15, hr * 1.1, hr * 2.15, iron, 0, hr * 1.55, 0));
+      P.head.add(box(hr * 0.25, hr * 0.9, hr * 1.3, red, 0, hr * 2.2, -hr * 0.2));
+      [1, -1].forEach(function(sd){ P.torso.add(sph(d.tw * 0.28, iron, sd * d.tw * 0.62, d.th * 0.95, 0, 1.2, 0.8, 1.2)); });
+      P.torso.add(box(d.tw * 1.1, d.th * 0.9, 0.06, red, 0, d.th * 0.45, -d.td * 0.55));
+    }
+    r.body.scale.set(mb.sc, mb.sc, mb.sc); d.height *= mb.sc; r.lunge = Math.max(r.lunge, 1.0); r.walkRate = r.walkRate * 0.7; r.mini = true;
+    return r;
+  }
+  function enemyRig0(key){
     var r = newRig(key), P, d;
     if (key === "slime"){
       r.humanoid = false; r.walkRate = 8; r.lunge = 0.8; r.dims = {height:1.5, s:1};
@@ -1888,11 +2225,11 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   function mobSfx(r, kind){
     var k = r.kind; if (k === "slime"){ slimeSfx(r, kind); return; }
     var A = AUD; if (!A.ctx || A.muted || A.ctx.state !== "running" || !S) return;
-    var ps = audPos(r, BOSSK[k] ? 40 : kind === "idle" ? 14 : 24); if (!ps) return;
+    var ps = audPos(r, (BOSSK[k] || r.mini) ? 40 : kind === "idle" ? 14 : 24); if (!ps) return;
     var t = A.ctx.currentTime + 0.01;
     if (k === "goblin") goblinSfx(kind, t, ps); else if (k === "skeleton") skelSfx(kind, t, ps); else if (k === "evilmage") mageSfx(kind, t, ps); else if (k === "fox") foxSfx(kind, t, ps); else if (k === "imp") impSfx(kind, t, ps); else if (k === "ogre") ogreSfx(kind, t, ps, r); else if (k === "necro") necroSfx(kind, t, ps, r); else if (k === "merchant") merchSfx(kind, t, ps, r);
   }
-  function rigWeight(r){ return WGT[r.kind] || clamp((r.dims.height || 1.8) / 1.9, 0.5, 2.3); }
+  function rigWeight(r){ if (r.mini) return 1.5; return WGT[r.kind] || clamp((r.dims.height || 1.8) / 1.9, 0.5, 2.3); }
   function stepSound(r){
     if (r.kind === "slime" || r.kind === "evilmage") return;
     var A = AUD; if (!A.ctx || A.muted || A.ctx.state !== "running" || !S) return;
@@ -1904,7 +2241,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       if (m && d > 0.01) pan = clamp((dx * m[0] + dz * m[2]) / d, -1, 1) * 0.85;
       var att = Math.pow(1 - d / maxD, 1.5);
       stepVoice(r, w, 0.9 * att * (0.6 + 0.4 * w), pan);
-      if ((r.kind === "ogre" || r.kind === "necro") && d < 14) shake(0.07 * (1 - d / 14));
+      if ((r.kind === "ogre" || r.kind === "necro" || r.mini) && d < 14) shake(0.07 * (1 - d / 14));
     } else stepVoice(r, w, 0.5, 0);
   }
   function stepVoice(r, w, v, pan){
@@ -1975,7 +2312,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     if (MOBT[r.kind] && AUD.ctx && (mode === "explore" || (mode === "combat" && r.kind === "necro")) && !r.dead && r.root.parent && r.root.visible !== false && S && r !== S.rig){
       if (r.bubT === undefined) r.bubT = Math.random();
       r.bubT -= dt;
-      if (BOSSK[r.kind] && r.aggro && !r._wa){ mobSfx(r, "detect"); r.bubT = 1.6; }
+      if ((BOSSK[r.kind] || r.mini) && r.aggro && !r._wa){ mobSfx(r, "detect"); r.bubT = 1.6; }
       r._wa = r.aggro;
       if (r.bubT <= 0){ var mt = MOBT[r.kind], iv = r.aggro ? mt.a : mt.i; mobSfx(r, r.aggro ? "alert" : "idle"); r.bubT = iv[0] + Math.random() * iv[1]; }
     }
@@ -2244,6 +2581,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   }
 
   function disposeWorld(){
+    if (eco && eco.open) closeEco();
+    if (typeof rune !== "undefined" && rune.open) closeTablet();
     if (!world) return;
     world.traverse(function(o){
       if (o.geometry) o.geometry.dispose();
@@ -2254,6 +2593,75 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     fxEl.innerHTML = ""; queue = []; fxList = []; vfx = []; dying = []; busyUntil = 0; shakeAmt = 0; camLiftTarget = 0; camLiftCur = 0; fxLightState = null; if (fxLight) fxLight.intensity = 0;
   }
 
+  function makeEcoStatue(){
+    var g = new THREE.Group(), orbs = [], i;
+    var stone = pmat("#8c8678"), stoneD = pmat("#6a645a"), stoneL = pmat("#a39d8e"), gold = pmat("#e3b04a", {emissive:"#4a3408"});
+    g.add(box(2.4, 0.5, 2.4, stoneD, 0, 0.25, 0)); g.add(box(1.7, 0.5, 1.7, stone, 0, 0.75, 0));
+    g.add(cone(0.95, 2.8, stone, 0, 2.4, 0, 8));
+    g.add(box(1.5, 0.35, 0.7, stone, 0, 3.3, 0));
+    g.add(sph(0.42, stoneL, 0, 3.85, 0));
+    g.add(cone(0.34, 0.7, gold, 0, 4.5, 0, 5));
+    [-1, 1].forEach(function(sd){ g.add(box(0.1, 0.07, 0.06, pmat("#9fd8ff", {emissive:"#9fd8ff"}), sd * 0.16, 3.9, -0.4)); });
+    var cols = ["#4aa8ff", "#5fe07a", "#ff5a5a", "#ffd36a"];
+    for (i = 0; i < 4; i++){
+      var o = mesh(new THREE.OctahedronGeometry(0.3, 0), pmat(cols[i], {emissive:cols[i]}), (1.5 - i) * 0.75, 2.6, -1.5);
+      o.castShadow = false; g.add(o); orbs.push(o);
+    }
+    var light = new THREE.PointLight(0x9fc8ff, 0, 14); light.position.set(0, 3.2, -1.0); g.add(light);
+    return {g:g, orbs:orbs, light:light};
+  }
+  function buildTemple(){
+    var tp = S.temple, cx = tp.cx, cy = tp.cy, gy = tp.gy, i, j, k;
+    var stone = pmat("#8c8678"), stoneD = pmat("#6a645a"), stoneL = pmat("#a39d8e"), floorM = pmat("#4a463e"), carpet = pmat("#7a2430"), gold = pmat("#e3b04a", {emissive:"#4a3408"}), iron = pmat("#35353d");
+    function put(g, x, y, z){ g.position.set(x, y, z); world.add(g); return g; }
+    function wall(wi, wj, h, fin){
+      var g = new THREE.Group(), m = hash(wi, wj) < 0.3 ? stoneD : stone;
+      g.add(box(T, h, T, m, 0, h / 2, 0)); g.add(box(T * 1.1, 0.3, T * 1.1, stoneL, 0, h + 0.15, 0));
+      if (fin) g.add(cone(0.45, 1.1, gold, 0, h + 0.85, 0, 6));
+      else if (hash(wi + 5, wj + 2) < 0.55) g.add(box(0.7, 0.5, 0.7, stoneL, hash(wi, wj + 9) - 0.5, h + 0.55, hash(wi + 4, wj) - 0.5));
+      g.position.set(wi * T, gy - 0.05, wj * T); world.add(g);
+      S.props.push({g:g, x:wi * T, z:wj * T, s:1, k:1, cr:4.5});
+    }
+    for (i = cx - 5; i <= cx + 5; i++){
+      if (i < cx - 1 || i > cx + 1){ var tall = i === cx - 2 || i === cx + 2; wall(i, cy, tall ? 6.2 : 4.4 + hash(i, cy) * 0.5, tall); }
+      wall(i, cy + 8, 4.6 + hash(i, cy + 8) * 0.6, false);
+    }
+    for (j = cy + 1; j <= cy + 7; j++){ wall(cx - 5, j, 4.4 + hash(cx - 5, j) * 0.6, false); wall(cx + 5, j, 4.4 + hash(cx + 5, j) * 0.6, false); }
+    var lint = new THREE.Group();
+    lint.add(box(T * 3.2, 0.9, T, stoneL, 0, 0, 0)); lint.add(box(1.1, 1.1, 0.2, gold, 0, 0, -1.3)); lint.add(mesh(new THREE.OctahedronGeometry(0.45, 0), pmat("#8fd0ff", {emissive:"#5aaaf0"}), 0, 0, -1.5));
+    put(lint, cx * T, gy + 4.9, cy * T);
+    var door = new THREE.Group();
+    door.add(box(T * 3, 0.3, 0.5, iron, 0, 4.0, 0)); door.add(box(T * 3, 0.25, 0.5, iron, 0, 2.0, 0)); door.add(box(T * 3, 0.3, 0.5, iron, 0, 0.2, 0));
+    for (k = 0; k < 11; k++) door.add(cyl(0.09, 0.09, 4.2, iron, -3.5 + k * 0.7, 2.1, 0, 6));
+    door.add(sph(0.42, gold, 0, 2.1, -0.3));
+    put(door, cx * T, gy, cy * T); tp.gate = door;
+    if (tp.gateOpen){ tp.gateT = 1; door.position.y = gy - 4.6; }
+    var fl = box(T * 9, 0.1, T * 7, floorM, 0, 0, 0); fl.castShadow = false; put(fl, cx * T, gy, (cy + 4) * T);
+    var cp = box(T * 1.3, 0.05, T * 6.6, carpet, 0, 0, 0); cp.castShadow = false; put(cp, cx * T, gy + 0.04, (cy + 3.9) * T);
+    var pv = box(T * 5, 0.1, T * 6, stoneD, 0, 0, 0); pv.castShadow = false; put(pv, cx * T, gy, (cy - 3) * T);
+    var pw = box(T * 1.6, 0.12, T * 4.4, stoneL, 0, 0, 0); pw.castShadow = false; put(pw, cx * T, gy + 0.02, (cy - 1.8) * T);
+    var th = new THREE.Group();
+    th.add(box(2.0, 0.8, 1.6, stoneD, 0, 0.4, 0)); th.add(box(1.6, 0.35, 1.3, carpet, 0, 0.98, -0.05));
+    th.add(box(2.0, 3.6, 0.4, stoneD, 0, 1.8, 0.7));
+    [-1, 1].forEach(function(sd){ th.add(box(0.3, 1.1, 1.4, stoneD, sd * 0.95, 0.95, -0.05)); th.add(cone(0.2, 0.7, gold, sd * 0.8, 3.9, 0.7, 4)); });
+    th.add(cone(0.25, 0.9, gold, 0, 4.0, 0.7, 4));
+    put(th, cx * T, gy, (cy + 7) * T);
+    var z0 = (cy + 7.5) * T;
+    [-1, 1].forEach(function(sd){
+      var bn = new THREE.Group(); bn.add(box(1.5, 3.2, 0.1, carpet, 0, 0, 0)); bn.add(box(1.5, 0.12, 0.14, gold, 0, 1.6, 0)); bn.add(box(0.5, 0.5, 0.12, gold, 0, 0.3, -0.02));
+      put(bn, cx * T + sd * 7.0, gy + 3.0, z0 - 0.12);
+    });
+    function brazier(bx, bz){
+      var b = new THREE.Group();
+      b.add(cyl(0.12, 0.2, 1.0, iron, 0, 0.5, 0, 6)); b.add(cyl(0.55, 0.32, 0.45, iron, 0, 1.15, 0, 8));
+      b.add(cone(0.36, 0.95, pmat("#ff9a3a", {emissive:"#ff7a1a"}), 0, 1.75, 0, 6));
+      var li = new THREE.PointLight(0xffa850, 0.9, 13); li.position.y = 2.2; b.add(li);
+      put(b, bx, gy, bz);
+    }
+    brazier(cx * T - 8.0, (cy + 2) * T); brazier(cx * T + 8.0, (cy + 2) * T);
+    brazier(cx * T - 6.4, (cy - 1.6) * T); brazier(cx * T + 6.4, (cy - 1.6) * T);
+    var stt = makeEcoStatue(); put(stt.g, tp.sx, gy + 0.05, tp.sz); tp.statue = stt;
+  }
   function buildWorld(){
     world = new THREE.Group(); scene.add(world);
     var i, j, pos = [], col = [], VC = [];
@@ -2290,11 +2698,16 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     S.props = [];
     for (j = 0; j < N; j++) for (i = 0; i < N; i++){
       var o = S.obj[j][i];
-      if (!o) continue;
+      if (!o || TEMPLE_OBJ[o]) continue;
       var h1 = hash(i + 9, j + 4), ob = MK[o](0.9 + h1 * 0.5, h1);
       ob.position.set(i * T, hAt(i * T, j * T) - 0.05, j * T); ob.rotation.y = h1 * 6.28; world.add(ob);
       S.props.push({g:ob, x:i * T, z:j * T, s:ob.scale.x, k:1});
     }
+    if (S.temple) buildTemple();
+    if (S.grave) buildGrave();
+    if (S.shrine) buildShrine();
+    if (S.crypt) buildCrypt();
+    buildPlanks();
     S.chests.forEach(function(c){
       c.g = makeChest(); c.g.position.set(c.wx, hAt(c.wx, c.wz), c.wz); c.g.rotation.y = hash(c.x, c.y) * 6.28; world.add(c.g);
       c.sp = mesh(new THREE.OctahedronGeometry(c.up ? 0.28 : 0.2, 0), c.up ? pmat("#b58cff", {emissive:"#8a5cff"}) : pmat("#ffd36a", {emissive:"#ffb83a"}), c.wx, hAt(c.wx, c.wz) + 1.7, c.wz); world.add(c.sp);
@@ -2308,6 +2721,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       e.alert.position.y = e.rig.dims.height + 0.7; e.rig.root.add(e.alert);
       e.y = hAt(e.x, e.z); e.rig.root.position.set(e.x, e.y, e.z); e.rig.root.rotation.y = e.yaw;
       world.add(e.rig.root);
+      if (e.hidden) e.rig.root.visible = false;
     });
     if (S.merchant){
       var mm0 = S.merchant, nf0 = nearestFreeCenter(mm0.x, mm0.z);
@@ -2669,7 +3083,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     });
     S.intro = 1.0;
     reveal();
-    say("Você acorda nos Campos Verdes. Siga rumo às Ruínas Sombrias, depois às Terras Cinzentas e, por fim, ao Trono das Cinzas, onde o Necromante Demoníaco espera. Cuidado com o Ogro das Cinzas, que vaga pelas Terras Cinzentas.");
+    say("Você acorda nos Campos Verdes. Siga rumo às Ruínas Sombrias, depois às Terras Cinzentas e, por fim, ao Trono das Cinzas, onde o Necromante Demoníaco espera. Cuidado com o Ogro das Cinzas, que vaga pelas Terras Cinzentas. Nos Campos Verdes há um palácio selado, guardado por uma estátua do Eco, e nas Ruínas Sombrias há um cemitério cercado por um rio.");
     setMode("explore");
   }
 
@@ -2766,13 +3180,16 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var sg = S.pend + "|" + (S.bpend || 0) + "|" + S.lvl + "|" + S.picks.slice(-2).join(",");
     if (sg !== luSig){ luSig = sg; luRender(); }
   }
+  var MINI = {5:{name:"Rei Goblin", area:"no palácio selado dos Campos Verdes", nm:"Rei Goblin"}, 6:{name:"Cavaleiro Ossudo", area:"no cemitério das Ruínas Sombrias", nm:"Cavaleiro"}, 7:{name:"Ogro das Cinzas", area:"no Santuário das Terras Cinzentas", nm:"Ogro"}};
+  function capBoss(){ var l = S.lvl; return l >= 5 && l <= 7 && !(S.bdone && S.bdone[l]) ? MINI[l] : null; }
   function gainXp(n){
     S.xp += n;
     var msg = "";
     while (S.xp >= needXp(S.lvl)){
-      if (S.lvl >= 7 && !S.ogreDead){
+      var cb = capBoss();
+      if (cb){
         S.xp = needXp(S.lvl);
-        if (!S.capMsg){ S.capMsg = true; msg += " Nível máximo por ora: derrote o Ogro das Cinzas (Terras Cinzentas) para voltar a evoluir."; }
+        if (S.capMsg !== S.lvl){ S.capMsg = S.lvl; msg += " Nível máximo por ora: derrote o " + cb.name + " (" + cb.area + ") para voltar a evoluir."; }
         break;
       }
       S.xp -= needXp(S.lvl); S.lvl++;
@@ -2802,14 +3219,16 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       return;
     }
     if (z >= 3 && !first){
-      var kk = Math.floor(r * 5);
+      var kk = Math.floor(r * 6);
       if (kk === 0){ var pp = z === 4 ? 3 : 2; S.potions += pp; say("Baú aberto: Poções de Vida (+" + pp + " poções)."); txt = "+" + pp + " Poções"; }
       else if (kk === 1){ var a2 = z === 4 ? 3 : 2; S.atk += a2; say("Baú aberto: Poção de Ataque. ATK +" + a2 + " para sempre."); txt = "ATK +" + a2; }
       else if (kk === 2){ var xp2 = z === 4 ? 65 : 45, lv2 = gainXp(xp2); say("Baú aberto: Poção de XP. +" + xp2 + " XP." + lv2); txt = "+" + xp2 + " XP"; }
       else if (kk === 3){ var mh = z === 4 ? 14 : 10; S.maxHp += mh; S.hp = Math.min(S.maxHp, S.hp + mh); S.vhp = S.hp; say("Baú aberto: Elixir de Vitalidade. Vida máxima +" + mh + " para sempre."); txt = "Vida máx. +" + mh; }
-      else { var ar = z === 4 ? 2 : 1; S.def += ar; say("Baú aberto: Peça de Armadura. DEF +" + ar + " para sempre."); txt = "DEF +" + ar; }
+      else if (kk === 4){ var ar = z === 4 ? 2 : 1; S.def += ar; say("Baú aberto: Peça de Armadura. DEF +" + ar + " para sempre."); txt = "DEF +" + ar; }
+      else { var cg = z === 4 ? 40 : 28; S.coins += cg; say("Baú aberto: Bolsa de moedas. +" + cg + " moedas."); txt = "+" + cg + " moedas"; }
     }
-    else if (first || r < 0.42){ S.potions++; say("Baú aberto: Poção de Vida (+1 poção)."); txt = "+1 Poção de Vida"; }
+    else if (first || r < 0.3){ S.potions++; say("Baú aberto: Poção de Vida (+1 poção)."); txt = "+1 Poção de Vida"; }
+    else if (r < 0.5){ var cg1 = [8, 14][z - 1] || 14; S.coins += cg1; say("Baú aberto: Bolsa de moedas. +" + cg1 + " moedas."); txt = "+" + cg1 + " moedas"; }
     else if (r < 0.72){
       var a = z === 1 ? 1 : 2; S.atk += a; say("Baú aberto: Poção de Ataque. ATK +" + a + " para sempre."); txt = "ATK +" + a;
     } else {
@@ -2838,7 +3257,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   }
 
   /* ---------- exploração em tempo real ---------- */
-  var down = {}, hold = {f:0, b:0, tl:0, tr:0, sl:0, sr:0};
+  var down = {}, hold = {f:0, b:0, tl:0, tr:0, sl:0, sr:0}, joy = {f:0, s:0, m:0};
   function inp(){
     function k(){ for (var i = 0; i < arguments.length; i++) if (down[arguments[i]]) return 1; return 0; }
     return {
@@ -2981,8 +3400,9 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   function updateExplore(dt){
     var p = S.p, I = inp();
     p.yaw += (I.tl - I.tr) * 2.5 * dt;
-    var fw = I.f - I.b, st = I.sl - I.sr;
-    var fs = fw > 0 ? 5.2 * (I.run ? 1.5 : 1) : 3.2;
+    var fw = I.f - I.b + joy.f, st = I.sl - I.sr - joy.s;
+    fw = clamp(fw, -1, 1); st = clamp(st, -1, 1);
+    var fs = fw > 0 ? 5.2 * ((I.run || joy.m >= 0.95) ? 1.5 : 1) : 3.2;
     var vx = Math.sin(p.yaw) * fw * fs + Math.cos(p.yaw) * st * 3.6;
     var vz = Math.cos(p.yaw) * fw * fs - Math.sin(p.yaw) * st * 3.6;
     S.pmoving = moveEntity(p, vx * dt, vz * dt, false);
@@ -3014,12 +3434,17 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     for (i = 0; i < list.length; i++){
       var e = list[i];
       if (e.cool > 0) e.cool -= dt;
+      if (e.dormant){ e.moving = false; e.aggro = false; if (e.alert) e.alert.visible = false; e.y = hAt(e.x, e.z); continue; }
       var dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz) || 0.001;
       if (e.cool <= 0 && d < e.ar) e.aggro = true;
       else if (e.cool > 0 || d > e.ar * 1.5) e.aggro = false;
       var mx = 0, mz = 0, sp = 0;
       if (e.aggro){ enemyNav(e, p, dt); mx = navX; mz = navZ; sp = e.spd * navB; }
       else if (e.boost > 1){ e.boost = 1; e.path = null; }
+      else if (e.cz){
+        var bz = cryptNearestLit(e);
+        if (bz){ var bdx = bz.wx - e.x, bdz = bz.wz - e.z, bdd = Math.hypot(bdx, bdz); if (bdd > 1.0){ mx = bdx / bdd; mz = bdz / bdd; sp = e.spd * 0.75; } }
+      }
       else if (!e.final && !e.stay){
         e.wt -= dt;
         var dh = Math.hypot(e.hx - e.x, e.hz - e.z);
@@ -3049,16 +3474,22 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   }
   function makePartner(e, sx, sz){
     var keys = e.big ? BIGKEYS : Object.keys(ETYPES).filter(function(k){ return !ETYPES[k].boss && ETYPES[k].lvl === e.lvl; });
-    var key = keys[Math.floor(Math.random() * keys.length)], b = mobBase(key, !!e.big);
+    var key = e.guard ? e.key : keys[Math.floor(Math.random() * keys.length)], b = mobBase(key, !!e.big);
     var f = {key:key, big:!!e.big, name:b.name, lvl:b.lvl, pas:b.pas, paraCd:0, hp:b.hp, maxHp:b.hp, vhp:b.hp, atk:b.atk, def:b.def, xp:b.xp, boss:false,
              spd:b.spd, ar:b.ar, cr:b.cr, x:e.x, z:e.z, y:e.y, hx:e.x, hz:e.z, yaw:e.yaw, cool:99, aggro:false, wt:0, tx:e.x, tz:e.z,
-             moving:false, rig:null, alert:null, slide:{x:sx, z:sz}, partner:true, dead:false, removed:false};
+             moving:false, rig:null, alert:null, slide:{x:sx, z:sz}, partner:true, guard:!!e.guard, grp:e.grp || null, dead:false, removed:false};
     f.rig = enemyRig(key); f.alert = makeAlert();
     f.alert.position.y = f.rig.dims.height + 0.7; f.rig.root.add(f.alert); f.alert.visible = false;
     f.rig.root.position.set(f.x, f.y, f.z); f.rig.root.rotation.y = f.yaw;
     world.add(f.rig.root); S.enemies.push(f);
     burst(f.x, f.y + 1, f.z, "#cfd8ff", 14, 3, 0.6, 0.14, 0);
     return f;
+  }
+  function pullGuard(e, sl){
+    var g = S.enemies.filter(function(o){ return o.guard && o.grp === e.grp && o !== e && !o.partner && !o.dead && !o.removed; })[0];
+    if (!g) return makePartner(e, sl.x, sl.z);
+    g.partner = true; g.cool = 99; g.aggro = false; if (g.alert) g.alert.visible = false; g.dead = false; g.removed = false; g.moving = false; g.dormant = false; g.slide = {x:sl.x, z:sl.z};
+    return g;
   }
   function nImm(f){ return !!(f.necro && S.combat && S.combat.foes.some(function(a){ return a.ally && !a.dead; })); }
   function tgtFoes(){ return S.combat.foes.filter(function(f){ return !f.dead && !nImm(f); }); }
@@ -3114,11 +3545,12 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var gap = e.final ? 4.6 : e.boss ? 3.7 : 3.0, nx = p.x + ux * gap, nz = p.z + uz * gap;
     var nGrp = 1;
     if (duo === undefined){
-      if (!e.boss){ var rg = Math.random(); nGrp = e.big ? (rg < 0.2 ? 3 : rg < 0.464 ? 2 : 1) : (rg < 0.33 ? 2 : 1); }
+      if (e.guard) nGrp = 3;
+      else if (!e.boss){ var rg = Math.random(); nGrp = e.big ? (rg < 0.2 ? 3 : rg < 0.464 ? 2 : 1) : (rg < 0.33 ? 2 : 1); }
     } else nGrp = duo === true ? 2 : (duo || 1);
     var foes = [e], px = -uz, pz = ux, sa = null, sb = null, sc = null;
     if (nGrp === 3 && !e.boss){
-      [1.9, 1.5, 2.4].some(function(o3){
+      [1.9, 1.5, 2.4, 1.2].some(function(o3){
         var cx3 = nx + px * o3, cz3 = nz + pz * o3, dx3 = nx - px * o3, dz3 = nz - pz * o3;
         if (terrainOk(e.x, e.z, nx, nz) && terrainOk(e.x, e.z, cx3, cz3) && terrainOk(e.x, e.z, dx3, dz3)){ sa = {x:nx, z:nz}; sb = {x:cx3, z:cz3}; sc = {x:dx3, z:dz3}; return true; }
         return false;
@@ -3134,8 +3566,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     }
     e.slide = sa || (terrainOk(e.x, e.z, nx, nz) ? {x:nx, z:nz} : null);
     e.aggro = false; e.alert.visible = false; e.dead = false; e.removed = false; e.partner = false;
-    if (sb) foes.push(makePartner(e, sb.x, sb.z));
-    if (sc) foes.push(makePartner(e, sc.x, sc.z));
+    if (sb) foes.push(e.guard ? pullGuard(e, sb) : makePartner(e, sb.x, sb.z));
+    if (sc) foes.push(e.guard ? pullGuard(e, sc) : makePartner(e, sc.x, sc.z));
     var slots = null;
     if (e.final){
       e.necro = true; slots = [];
@@ -3172,7 +3604,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     if (f.removed) return;
     f.removed = true;
     var i = S.enemies.indexOf(f); if (i >= 0) S.enemies.splice(i, 1);
-    if (!f.partner && !f.boss) S.respawn.push({key:f.key, big:!!f.big, x:f.hx, z:f.hz, at:clock + 120});
+    if (!f.partner && !f.boss && !f.guard && !f.cz) S.respawn.push({key:f.key, big:!!f.big, x:f.hx, z:f.hz, at:clock + 120});
     else if (S.arena && f.stay && !f.partner) S.respawn.push({key:f.key, big:false, x:f.hx, z:f.hz, at:clock + 6, stay:true});
     dying.push({rig:f.rig, t:1.6});
   }
@@ -3798,7 +4230,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       if (Math.random() < 0.5){
         e.cool = 5;
         c.foes.forEach(function(f){
-          if (f.partner){ var pi = S.enemies.indexOf(f); if (pi >= 0) S.enemies.splice(pi, 1); if (f.rig.root.parent) f.rig.root.parent.remove(f.rig.root); }
+          if (f.guard && f !== e){ f.partner = false; f.cool = 5; f.slide = null; }
+          else if (f.partner){ var pi = S.enemies.indexOf(f); if (pi >= 0) S.enemies.splice(pi, 1); if (f.rig.root.parent) f.rig.root.parent.remove(f.rig.root); }
         });
         S.combat = null; S.poison = []; S.pstun = false; S.wardT = 0; S.stormT = 0; S.dodgeT = 0; say("Você fugiu! Os monstros vão demorar a te perseguir de novo.");
         setMode("explore"); return;
@@ -3958,7 +4391,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var b = mobBase(d.key, d.big);
     var e = {key:d.key, big:!!d.big, name:b.name, lvl:b.lvl, pas:b.pas, paraCd:0, hp:b.hp, maxHp:b.hp, vhp:b.hp, atk:b.atk, def:b.def, xp:b.xp, boss:!!b.boss, mid:!!b.mid, final:!!b.final,
              spd:b.spd, ar:b.ar, cr:b.cr, x:d.x, z:d.z, y:0, hx:d.x, hz:d.z, yaw:Math.random() * 6.28,
-             cool:0, aggro:false, wt:0, tx:d.x, tz:d.z, moving:false, rig:null, alert:null, slide:null, stay:!!d.stay};
+             cool:d.cool || 0, aggro:false, wt:0, tx:d.x, tz:d.z, moving:false, rig:null, alert:null, slide:null, stay:!!d.stay, guard:!!d.guard, grp:d.grp || null, cz:!!d.cz};
     e.rig = enemyRig(e.key); e.alert = makeAlert();
     e.alert.position.y = e.rig.dims.height + 0.7; e.rig.root.add(e.alert);
     e.y = hAt(e.x, e.z); e.rig.root.position.set(e.x, e.y, e.z); e.rig.root.rotation.y = e.yaw;
@@ -4041,6 +4474,17 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     uiSfx("buy");
     render();
   }
+  function sellEss(k, all){
+    if (mode !== "shop" || !ESS[k]) return;
+    var n = all ? S.ess[k] : Math.min(1, S.ess[k]);
+    if (n <= 0) return;
+    S.ess[k] -= n; S.coins += n * 7;
+    S.shopBought = true;
+    S.shopSay = "\"Hm, " + n + (n > 1 ? " itens" : " item") + " de " + ESS[k].toLowerCase() + " por " + n * 7 + " de ouro. Fechado! Mais alguma coisa? Rápido!\"";
+    popAt(S.p.x, S.p.y + 2.6, S.p.z, "+" + n * 7 + " OURO", "heal");
+    uiSfx("buy");
+    render();
+  }
   function shopLeave(){
     if (mode !== "shop") return;
     if (S.shopBought) closeShop("Mercador: \"Obrigado pela compra! Preciso correr, boa sorte!\"", 7);
@@ -4057,6 +4501,12 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       hh += '<button type="button" class="so" data-ess="' + k + '"' + (ok ? "" : " disabled") + '><span class="sn">' + (4 + i) + ". " + P.name + '</span><span class="sd">' + P.desc + " · " + P.ess + " " + S.ess[k] + '/5</span><span class="sp">' + (act ? "Ativa" : "5 " + P.pl + " + 50 ouro") + '</span></button>';
     });
     $("shEssList").innerHTML = hh;
+    var sl = "";
+    POT_ORDER.forEach(function(k){
+      var n = S.ess[k];
+      sl += '<div class="prow"><button type="button" class="so" data-sell="' + k + '"' + (n > 0 ? "" : " disabled") + '><span class="sn">Vender 1 ' + ESS[k] + '</span><span class="sd">Você tem ' + n + ' · +7 de ouro</span><span class="sp">Vender</span></button><button type="button" class="eqb" data-sellall="' + k + '"' + (n > 0 ? "" : " disabled") + '>Tudo (+' + n * 7 + ')</button></div>';
+    });
+    $("shSellList").innerHTML = sl;
     $("shStone").textContent = "Pedras: " + STONE_ORDER.map(function(k){ return STONES[k].name.replace("Pedra de reviver ", "") + " " + S.stones[k]; }).join(" · ");
     var sh = "";
     STONE_ORDER.forEach(function(k, i){
@@ -4074,13 +4524,49 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     }
   }
 
+  function templeWake(foes){
+    var tp = S.temple;
+    if (!tp || tp.guardsDone || !foes.some(function(f){ return f.guard && f.grp === "t"; }) || S.enemies.some(function(e){ return e.guard && e.grp === "t"; })) return "";
+    tp.guardsDone = true;
+    var kb = S.enemies.filter(function(e){ return e.temple; })[0];
+    if (!kb) return "";
+    kb.dormant = false; kb.cool = 2.5;
+    popAt(kb.x, kb.y + 3.4, kb.z, "O Rei Goblin desperta!", "crit"); burst(kb.x, kb.y + 1.5, kb.z, "#ffd36a", 22, 4, 0.9, 0.16, 0); shake(0.2);
+    return "Os guardas caíram e o Rei Goblin se levanta do trono!";
+  }
+  var MINI_ESS = {kgob:["slime", "goblin"], kskel:["skeleton", "evilmage"], ogre:["slime", "goblin", "skeleton", "evilmage"]};
+  function addBossChest(wx, wz, up){
+    var c = {id:"b" + up, x:Math.round(wx / T), y:Math.round(wz / T), wx:wx, wz:wz, g:null, sp:null, up:up, boss:true};
+    S.chests.push(c);
+    if (world){
+      c.g = makeChest(); c.g.position.set(wx, hAt(wx, wz), wz); c.g.rotation.y = Math.random() * 6.28; world.add(c.g);
+      c.sp = mesh(new THREE.OctahedronGeometry(0.28, 0), pmat("#b58cff", {emissive:"#8a5cff"}), wx, hAt(wx, wz) + 1.7, wz); world.add(c.sp);
+    }
+  }
+  var rwShown = false, rwTimer = 0;
+  function rwHide(){ rwShown = false; clearTimeout(rwTimer); $("rwd").hidden = true; }
+  function showRewards(R){
+    $("rwT").textContent = R.t || "Vitória!";
+    $("rwS").textContent = R.sub && R.sub !== R.t.replace(" derrotado!", "") ? R.sub : "";
+    var h = "";
+    h += R.xp > 0 ? '<div class="rr xp"><span class="rk">Experiência</span><span class="rv">+' + R.xp + ' XP' + (R.xpNote ? ' <small>(' + R.xpNote + ')</small>' : '') + '</span></div>' : '<div class="rr xp none"><span class="rk">Experiência</span><span class="rv">nenhuma (' + (R.noXp || "inimigo fraco demais") + ')</span></div>';
+    h += R.gold > 0 ? '<div class="rr gold"><span class="rk">Ouro</span><span class="rv">+' + R.gold + '</span></div>' : "";
+    var grp = {}, ord = [];
+    (R.items || []).forEach(function(it){ if (!grp[it.k]){ grp[it.k] = []; ord.push(it.k); } grp[it.k].push(it.v); });
+    ord.forEach(function(k){ h += '<div class="rr item"><span class="rk">' + (k === "Essência" && grp[k].length > 1 ? "Essências" : k) + '</span><span class="rv">' + grp[k].join(", ") + '</span></div>'; });
+    if (!(R.items || []).length) h += '<div class="rr none"><span class="rk">Itens</span><span class="rv">nenhum</span></div>';
+    $("rwL").innerHTML = h;
+    $("rwN").textContent = (R.notes || []).join(" ");
+    $("rwd").hidden = false; rwShown = true;
+    clearTimeout(rwTimer); rwTimer = setTimeout(rwHide, 5000);
+  }
   function victory(){
     var c = S.combat;
     if (!c) return;
     var foes = c.foes, boss = !S.arena && foes.some(function(f){ return f.final; }), xp = 0, names = [], drops = 0;
     var weak = 0;
     var COIN = {1:3, 3:5, 5:8, 8:11}, coinSum = 0;
-    foes.forEach(function(f){ coinSum += f.mid ? 20 : (COIN[f.lvl] || 0); });
+    foes.forEach(function(f){ coinSum += f.mid ? (ETYPES[f.key].coin || 20) : (COIN[f.lvl] || 0); });
     var coinGain = coinSum > 0 ? Math.max(1, Math.round(coinSum * (foes.length > 2 ? 0.6 : foes.length > 1 ? 0.8 : 1))) : 0;
     foes.forEach(function(f){ var g = xpFor(f); xp += g.xp; names.push(f.name); if (!g.drop) weak++; else if (Math.random() < 0.125) drops++; });
     var gf = foes.length > 2 ? 0.65 : foes.length > 1 ? 0.8 : 1;
@@ -4088,30 +4574,56 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     S.combat = null; S.poison = []; S.pstun = false; S.wardT = 0; S.stormT = 0; S.dodgeT = 0;
     S.coins += coinGain;
     foes.forEach(killFoe);
+    var R = {t:"Vitória!", sub:names.join(" e "), xp:0, gold:coinGain, items:[], notes:[]};
     if (boss){
       mode = "win"; clearSave(); render();
       $("endT").textContent = "Você venceu!";
       $("endP").textContent = "O Necromante Demoníaco caiu e os mortos silenciaram. Você chegou ao fim das terras no nível " + S.lvl + ", com " + S.potions + " poção(ões) sobrando.";
       return;
     }
-    if (foes.some(function(f){ return f.mid; }) && !S.ogreDead){
-      S.ogreDead = true; S.pend++; S.bpend = (S.bpend || 0) + 1;
-      var oxp = (S.lvl === 7 && S.xp >= needXp(7)) ? 0 : needXp(7);
-      var om = "Ogro das Cinzas derrotado! O limite de nível foi removido." + (oxp ? " +" + oxp + " XP." : "") + " Recompensa do chefe: +1 card de atributo. +" + coinGain + " moedas." + gainXp(oxp);
-      say(om); setMode("explore"); return;
+    var wkTxt = templeWake(foes) || graveWake(foes);
+    var mf = foes.filter(function(f){ return f.mid; })[0];
+    if (mf && !S.bdone[mf.lvl]){
+      S.bdone[mf.lvl] = true;
+      var plTxt = mf.key === "kgob" ? activatePlanks() : "";
+      var oxp = Math.max(1, Math.round(needXp(S.lvl) * 0.2));
+      var eg = MINI_ESS[mf.key] || [], egTxt = eg.map(function(k){ S.ess[k]++; return ESS[k]; }).join(", ");
+      var up = ETYPES[mf.key].up, chestTxt = "";
+      if (!S.arena && up){ addBossChest(mf.x, mf.z, up); chestTxt = " Um baú de upgrade apareceu onde ele caiu."; }
+      if (plTxt) chestTxt += " " + plTxt;
+      var gm0 = gainXp(oxp);
+      var om = mf.name + " derrotado!" + (capBoss() === null && S.lvl <= 7 ? " O limite de nível foi removido." : "") + " +" + oxp + " XP." + " +" + coinGain + " moedas." + (egTxt ? " Essências: " + egTxt + "." : "") + chestTxt + gm0;
+      say(om); setMode("explore");
+      R.t = mf.name + " derrotado!"; R.xp = oxp;
+      eg.forEach(function(k){ R.items.push({k:"Essência", v:ESS[k]}); });
+      if (!S.arena && up) R.items.push({k:"Baú de upgrade", v:"apareceu onde ele caiu"});
+      if (gm0.trim()) R.notes.push(gm0.trim());
+      if (plTxt) R.notes.push(plTxt);
+      showRewards(R); return;
     }
     if (S.arena){
-      say(names.join(" e ") + " derrotado na arena" + (coinGain ? " (+" + coinGain + " moedas)" : "") + ". Reaparece em instantes. Digite arena de novo para sair." + gainXp(xp));
-      setMode("explore"); return;
+      var gma = gainXp(xp);
+      say(names.join(" e ") + " derrotado na arena" + (coinGain ? " (+" + coinGain + " moedas)" : "") + ". Reaparece em instantes. Digite arena de novo para sair." + gma);
+      setMode("explore");
+      R.xp = xp; if (gma.trim()) R.notes.push(gma.trim());
+      showRewards(R); return;
     }
-    var msg = names.join(" e ") + (names.length > 1 ? " derrotados" : " derrotado") + "." + (xp > 0 ? " +" + xp + " XP" + (gf < 1 ? " (grupo: " + Math.round(gf * 100) + "% do XP)" : "") + "." : " Sem XP: inimigo fraco demais para o seu nível.") + gainXp(xp);
+    var gmn = "";
+    var msg = names.join(" e ") + (names.length > 1 ? " derrotados" : " derrotado") + "." + (xp > 0 ? " +" + xp + " XP" + (gf < 1 ? " (grupo: " + Math.round(gf * 100) + "% do XP)" : "") + "." : " Sem XP: inimigo fraco demais para o seu nível.") + (gmn = gainXp(xp));
     var essTxt = [];
     foes.forEach(function(f){ if (ESS[f.key] && !f.ally && Math.random() < 0.33){ S.ess[f.key]++; essTxt.push(ESS[f.key]); } });
     if (essTxt.length) msg += " Essência: " + essTxt.join(", ") + ".";
     if (coinGain) msg += " +" + coinGain + " moeda" + (coinGain > 1 ? "s" : "") + (foes.length > 1 ? " (grupo: " + (foes.length > 2 ? 60 : 80) + "%)" : "") + ".";
+    if (wkTxt) msg += " " + wkTxt;
     if (drops){ S.potions += drops; msg += drops > 1 ? " Eles deixaram " + drops + " poções." : " Deixou uma poção."; }
     say(msg);
     setMode("explore");
+    R.xp = xp; if (gf < 1 && xp > 0) R.xpNote = "grupo: " + Math.round(gf * 100) + "%";
+    if (drops) R.items.push({k:"Poção de vida", v:"x" + drops});
+    essTxt.forEach(function(n){ R.items.push({k:"Essência", v:n}); });
+    if (gmn.trim()) R.notes.push(gmn.trim());
+    if (wkTxt) R.notes.push(wkTxt);
+    showRewards(R);
   }
 
   function defeat(){
@@ -4121,7 +4633,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   }
 
   /* ---------- interface ---------- */
-  function setMode(m){ mode = m; render(); }
+  function setMode(m){ mode = m; if (m !== "explore") endDrag(); render(); }
   function bar(id, cur, max){ $(id).style.width = clamp(cur / max * 100, 0, 100) + "%"; }
 
   function updateHud(){
@@ -4135,7 +4647,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     $("hAtk").textContent = S.atk;
     $("hDef").textContent = S.def;
     $("hHpTxt").textContent = hp + "/" + S.maxHp;
-    $("hXpTxt").textContent = S.xp + "/" + needXp(S.lvl) + (S.lvl >= 7 && !S.ogreDead && S.xp >= needXp(S.lvl) ? " (derrote o Ogro)" : "");
+    $("hXpTxt").textContent = S.xp + "/" + needXp(S.lvl) + (capBoss() && S.xp >= needXp(S.lvl) ? " (derrote o " + capBoss().nm + ")" : "");
     bar("hHp", hp, S.maxHp); bar("hXp", S.xp, needXp(S.lvl));
     $("hHp").style.background = hp / S.maxHp < 0.3 ? "var(--danger)" : "var(--ok)";
     $("pcHpTx").textContent = hp + " / " + S.maxHp;
@@ -4259,6 +4771,8 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   var runOn = false;
   function fsSync(){ var on = !!document.fullscreenElement; document.documentElement.classList.toggle("fs", on); try { resize(); } catch (er) {} }
   function fsToggle(){ try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (er) {} }
+  mmc.addEventListener("click", function(){ mmc.classList.toggle("big"); });
+  mmc.title = "Clique (ou tecla N) para ampliar o mapa";
   var skBuiltFor = null, skEls = [];
   function potAct(){ return S.potSel === "super" ? "super" : "potion"; }
   function potFix(){ if (S.potSel === "super" && S.superP <= 0 && S.potions > 0) S.potSel = "pot"; else if (S.potSel !== "super" && S.potions <= 0 && S.superP > 0) S.potSel = "super"; }
@@ -4283,20 +4797,44 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       {n:1, act:"attack", icon:"sword", key:null, name:"Atacar"}, {n:2, act:"counter", icon:"shield", key:null, name:"Contra-atacar"},
       {n:3, act:"skill", icon:"star", key:null, name:CLASSES[S.cls].skill}, {n:4, act:"potion", icon:"potion", key:null, name:"Poção"}, {n:"S", act:"super", icon:"potion", key:null, name:"Super Poção"}];
   }
+  var tipEl = null;
+  function tipFill(b){
+    var t = b._tip, tp = $("skTip"); if (!t) return false;
+    tp.innerHTML = "";
+    var n = document.createElement("b"); n.textContent = t.n; tp.appendChild(n);
+    if (t.d){ var d = document.createElement("span"); d.textContent = t.d; tp.appendChild(d); }
+    if (t.s){ var e = document.createElement("em"); e.textContent = t.s; tp.appendChild(e); }
+    return true;
+  }
+  function showTip(b){
+    if (!tipFill(b)) return;
+    var tp = $("skTip"), br = b.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+    tipEl = b; tp.hidden = false;
+    var tw = tp.offsetWidth, cx = br.left + br.width / 2 - sr.left;
+    tp.style.left = clamp(cx, tw / 2 + 6, Math.max(tw / 2 + 6, sr.width - tw / 2 - 6)) + "px";
+    tp.style.bottom = (sr.bottom - br.top + 8) + "px";
+  }
+  function hideTip(b){ if (!b || tipEl === b){ $("skTip").hidden = true; tipEl = null; } }
   function buildSkbar(){
     var host = $("skbar"); host.innerHTML = ""; skEls = [];
     skSlots().forEach(function(sl){
       var b = document.createElement("button"); b.type = "button"; b.className = "sk";
       b.innerHTML = '<span class="skn">' + sl.n + '</span><span class="skii" hidden>II</span>' + SKI[sl.icon] + '<span class="skc"></span>';
       b.addEventListener("click", function(){
+        if (b._lp){ b._lp = false; return; }
         var ac = sl.pot ? potAct() : sl.act;
         if (mode === "combat") act(ac); else if (mode === "explore" && ac === "potion") usePotionOutside(); else if (mode === "explore" && ac === "super") useSuperOutside();
         if (cv.focus) cv.focus();
       });
-      if (sl.pot){
-        b.addEventListener("pointerenter", function(){ var tp = $("skTip"), br = b.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(); if (!b.getAttribute("data-tip")) return; tp.textContent = b.getAttribute("data-tip"); tp.hidden = false; tp.style.left = (br.left + br.width / 2 - sr.left) + "px"; tp.style.bottom = (sr.bottom - br.top + 6) + "px"; });
-        b.addEventListener("pointerleave", function(){ $("skTip").hidden = true; });
-      }
+      b.addEventListener("pointerenter", function(ev){ if (ev.pointerType !== "touch") showTip(b); });
+      b.addEventListener("pointerleave", function(){ clearTimeout(b._lpT); hideTip(b); });
+      b.addEventListener("pointerdown", function(ev){
+        b._lp = false;
+        if (ev.pointerType === "touch" || ev.pointerType === "pen"){ clearTimeout(b._lpT); b._lpT = setTimeout(function(){ b._lp = true; showTip(b); }, 350); }
+      });
+      b.addEventListener("pointerup", function(){ clearTimeout(b._lpT); if (b._lp) hideTip(b); });
+      b.addEventListener("pointercancel", function(){ clearTimeout(b._lpT); hideTip(b); });
+      b.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
       host.appendChild(b);
       skEls.push({el:b, sl:sl, cur:"potion", ii:b.querySelector(".skii"), cap:b.querySelector(".skc")});
     });
@@ -4308,7 +4846,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     if (!play) return;
     var need = needXp(S.lvl);
     $("xpFill").style.width = Math.min(100, Math.round(S.xp / need * 100)) + "%";
-    $("xpTx").textContent = "Nv " + S.lvl + " · " + S.xp + "/" + need + " XP" + (S.lvl >= 7 && !S.ogreDead && S.xp >= need ? " · derrote o Ogro" : "");
+    $("xpTx").textContent = "Nv " + S.lvl + " · " + S.xp + "/" + need + " XP" + (capBoss() && S.xp >= need ? " · derrote o " + capBoss().nm : "");
     if (skBuiltFor !== S.cls) buildSkbar();
     var c = S.combat, inC = mode === "combat" && !!c, mv = movesFor(), isM = kitOn(), isMg2 = S.cls === "mago";
     potFix();
@@ -4318,8 +4856,9 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
         if (o.cur !== ic){ o.cur = ic; var sv = o.el.querySelector("svg"); if (sv) sv.outerHTML = SKI[ic]; }
         o.ii.hidden = true; o.el.hidden = false; o.el.classList.toggle("off", !pon); o.cap.textContent = "x" + cnt; o.cap.classList.remove("surge");
         var tx = "5. " + pn + " · x" + cnt + " · recupera " + (sup ? 50 : 25) + " de vida" + (pon ? "" : (cnt <= 0 ? " (acabou)" : " (vida cheia)"));
+        o.el._tip = {n:"5. " + pn, d:"Recupera " + (sup ? 50 : 25) + " de vida. Você tem " + cnt + ". Escolha qual poção fica aqui na mochila (M).", s:pon ? "" : (cnt <= 0 ? "Acabou" : "Vida cheia")};
         o.el.setAttribute("data-tip", tx); o.el.removeAttribute("title"); o.el.setAttribute("aria-label", tx);
-        var tpe = $("skTip"); if (!tpe.hidden && tpe.textContent !== tx && o.el.matches(":hover")) tpe.textContent = tx;
+        if (tipEl === o.el) tipFill(o.el);
         return;
       }
       var a = o.sl.act, k = o.sl.key, on = false, cap = "";
@@ -4343,11 +4882,14 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       var nm = mv && mv[a] ? mv[a][0] : o.sl.name;
       o.el.classList.toggle("off", !on);
       o.cap.textContent = cap;
-      o.el.title = o.sl.n + ". " + nm + (on ? "" : " (indisponível)");
+      o.el.removeAttribute("title");
+      o.el._tip = {n:o.sl.n + ". " + nm, d:mv && mv[a] ? mv[a][1] : "", s:on ? "" : "Indisponível agora" + (cap ? " (" + cap + ")" : "")};
+      o.el.setAttribute("data-tip", o.el._tip.n);
+      if (tipEl === o.el) tipFill(o.el);
       o.el.setAttribute("aria-label", o.sl.n + ". " + nm + (on ? ", pronta" : ", indisponível"));
     });
   }
-  function render(){ updateHud(); updatePanels(); updateSkbar(); }
+  function render(){ if (rwShown && mode !== "explore") rwHide(); updateHud(); updatePanels(); updateSkbar(); }
 
   /* ---------- câmera ---------- */
   function aimCam(px, py, pz, lx, ly, lz, rate, dt){
@@ -4395,8 +4937,25 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       if (!S.seen[y * N + x]) continue;
       mmx.fillStyle = PAL[zoneOfU(S.U[y][x]) - 1][S.lv[y][x]]; mmx.fillRect(x * 2, y * 2, 2, 2);
     }
+    if (S.temple && S.seen[(S.temple.cy - 3) * N + S.temple.cx]){
+      var tq = S.temple;
+      mmx.strokeStyle = tq.solved ? "#9be08f" : "#c9a0ff"; mmx.lineWidth = 1.5; mmx.strokeRect((tq.cx - 5) * 2, tq.cy * 2, 22, 18);
+      mmx.fillStyle = mmx.strokeStyle; mmx.fillRect(tq.cx * 2 - 1.5, (tq.cy - 3) * 2 - 1.5, 4, 4);
+    }
+    if (S.grave && S.seen[(S.grave.cy - 9) * N + S.grave.cx]){
+      var gq = S.grave;
+      mmx.strokeStyle = "#7aa0c8"; mmx.lineWidth = 1.5; mmx.strokeRect((gq.cx - 7) * 2, (gq.cy - 6) * 2, 30, 26);
+      mmx.fillStyle = gq.bridge ? "#9be08f" : "#c9a0ff"; mmx.fillRect(gq.cx * 2 - 2, (gq.cy - 9) * 2 - 2, 5, 5);
+    }
+    if (S.shrine && S.seen[(S.shrine.cy - 3) * N + S.shrine.cx]){
+      var sq2 = S.shrine;
+      mmx.strokeStyle = sq2.solved ? "#9be08f" : "#d08a5a"; mmx.lineWidth = 1.5; mmx.strokeRect((sq2.cx - 4) * 2, (sq2.cy - 3) * 2, 18, 14);
+      mmx.fillStyle = mmx.strokeStyle; mmx.fillRect(sq2.cx * 2 - 1.5, (sq2.cy - 3) * 2 - 1.5, 4, 4);
+    }
+    if (S.runes && runesOn()) S.runes.forEach(function(r){ if (S.seen[clamp(r.y, 0, N - 1) * N + clamp(r.x, 0, N - 1)]){ mmx.fillStyle = "#000"; mmx.fillRect(r.wx / T * 2 - 3, r.wz / T * 2 - 3, 6, 6); mmx.fillStyle = r.lit ? RSYM[r.sym].c : "#8a8680"; mmx.fillRect(r.wx / T * 2 - 2, r.wz / T * 2 - 2, 4, 4); } });
+    if (S.planks) S.planks.forEach(function(pl){ if (pl.active && !pl.got && (pl.disc || S.seen[clamp(pl.y, 0, N - 1) * N + clamp(pl.x, 0, N - 1)])){ mmx.fillStyle = "#ffd36a"; mmx.fillRect(pl.wx / T * 2 - 2, pl.wz / T * 2 - 2, 5, 5); } });
     S.enemies.forEach(function(e){
-      if (S.seen[clamp(tileOf(e.z), 0, N - 1) * N + clamp(tileOf(e.x), 0, N - 1)] && Math.hypot(e.x - S.p.x, e.z - S.p.z) < 24){
+      if (!e.dormant && S.seen[clamp(tileOf(e.z), 0, N - 1) * N + clamp(tileOf(e.x), 0, N - 1)] && Math.hypot(e.x - S.p.x, e.z - S.p.z) < 24){
         mmx.fillStyle = e.boss ? "#ff5a3c" : "#d9644f"; mmx.fillRect(e.x / T * 2 - 1, e.z / T * 2 - 1, 3, 3);
       }
     });
@@ -4419,11 +4978,15 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     queue.sort(function(a, b){ return a.t - b.t; });
     while (queue.length && queue[0].t <= qt){ var ev = queue.shift(); ev.fn(); }
 
-    if (mode === "explore"){ if (!(S && S.pend > 0)) updateExplore(dt); }
+    if (mode === "explore"){ if (!(S && S.pend > 0) && !eco.open && !rune.open) updateExplore(dt); }
     else if (mode === "combat") updateCombat(dt);
     if (!S) return;
     updateMerchant(dt);
     updateRespawn();
+    updateTemple(dt);
+    updateGrave(dt);
+    updateShrine(dt);
+    updateCrypt(dt);
 
     var i, p = S.p;
     if (mode !== "explore" && mode !== "combat") p.y = hAt(p.x, p.z);
@@ -4536,6 +5099,30 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     }
     S.propsDirty = inC || dirty;
   }
+  var ohpHost = null;
+  function ohpUpdate(){
+    if (!ohpHost) ohpHost = $("ohp");
+    var c = S && S.combat;
+    if (mode !== "combat" || !c){ if (!ohpHost.hidden){ ohpHost.hidden = true; ohpHost.innerHTML = ""; } return; }
+    ohpHost.hidden = false;
+    camera.updateMatrixWorld();
+    var w = cv.clientWidth, h = cv.clientHeight;
+    c.foes.forEach(function(f){
+      var el = f._ohp;
+      if (!el){ el = f._ohp = document.createElement("div"); el.className = "ohp"; el.innerHTML = '<span class="on"></span><div class="ob"><i></i></div>'; el._n = el.firstChild; el._i = el.querySelector("i"); el._nm = ""; }
+      if (el.parentNode !== ohpHost) ohpHost.appendChild(el);
+      var r = f.rig;
+      if (!r || f.dead || f.removed || f.vhp <= 0 || !r.root.parent){ el.style.display = "none"; return; }
+      var p = r.root.position;
+      _v.set(p.x, p.y + (r.dims.height || 1.8) + 0.45, p.z).project(camera);
+      if (_v.z > 1){ el.style.display = "none"; return; }
+      el.style.display = "";
+      el.style.transform = "translate(" + ((_v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-_v.y * 0.5 + 0.5) * h).toFixed(1) + "px) translate(-50%,-100%)";
+      var nm = f.name + " Nv " + f.lvl; if (el._nm !== nm){ el._nm = nm; el._n.textContent = nm; }
+      el._i.style.width = Math.max(0, Math.min(100, f.vhp / f.maxHp * 100)).toFixed(1) + "%";
+      el.classList.toggle("sel", f === c.enemy); el.classList.toggle("prot", !!nImm(f));
+    });
+  }
   function frame(ts){
     var raw = ((ts - last) / 1000) || 0, dt = Math.min(0.05, raw); last = ts;
     if (menuOpen) menuPause += raw;
@@ -4545,6 +5132,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     ambTick(dt);
     if (!menuOpen) updateProps(dt);
     renderer.render(scene, camera);
+    ohpUpdate();
     requestAnimationFrame(frame);
   }
 
@@ -4552,6 +5140,659 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var w = Math.max(280, Math.round(stageEl.clientWidth)), h = Math.round(cv.clientHeight) || 314;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+
+  /* ---------- templo do Eco (puzzle) ---------- */
+  var ecoPr = $("ecoPrompt");
+  var ECO_SYM = ["◆", "▲", "●", "★"];
+  var eco = {open:false, phase:"idle", idx:0, errs:0, tm:[]};
+  function ecoNear(){
+    var tp = S && S.temple;
+    if (!tp || tp.solved || S.arena || !S.cls) return false;
+    return mode === "explore" && !menuOpen && !(S.pend > 0) && !eco.open && !rwShown && Math.hypot(S.p.x - tp.sx, S.p.z - tp.sz) < 4.6;
+  }
+  function ecoSfx(kind, i){
+    var tp = S && S.temple; if (kind === "note" && tp) tp.pulse[i] = 1;
+    var A = AUD; if (!A.ctx || A.muted || A.ctx.state !== "running") return;
+    var t = A.ctx.currentTime + 0.01, o = audOut(0.9, 0), q;
+    if (kind === "note"){
+      var f = mF(12 + MOT[0][i]); mBell(t, f, 0.26, o); vOsc(t, f * 2, 0.5, 0.06, "triangle", o, {a:0.01, r:0.4});
+    } else if (kind === "err"){
+      audTone(t, 150, 80, 0.4, 0.3, "sawtooth", o); audNoise(t, 0.25, "lowpass", 700, 200, 1, 0.45, o);
+    } else if (kind === "ok"){
+      [0, 3, 7, 12, 15, 19].forEach(function(st, k){ mBell(t + k * 0.11, mF(12 + st), 0.2, o); });
+      swellNoise(t, 1.2, "highpass", 6000, 9000, 0.06, o, 0.2);
+    } else if (kind === "gate"){
+      swellNoise(t, 2.2, "lowpass", 500, 160, 0.5, o, 0.3); audTone(t, 55, 38, 2.2, 0.6, "sine", o);
+      for (q = 0; q < 6; q++) audNoise(t + 0.2 + q * 0.33, 0.12, "bandpass", 300 - q * 20, 150, 2, 0.4, o);
+    }
+  }
+  function ecoClear(){ eco.tm.forEach(clearTimeout); eco.tm = []; }
+  function ecoAt(ms, fn){ eco.tm.push(setTimeout(fn, ms)); }
+  function ecoFlash(i){ var b = $("ecoC").children[i]; if (!b) return; b.classList.add("on"); setTimeout(function(){ b.classList.remove("on"); }, 380); }
+  function ecoUI(){
+    var tp = S.temple, n = tp.round + 3, h = "", i;
+    $("ecoR").textContent = "Rodada " + (tp.round + 1) + " de 3 · " + n + " sons";
+    for (i = 0; i < n; i++) h += '<i class="' + (eco.phase === "input" && i < eco.idx ? "ok" : "") + '"></i>';
+    $("ecoP").innerHTML = h;
+    Array.prototype.forEach.call($("ecoC").children, function(b){ b.disabled = eco.phase !== "input"; });
+    $("ecoAgain").disabled = eco.phase === "play";
+    $("ecoH").textContent = eco.errs >= 3 && !tp.solved ? "Dica (ordem dos cristais): " + tp.seq.slice(0, n).map(function(v){ return ECO_SYM[v]; }).join(" ") : "";
+  }
+  function ecoRound(first){
+    var tp = S.temple, n = tp.round + 3, k;
+    ecoClear(); eco.phase = "play"; eco.idx = 0;
+    $("ecoS").textContent = "Escute com atenção…"; ecoUI();
+    for (k = 0; k < n; k++) (function(kk){ ecoAt((first ? 900 : 700) + kk * 700, function(){ ecoSfx("note", tp.seq[kk]); ecoFlash(tp.seq[kk]); }); })(k);
+    ecoAt((first ? 900 : 700) + n * 700 + 200, function(){
+      eco.phase = "input"; eco.idx = 0;
+      $("ecoS").textContent = "Sua vez: repita os " + n + " sons (toque nos cristais ou use as teclas 1 a 4)."; ecoUI();
+    });
+  }
+  function openEco(){
+    if (!ecoNear()) return;
+    eco.open = true; eco.errs = 0; down = {}; hold.f = hold.b = hold.tl = hold.tr = hold.sl = hold.sr = 0; joyZero(); S.pmoving = false; endDrag();
+    ecoPr.hidden = true; $("eco").hidden = false; ecoRound(true);
+  }
+  function closeEco(){ ecoClear(); eco.open = false; eco.phase = "idle"; $("eco").hidden = true; }
+  function applyGate(){
+    var tp = S.temple; if (!tp || !tp.gate) return;
+    var e = 1 - Math.pow(1 - clamp(tp.gateT, 0, 1), 3);
+    tp.gate.position.y = tp.gy - 4.6 * e;
+  }
+  function openGate(instant){
+    var tp = S.temple; if (!tp) return;
+    tp.gateOpen = true;
+    for (var x = tp.cx - 1; x <= tp.cx + 1; x++) S.obj[tp.cy][x] = null;
+    S.enemies.forEach(function(e){ if (e.guard && e.grp === "t") e.dormant = false; });
+    if (instant){ tp.gateT = 1; applyGate(); } else { tp.gateT = 0.001; shake(0.18); ecoSfx("gate"); }
+  }
+  function ecoSolve(){
+    var tp = S.temple; tp.solved = true; ecoClear(); eco.phase = "wait"; ecoSfx("ok");
+    $("ecoS").textContent = "O Eco responde! O portão do palácio começa a se abrir."; ecoUI();
+    ecoAt(1800, function(){ closeEco(); openGate(false); say("A estátua do Eco ressoa e o portão do palácio se abre. Algo desperta lá dentro…"); render(); });
+  }
+  function ecoPress(i){
+    if (!eco.open || eco.phase !== "input") return;
+    var tp = S.temple, n = tp.round + 3;
+    ecoSfx("note", i); ecoFlash(i);
+    if (i === tp.seq[eco.idx]){
+      eco.idx++;
+      if (eco.idx < n){ ecoUI(); return; }
+      eco.phase = "wait"; ecoUI();
+      if (tp.round >= 2){ ecoSolve(); return; }
+      tp.round++; eco.errs = 0;
+      $("ecoS").textContent = "Correto! Agora a estátua toca " + (tp.round + 3) + " sons.";
+      ecoAt(1300, function(){ ecoRound(false); });
+    } else {
+      eco.errs++; eco.phase = "wait"; ecoSfx("err");
+      $("ecoS").textContent = "O eco falhou. A estátua repete a rodada…"; ecoUI();
+      ecoAt(1400, function(){ ecoRound(false); });
+    }
+  }
+  function updateTemple(dt){
+    var tp = S && S.temple; if (!tp || !tp.statue) return;
+    if (tp.gateT > 0 && tp.gateT < 1){ tp.gateT = Math.min(1, tp.gateT + dt / 2.2); applyGate(); }
+    var mx = 0, i;
+    for (i = 0; i < 4; i++){
+      if (tp.pulse[i] > 0) tp.pulse[i] = Math.max(0, tp.pulse[i] - dt * 1.6);
+      var o = tp.statue.orbs[i], sc = 1 + tp.pulse[i] * 0.7;
+      o.scale.set(sc, sc, sc); o.position.y = 2.6 + Math.sin(clock * 1.6 + i * 1.3) * 0.12;
+      if (o.material) o.material.emissiveIntensity = (tp.solved ? 0.9 : 0.35) + tp.pulse[i] * 1.6;
+      mx = Math.max(mx, tp.pulse[i]);
+    }
+    tp.statue.light.intensity = tp.solved ? 0.5 + mx : mx * 1.4;
+    var want = ecoNear();
+    if (ecoPr.hidden === want) ecoPr.hidden = !want;
+  }
+  $("ecoC").addEventListener("click", function(ev){ var b = ev.target.closest ? ev.target.closest("button[data-n]") : null; if (b && !b.disabled) ecoPress(+b.getAttribute("data-n")); });
+  $("ecoAgain").addEventListener("click", function(){ if (eco.open && eco.phase !== "play") ecoRound(false); });
+  $("ecoX").addEventListener("click", closeEco);
+  ecoPr.addEventListener("click", function(){ openEco(); });
+  function cheatTemple(){
+    if (!S.cls || mode !== "explore" || S.combat || !S.temple) return;
+    var tp = S.temple; S.p.x = tp.sx; S.p.z = tp.sz - 4.0; S.p.yaw = 0; S.p.y = hAt(S.p.x, S.p.z); camInit = false; reveal();
+    say("Comando palacio: você foi levado diante da Estátua do Eco. Aproxime-se dela e aperte Enter (ou toque no botão).");
+  }
+  function cheatEcoOk(){
+    if (!S.cls || mode !== "explore" || S.combat || !S.temple || S.temple.solved) return;
+    S.temple.solved = true; S.temple.round = 2; openGate(false);
+    say("Comando ecook: o puzzle do Eco foi resolvido e o portão do palácio se abriu.");
+  }
+
+
+  /* ---------- Cripta Escura do Necromante: luz na escuridão ---------- */
+  var FLAME_T = 30;
+  var flameEl = $("flameHud"), dkEl = $("dk"), dkCtx = null;
+  function cryptInside(){
+    var c = S && S.crypt; if (!c) return false;
+    var tx = tileOf(S.p.x), tz = tileOf(S.p.z);
+    return tx >= c.cx - 8 && tx <= c.cx + 8 && tz >= c.cy - 9 && tz <= c.cy + 7;
+  }
+  function cryptOn(){ var c = S && S.crypt; return !!(c && (c.force || c.solved || S.puzzleAll || (S.bdone && S.bdone[7]) || c.bras.some(function(b){ return b.lit; }))); }
+  function cryptLitCount(){ return S.crypt.bras.filter(function(b){ return b.lit; }).length; }
+  function cryptNearestLit(e){
+    var c = S.crypt, best = null, bd = 1e9;
+    if (!c || c.solved) return null;
+    c.bras.forEach(function(b){ if (!b.lit) return; var d = Math.hypot(b.wx - e.x, b.wz - e.z); if (d < bd){ bd = d; best = b; } });
+    return best;
+  }
+  function cryptTarget(){
+    var c = S && S.crypt; if (!c || c.solved || !cryptInside()) return null;
+    var p = S.p, best = null, bd = 99, i;
+    if (!cryptOn()) return Math.hypot(c.tx - p.x, c.tz - p.z) < 3.2 ? {k:"lock", txt:"Cripta selada: derrote o Ogro das Cinzas"} : null;
+    for (i = 0; i < c.bras.length; i++){
+      var b = c.bras[i], d = Math.hypot(b.wx - p.x, b.wz - p.z);
+      if (!b.lit && d < 3.0 && d < bd){
+        bd = d; best = c.flame > 0 ? {k:"bra", b:b, txt:"Acender o braseiro (Enter)"} : {k:"brx", b:b, txt:"Braseiro apagado: traga a chama azul"};
+      }
+    }
+    if (!best && Math.hypot(c.tx - p.x, c.tz - p.z) < 3.2) best = {k:"torch", txt:c.flame > FLAME_T - 4 ? "A chama azul já está com você" : "Pegar a chama azul (Enter)"};
+    return best;
+  }
+  function cryptAct(t){
+    var c = S.crypt; if (!c) return;
+    if (t.k === "lock") say("A tocha está apagada. Uma força antiga sela esta cripta: derrote o Ogro das Cinzas (área 3) para despertá-la.");
+    else if (t.k === "torch"){
+      c.flame = FLAME_T; ecoSfx("note", 1); burst(S.p.x, S.p.y + 1.6, S.p.z, "#7fd4ff", 12, 2.5, 0.8, 0.14, 0);
+      say("Você pega a chama azul. Ela dura " + FLAME_T + " segundos: leve-a até um braseiro apagado.");
+    } else if (t.k === "bra") lightBrazier(t.b);
+    else if (t.k === "brx") say("O braseiro está frio. Pegue a chama azul na tocha perto da entrada e traga até aqui.");
+    rnPr.hidden = true;
+  }
+  function setBraLook(b){ if (b.fl) b.fl.visible = !!b.lit; }
+  function lightBrazier(b){
+    var c = S.crypt; if (!c || b.lit) return;
+    b.lit = true; setBraLook(b); ecoSfx("ok"); burst(b.wx, hAt(b.wx, b.wz) + 1.5, b.wz, "#ffb347", 18, 3, 0.9, 0.16, 0);
+    var n = cryptLitCount(); woodShow("🔥 Braseiros " + n + "/4");
+    if (n >= 4){ c.solved = true; say("Os quatro braseiros ardem juntos. O portão do santuário começa a descer…"); openCrypt(false); }
+    else say("Braseiro aceso (" + n + "/4). Cuidado: os mortos-vivos vão tentar apagá-lo.");
+  }
+  function applyCryptGate(){
+    var c = S && S.crypt; if (!c || !c.gate) return;
+    var e = 1 - Math.pow(1 - clamp(c.gateT, 0, 1), 3);
+    c.gate.position.y = c.gy - 3.8 * e;
+  }
+  function openCrypt(instant){
+    var c = S.crypt; if (!c) return;
+    for (var x = c.cx - 1; x <= c.cx + 1; x++) S.obj[c.cy + 3][x] = null;
+    c.bras.forEach(function(b){ b.lit = true; setBraLook(b); });
+    S.enemies = S.enemies.filter(function(e){ if (e.cz){ world.remove(e.rig.root); return false; } return true; });
+    S.enemies.forEach(function(e){ if (e.crypt){ e.dormant = false; if (!instant) e.cool = 3.5; } });
+    c.flame = 0;
+    if (instant){ c.gateT = 1; applyCryptGate(); } else { c.gateT = 0.001; shake(0.2); ecoSfx("gate"); }
+  }
+  function cryptSpawn(){
+    var c = S.crypt, live = S.enemies.filter(function(e){ return e.cz && !e.dead; }).length;
+    if (live >= 3) return;
+    for (var k = 0; k < 24; k++){
+      var tx = c.cx - 6 + Math.floor(Math.random() * 13), tz = c.cy - 7 + Math.floor(Math.random() * 9);
+      var wx = tx * T, wz = tz * T;
+      if (S.obj[tz][tx] || Math.hypot(wx - S.p.x, wz - S.p.z) < 9) continue;
+      spawnEnemy({key:BIGKEYS[Math.floor(Math.random() * BIGKEYS.length)], big:true, x:wx, z:wz, cz:true, cool:1.2});
+      return;
+    }
+  }
+  function cryptDark(on, dt){
+    var c = S.crypt, w = cv.clientWidth, h = cv.clientHeight;
+    var target = on ? 1 : 0;
+    c.dk += clamp(target - c.dk, -dt * 2, dt * 3);
+    dkEl.hidden = c.dk <= 0.01 && !on;
+    dkEl.style.opacity = c.dk.toFixed(2);
+    if (dkEl.hidden) return;
+    var cw = Math.max(2, Math.round(w / 2)), ch = Math.max(2, Math.round(h / 2));
+    if (dkEl.width !== cw || dkEl.height !== ch){ dkEl.width = cw; dkEl.height = ch; dkCtx = null; }
+    if (!dkCtx) dkCtx = dkEl.getContext("2d");
+    var g = dkCtx;
+    g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cw, ch); g.fillStyle = "rgba(3,5,12,0.95)"; g.fillRect(0, 0, cw, ch);
+    g.globalCompositeOperation = "destination-out";
+    camera.updateMatrixWorld();
+    function hole(x, y, z, r, force){
+      _v.set(x, y, z).project(camera);
+      var sx = (_v.x * 0.5 + 0.5) * cw, sy = (-_v.y * 0.5 + 0.5) * ch, R = r * ch;
+      if (_v.z > 1 || !isFinite(sx) || !isFinite(sy)){ if (!force) return; sx = cw / 2; sy = ch * 0.55; }
+      else if (force && (sx < 0 || sx > cw || sy < 0 || sy > ch)){ sx = cw / 2; sy = ch * 0.55; }
+      var gr = g.createRadialGradient(sx, sy, 0, sx, sy, R);
+      gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(0.55, "rgba(0,0,0,0.95)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 6.2832); g.fill();
+    }
+    hole(S.p.x, S.p.y + 1.4, S.p.z, c.flame > 0 ? 0.36 : 0.2, true);
+    hole(c.tx, 1.4, c.tz, 0.24);
+    c.bras.forEach(function(b){ if (b.lit) hole(b.wx, hAt(b.wx, b.wz) + 1.4, b.wz, 0.32); });
+    g.globalCompositeOperation = "source-over";
+  }
+  function updateCrypt(dt){
+    var c = S && S.crypt; if (!c) return;
+    var play = mode === "explore" && !menuOpen && !(S.pend > 0);
+    c.bras.forEach(function(b){ if (b.fl && b.lit){ var k = 1 + Math.sin(clock * 11 + b.i * 2) * 0.12; b.fl.scale.set(k, 1.1 - (k - 1), k); } });
+    if (c.flame > 0 && play){
+      c.flame -= dt;
+      if (c.flame <= 0){ c.flame = 0; say("A chama azul se apagou. Volte à tocha perto da entrada."); }
+    }
+    var inside = cryptInside(), on = cryptOn();
+    if (c.tg && c.tg.visible !== on) c.tg.visible = on;
+    if (inside && !on && !c.warned && play){ c.warned = true; say("A cripta está selada: a tocha azul não acende. Derrote o Ogro das Cinzas (área 3) para despertar este lugar."); }
+    if (play && inside && !c.solved && on){
+      c.spawnT -= dt;
+      if (c.spawnT <= 0){ c.spawnT = 9; cryptSpawn(); }
+      c.bras.forEach(function(b){
+        if (!b.lit) return;
+        for (var i = 0; i < S.enemies.length; i++){
+          var e = S.enemies[i];
+          if (e.cz && !e.dormant && Math.hypot(e.x - b.wx, e.z - b.wz) < 2.0){
+            b.lit = false; setBraLook(b); ecoSfx("err"); burst(b.wx, hAt(b.wx, b.wz) + 1.4, b.wz, "#555", 14, 2, 0.8, 0.15, 0);
+            say("Um morto-vivo apagou um braseiro! (" + cryptLitCount() + "/4)"); woodShow("🔥 Braseiros " + cryptLitCount() + "/4"); break;
+          }
+        }
+      });
+    }
+    if (c.gateT > 0 && c.gateT < 1){ c.gateT = Math.min(1, c.gateT + dt / 2.4); applyCryptGate(); }
+    var showHud = play && inside && !c.solved && on;
+    var htxt = showHud ? "🔥 Braseiros " + cryptLitCount() + "/4" + (c.flame > 0 ? "  ·  chama azul " + Math.ceil(c.flame) + "s" : "  ·  sem chama") : "";
+    if (showHud){ if (flameEl.textContent !== htxt) flameEl.textContent = htxt; }
+    if (flameEl.hidden === showHud) flameEl.hidden = !showHud;
+    cryptDark(mode === "explore" && inside && !c.solved && on, dt);
+  }
+  function buildCrypt(){
+    var c = S.crypt, cx = c.cx, cy = c.cy, gy = c.gy, i, k;
+    var stone = pmat("#4f5560"), stoneD = pmat("#363a44"), floor = pmat("#23262e"), bone = pmat("#cfc8b0"), iron = pmat("#2b2c33");
+    function put(g, x, y, z){ g.position.set(x, y, z); world.add(g); return g; }
+    function wallAt(wi, wj){
+      var g = new THREE.Group(), hh = 3.4 + hash(wi, wj) * 0.7;
+      g.add(box(T * 0.98, hh, T * 0.74, stone, 0, hh / 2, 0)); g.add(box(T * 0.72, 0.4, T * 0.92, stoneD, 0, hh + 0.12, 0));
+      put(g, wi * T, gy - 0.05, wj * T); S.props.push({g:g, x:wi * T, z:wj * T, s:1, k:1, cr:4.5});
+    }
+    for (i = cx - 8; i <= cx + 8; i++){ if (i < cx - 1 || i > cx + 1) wallAt(i, cy - 8); wallAt(i, cy + 7); }
+    for (k = cy - 7; k <= cy + 6; k++){ wallAt(cx - 8, k); wallAt(cx + 8, k); }
+    for (i = cx - 3; i <= cx + 3; i++) if (i < cx - 1 || i > cx + 1) wallAt(i, cy + 3);
+    for (k = cy + 4; k <= cy + 6; k++){ wallAt(cx - 3, k); wallAt(cx + 3, k); }
+    var door = new THREE.Group();
+    door.add(box(T * 3, 3.8, 0.8, iron, 0, 1.9, 0));
+    for (k = 0; k < 5; k++) door.add(box(0.18, 3.4, 0.12, stoneD, -2.6 + k * 1.3, 1.9, -0.46));
+    door.add(sph(0.45, bone, 0, 2.2, -0.5, 1, 1.2, 0.5));
+    put(door, cx * T, gy, (cy + 3) * T); c.gate = door;
+    if (c.solved){ c.gateT = 1; door.position.y = gy - 3.8; }
+    var fl = box(T * 15, 0.08, T * 11, floor, 0, 0, 0); fl.castShadow = false; put(fl, cx * T, gy, (cy - 2) * T);
+    var fl2 = box(T * 5, 0.08, T * 3, floor, 0, 0, 0); fl2.castShadow = false; put(fl2, cx * T, gy, (cy + 5) * T);
+    [[-3, -2], [3, -2], [-3, 2], [3, 2], [0, -5]].forEach(function(o, oi){ if (oi === 4) return;
+      var g = new THREE.Group(); g.add(cyl(0.6, 0.7, 3.8, stone, 0, 1.9, 0, 8)); g.add(box(1.7, 0.4, 1.7, stoneD, 0, 3.9, 0));
+      put(g, (cx + o[0] * 1) * T + (o[0] < 0 ? -2.5 : 2.5), gy, (cy + o[1]) * T); });
+    // braseiros
+    var fireM = basicMat("#ff9a2a", 0.95), fireM2 = basicMat("#ffe27a", 0.95);
+    c.bras.forEach(function(b){
+      var g = new THREE.Group();
+      g.add(cyl(0.35, 0.22, 1.1, iron, 0, 0.55, 0, 8)); g.add(cyl(0.9, 0.5, 0.45, iron, 0, 1.3, 0, 10));
+      var fg = new THREE.Group(); fg.add(cone(0.6, 1.5, fireM, 0, 2.2, 0, 6)); fg.add(cone(0.32, 1.0, fireM2, 0, 2.0, 0, 6)); fg.position.y = 0; g.add(fg);
+      b.fl = fg; fg.visible = !!b.lit;
+      put(g, b.wx, hAt(b.wx, b.wz) - 0.02, b.wz); b.g = g;
+    });
+    // tocha azul
+    var tg = new THREE.Group(), blueM = basicMat("#6ac8ff", 0.95), blueM2 = basicMat("#d6f3ff", 0.95);
+    tg.add(cyl(0.16, 0.22, 2.4, iron, 0, 1.2, 0, 6)); tg.add(cyl(0.5, 0.3, 0.4, iron, 0, 2.55, 0, 8));
+    tg.add(cone(0.42, 1.2, blueM, 0, 3.4, 0, 6)); tg.add(cone(0.22, 0.8, blueM2, 0, 3.25, 0, 6));
+    put(tg, c.tx, hAt(c.tx, c.tz) - 0.02, c.tz); c.tg = tg;
+  }
+  function cheatCripta(solve){
+    if (!S.cls || mode !== "explore" || S.combat || !S.crypt) return;
+    var c = S.crypt; c.force = true;
+    if (solve && !c.solved){ c.solved = true; openCrypt(false); }
+    S.p.x = c.cx * T; S.p.z = (c.cy - 10) * T; S.p.yaw = 0; S.p.y = hAt(S.p.x, S.p.z); camInit = false; reveal();
+    say(solve ? "Comando luzok: braseiros acesos, o portão do santuário se abre." : "Comando cripta10: você foi levado à entrada da Cripta Escura. Pegue a chama azul e acenda os 4 braseiros.");
+    render();
+  }
+
+  function cheatPuzzle10(){
+    if (!S.cls || mode !== "explore" || S.combat) return;
+    if (S.puzzleAll){ say("Comando puzzle10: todos os puzzles já estavam disponíveis."); return; }
+    S.puzzleAll = true;
+    if (S.planks) syncPlanks(S.planks.filter(function(q){ return q.got; }).map(function(q){ return q.id; }));
+    say("Comando puzzle10: todos os puzzles estão disponíveis para concluir: o Eco no palácio, as 4 madeiras da ponte no cemitério e as runas do Santuário do Ogro e a Cripta Escura do Necromante. Nenhum foi resolvido.");
+    woodShow("🪵 Madeira: " + S.wood + "/4");
+    render();
+  }
+
+  /* ---------- cemitério (ponte, madeiras, ondas, tumba) ---------- */
+  var brPr = $("brPrompt"), woodEl = $("woodCnt"), woodTm = 0;
+  function woodShow(msg){
+    woodEl.textContent = msg || ("🪵 Madeira: " + S.wood + "/4"); woodEl.hidden = false;
+    clearTimeout(woodTm); woodTm = setTimeout(function(){ woodEl.hidden = true; }, 5000);
+  }
+  function graveSfx(kind){
+    var A = AUD; if (!A.ctx || A.muted || A.ctx.state !== "running") return;
+    var t = A.ctx.currentTime + 0.01, o = audOut(0.9, 0), q;
+    if (kind === "wood"){
+      audNoise(t, 0.1, "lowpass", 900, 300, 1, 0.5, o); audTone(t, 190, 110, 0.16, 0.4, "triangle", o);
+      audTone(t + 0.1, 880, 880, 0.35, 0.14, "sine", o); audTone(t + 0.2, 1320, 1320, 0.45, 0.12, "sine", o);
+    } else if (kind === "hammer"){
+      for (q = 0; q < 6; q++){ audNoise(t + q * 0.3, 0.08, "bandpass", 1500, 600, 3, 0.55, o); audTone(t + q * 0.3, 170, 90, 0.12, 0.35, "triangle", o); }
+      swellNoise(t + 1.6, 0.7, "lowpass", 600, 300, 0.3, o, 0.3);
+    } else if (kind === "rise"){
+      swellNoise(t, 2.2, "lowpass", 420, 120, 0.5, o, 0.4); audTone(t, 62, 40, 2.2, 0.6, "sine", o);
+      mBell(t + 0.7, mF(-12), 0.3, o); mBell(t + 1.2, mF(-9), 0.28, o); mBell(t + 1.7, mF(-5), 0.26, o);
+    } else if (kind === "mages"){
+      swellNoise(t, 1.2, "bandpass", 900, 500, 0.4, o, 0.3);
+      [0, 3, 6].forEach(function(st2, k){ mBell(t + k * 0.18, mF(12 + st2), 0.16, o); });
+    }
+  }
+  function brNear(){
+    var gv = S && S.grave;
+    if (!gv || gv.bridge || S.arena || !S.cls) return false;
+    return mode === "explore" && !menuOpen && !(S.pend > 0) && !eco.open && !rwShown && Math.hypot(S.p.x - gv.sx, S.p.z - gv.sz) < 5.2;
+  }
+  function buildPlanks(){
+    if (!S.planks) return;
+    var wood = pmat("#a8743a"), woodL = pmat("#c99a5a");
+    S.planks.forEach(function(pl){
+      var g = new THREE.Group();
+      g.add(box(1.7, 0.16, 0.44, wood, 0, 0.1, 0)); g.add(box(1.7, 0.17, 0.12, woodL, 0, 0.11, 0.1));
+      var sp = mesh(new THREE.OctahedronGeometry(0.32, 0), pmat("#ffd36a", {emissive:"#ffb83a"}), 0, 2.0, 0); sp.castShadow = false; g.add(sp);
+    g.position.set(pl.wx, hAt(pl.wx, pl.wz), pl.wz); g.rotation.y = hash(pl.x, pl.y) * 6.28; world.add(g);
+      pl.g = g; g.visible = !!pl.active && !pl.got;
+    });
+  }
+  function syncPlanks(collected){
+    if (!S.planks) return;
+    S.planks.forEach(function(pl){
+      if (collected.indexOf(pl.id) >= 0) pl.got = true;
+      pl.active = !!(S.puzzleAll || (S.bdone && S.bdone[5]));
+      if (pl.g) pl.g.visible = pl.active && !pl.got;
+    });
+  }
+  function activatePlanks(){
+    if (!S.planks || !S.planks.length) return "";
+    S.planks.forEach(function(pl){ pl.active = true; if (pl.g && !pl.got) pl.g.visible = true; });
+    return "Quatro pedaços de madeira surgiram espalhados pelas Ruínas Sombrias, cada um com um cristal dourado flutuando acima (procure-os; os que você vir ficam marcados no minimapa). Eles servem para construir a ponte do cemitério.";
+  }
+  function takePlank(pl){
+    pl.got = true; if (pl.g) pl.g.visible = false; S.wood = Math.min(4, S.wood + 1);
+    graveSfx("wood"); burst(pl.wx, hAt(pl.wx, pl.wz) + 0.8, pl.wz, "#ffd36a", 14, 3, 0.7, 0.14, 0);
+    popAt(S.p.x, S.p.y + 2.6, S.p.z, "+1 MADEIRA", "info");
+    say("Você pegou um pedaço de madeira (" + S.wood + "/4)." + (S.wood >= 4 ? " Leve-os até a margem do rio, diante do cemitério, e construa a ponte." : ""));
+    woodShow(); render();
+  }
+  function bridgeTiles(){
+    var gv = S.grave;
+    for (var x = gv.cx - 1; x <= gv.cx + 1; x++){ S.lv[gv.cy - 8][x] = gv.tl; S.lv[gv.cy - 7][x] = gv.tl; }
+  }
+  function applyBridge(){
+    var gv = S.grave; if (!gv || !gv.bridgeG) return;
+    var k = clamp(gv.bridgeT, 0, 1);
+    gv.bridgeG.children.forEach(function(ch){ ch.visible = (ch.userData.t || 0) <= k + 0.0001; });
+    if (gv.stumps) gv.stumps.visible = !gv.bridge;
+  }
+  function applyGraveGate(){
+    var gv = S.grave; if (!gv || !gv.gate) return;
+    var e = 1 - Math.pow(1 - clamp(gv.gateT, 0, 1), 3);
+    gv.gate.position.y = gv.gy - 3.6 * e;
+  }
+  function openGraveGate(instant){
+    var gv = S.grave; if (!gv) return;
+    gv.gateOpen = true;
+    for (var x = gv.cx - 1; x <= gv.cx + 1; x++) S.obj[gv.cy - 5][x] = null;
+    S.enemies.forEach(function(e){ if (e.guard && e.grp === "g1") e.dormant = false; });
+    if (instant){ gv.gateT = 1; applyGraveGate(); } else { gv.gateT = 0.001; shake(0.15); ecoSfx("gate"); }
+  }
+  function buildBridge(){
+    var gv = S.grave;
+    if (!brNear() || S.wood < 4) return;
+    S.wood = 0; gv.bridge = true; gv.bridgeT = 0.001; applyBridge();
+    graveSfx("hammer"); woodShow("🪵 Construindo a ponte…");
+    say("Você encaixa as quatro madeiras e começa a construir a ponte sobre o rio.");
+    brPr.hidden = true; render();
+  }
+  function bridgeDone(){
+    bridgeTiles(); openGraveGate(false);
+    say("A ponte está pronta! O portão do cemitério se abre com um rangido. Cuidado com o que vigia lá dentro.");
+    woodShow("Ponte construída!"); render();
+  }
+  function spawnMages(quiet){
+    var gv = S.grave; if (!gv) return;
+    [[-2, -1], [2, -1], [0, 0]].forEach(function(o){
+      spawnEnemy({key:"evilmage", big:false, x:(gv.cx + o[0]) * T, z:(gv.cy + o[1]) * T, stay:true, guard:true, grp:"g2", cool:quiet ? 0 : 2.2});
+    });
+    if (!quiet){ graveSfx("mages"); shake(0.12); }
+  }
+  function wakeSkelBoss(){
+    var gv = S.grave, kb = S.enemies.filter(function(e){ return e.grave; })[0];
+    if (!kb) return "";
+    kb.dormant = false; kb.hidden = false; kb.cool = 3.4; kb.riseT = 1.8; if (kb.rig) kb.rig.root.visible = true;
+    gv.lidT = 0.001; shake(0.25); graveSfx("rise"); burst(kb.x, kb.y + 0.5, kb.z, "#8fe08a", 24, 4, 1.0, 0.18, 0);
+    return "A tumba se abre e o Cavaleiro Ossudo se ergue!";
+  }
+  function graveWake(foes){
+    var gv = S.grave; if (!gv) return "";
+    var g = foes.filter(function(f){ return f.guard && (f.grp === "g1" || f.grp === "g2"); })[0];
+    if (!g) return "";
+    if (g.grp === "g1" && !S.enemies.some(function(e){ return e.guard && e.grp === "g1"; })){
+      gv.wave = 1; spawnMages(false);
+      return "Os esqueletos caíram, mas três Magos do Mal emergem das sombras do cemitério!";
+    }
+    if (g.grp === "g2" && !S.enemies.some(function(e){ return e.guard && e.grp === "g2"; })){
+      gv.wave = 2; return wakeSkelBoss();
+    }
+    return "";
+  }
+  function updateGrave(dt){
+    if (!S) return;
+    var p = S.p, gv = S.grave;
+    if (S.planks){
+      S.planks.forEach(function(pl){
+        if (!pl.g || !pl.g.visible) return;
+        pl.g.rotation.y += dt * 0.6;
+        if (!pl.disc && Math.hypot(pl.wx - p.x, pl.wz - p.z) < 14 * T) pl.disc = true;
+        if (pl.g.children[2]) pl.g.children[2].position.y = 2.0 + Math.sin(clock * 2 + pl.id) * 0.18;
+        if (mode === "explore" && !eco.open && !(S.pend > 0) && !menuOpen && Math.hypot(pl.wx - p.x, pl.wz - p.z) < 1.8) takePlank(pl);
+      });
+    }
+    if (!gv) return;
+    if (gv.bridge && gv.bridgeT > 0 && gv.bridgeT < 1){
+      gv.bridgeT = Math.min(1, gv.bridgeT + dt / 2.4); applyBridge();
+      if (gv.bridgeT >= 1) bridgeDone();
+    }
+    if (gv.gateT > 0 && gv.gateT < 1){ gv.gateT = Math.min(1, gv.gateT + dt / 2.0); applyGraveGate(); }
+    if (gv.lidT > 0 && gv.lidT < 1 && gv.lid){
+      gv.lidT = Math.min(1, gv.lidT + dt / 1.6);
+      var le = 1 - Math.pow(1 - gv.lidT, 3); gv.lid.position.x = le * 2.4; gv.lid.rotation.y = le * 0.4;
+    }
+    S.enemies.forEach(function(e){
+      if (e.riseT > 0){ e.riseT = Math.max(0, e.riseT - dt); e.y = hAt(e.x, e.z) - 3.2 * (e.riseT / 1.8); }
+    });
+    if (gv.light) gv.light.intensity = 0.55 + 0.25 * Math.sin(clock * 2.2) + (gv.wave >= 1 ? 0.3 : 0);
+    var want = brNear();
+    if (want){
+      var txt = S.wood >= 4 ? "Construir a ponte (Enter)" : "A ponte está destruída: madeira " + S.wood + "/4";
+      if (brPr.textContent !== txt) brPr.textContent = txt;
+      brPr.disabled = S.wood < 4;
+    }
+    if (brPr.hidden === want) brPr.hidden = !want;
+  }
+  brPr.addEventListener("click", function(){ buildBridge(); });
+  function buildGrave(){
+    var gv = S.grave, cx = gv.cx, cy = gv.cy, gy = gv.gy, i, k;
+    var stone = pmat("#7d7a73"), stoneD = pmat("#5a5852"), iron = pmat("#2c2c33"), woodM = pmat("#8a5a2b"), woodD = pmat("#6e4520"), bone = pmat("#d8d2c0"), dirt = pmat("#3a372f");
+    function put(g, x, y, z){ g.position.set(x, y, z); world.add(g); return g; }
+    function fence(fi, fj, vert){
+      var g = new THREE.Group();
+      g.add(box(T, 0.9, T * 0.5, stone, 0, 0.45, 0));
+      for (var b = 0; b < 4; b++) g.add(cyl(0.07, 0.07, 1.9, iron, -1.0 + b * 0.67, 1.85, 0, 6));
+      g.add(box(T, 0.1, 0.12, iron, 0, 2.5, 0)); g.add(box(T, 0.1, 0.12, iron, 0, 1.4, 0));
+      g.add(cone(0.14, 0.4, iron, -1.2, 2.9, 0, 4)); g.add(cone(0.14, 0.4, iron, 1.2, 2.9, 0, 4));
+      g.rotation.y = vert ? Math.PI / 2 : 0;
+      g.position.set(fi * T, gy - 0.05, fj * T); world.add(g);
+      S.props.push({g:g, x:fi * T, z:fj * T, s:1, k:1, cr:4.5});
+    }
+    for (i = cx - 6; i <= cx + 6; i++){ if (i < cx - 1 || i > cx + 1) fence(i, cy - 5, false); fence(i, cy + 5, false); }
+    for (k = cy - 4; k <= cy + 4; k++){ fence(cx - 6, k, true); fence(cx + 6, k, true); }
+    var door = new THREE.Group();
+    door.add(box(T * 3, 0.25, 0.3, iron, 0, 3.0, 0)); door.add(box(T * 3, 0.25, 0.3, iron, 0, 1.4, 0)); door.add(box(T * 3, 0.3, 0.3, iron, 0, 0.2, 0));
+    for (k = 0; k < 11; k++){ door.add(cyl(0.07, 0.07, 3.2, iron, -3.5 + k * 0.7, 1.6, 0, 6)); door.add(cone(0.12, 0.35, iron, -3.5 + k * 0.7, 3.3, 0, 4)); }
+    door.add(sph(0.38, bone, 0, 2.2, -0.2));
+    put(door, cx * T, gy, (cy - 5) * T); gv.gate = door;
+    [-1, 1].forEach(function(sd){
+      var pp = new THREE.Group(); pp.add(box(1.0, 3.6, 1.0, stoneD, 0, 1.8, 0)); pp.add(cone(0.55, 0.9, stone, 0, 4.0, 0, 4)); pp.add(sph(0.25, bone, 0, 4.7, 0));
+      put(pp, cx * T + sd * 4.4, gy - 0.05, (cy - 5) * T);
+      S.props.push({g:pp, x:cx * T + sd * 4.4, z:(cy - 5) * T, s:1, k:1, cr:4.5});
+    });
+    if (gv.gateOpen){ gv.gateT = 1; door.position.y = gy - 3.6; }
+    var fl = box(T * 11, 0.08, T * 9, dirt, 0, 0, 0); fl.castShadow = false; put(fl, cx * T, gy, cy * T);
+    var pth = box(T * 1.6, 0.1, T * 4.5, stoneD, 0, 0, 0); pth.castShadow = false; put(pth, cx * T, gy + 0.01, (cy - 2.6) * T);
+    var tb = new THREE.Group();
+    tb.add(box(5.0, 1.3, 2.6, stone, 0, 0.65, 0));
+    [-2.3, 2.3].forEach(function(px){ tb.add(cone(0.35, 1.6, stoneD, px, 2.1, -1.1, 4)); tb.add(cone(0.35, 1.6, stoneD, px, 2.1, 1.1, 4)); });
+    tb.add(sph(0.42, bone, 0, 1.45, -1.55)); tb.add(box(0.12, 0.14, 0.06, pmat("#101010"), -0.15, 1.5, -1.92)); tb.add(box(0.12, 0.14, 0.06, pmat("#101010"), 0.15, 1.5, -1.92));
+    var lid = new THREE.Group(); lid.add(box(5.4, 0.5, 2.9, stoneD, 0, 0, 0)); lid.position.set(0, 1.55, 0); tb.add(lid); gv.lid = lid;
+    put(tb, cx * T, gy, (cy + 4) * T);
+    if (gv.wave >= 2 || gv.lidT >= 1){ lid.position.x = 2.4; lid.rotation.y = 0.4; gv.lidT = 1; }
+    var li = new THREE.PointLight(0x6fe08a, 0.7, 13); li.position.set(cx * T, gy + 2.6, (cy + 2.5) * T); world.add(li); gv.light = li;
+    var stm = new THREE.Group();
+    [-1, 1].forEach(function(sd){
+      [(cy - 8.5) * T - 0.3, (cy - 6.5) * T + 0.3].forEach(function(zz, zi){
+        var h = zi ? 1.1 : 0.7; stm.add(cyl(0.22, 0.26, h, woodD, cx * T + sd * 3.95, gy + h / 2 - 0.1, zz, 6));
+      });
+    });
+    stm.add(box(1.5, 0.1, 0.4, woodM, cx * T - 2.0, gy - 0.35, (cy - 8.2) * T)); stm.add(box(1.2, 0.1, 0.4, woodM, cx * T + 1.0, gy - 0.4, (cy - 7.0) * T));
+    world.add(stm); gv.stumps = stm;
+    var br = new THREE.Group(), z0 = (cy - 8.5) * T - 0.5, z1 = (cy - 6.5) * T + 0.5, L = z1 - z0, nb = 12;
+    for (i = 0; i < nb; i++){ var bd = box(T * 3, 0.14, L / nb - 0.06, i % 2 ? woodM : woodD, 0, 0, 0); bd.position.set(cx * T, gy + 0.03, z0 + (i + 0.5) * L / nb); bd.userData.t = (i + 1) / nb; br.add(bd); }
+    [-3.0, 3.0].forEach(function(bx){
+      var bm = box(0.3, 0.3, L, woodD, cx * T + bx, gy - 0.18, (z0 + z1) / 2); bm.userData.t = 0.2; br.add(bm);
+      [0.2, 0.5, 0.8].forEach(function(f){ var pl2 = cyl(0.22, 0.22, 2.4, woodD, cx * T + bx, gy - 1.1, z0 + L * f, 6); pl2.userData.t = 0.2; br.add(pl2); });
+    });
+    [-3.8, 3.8].forEach(function(bx){
+      for (k = 0; k < 5; k++){ var po = cyl(0.12, 0.12, 1.3, woodD, cx * T + bx, gy + 0.65, z0 + 0.3 + k * (L - 0.6) / 4, 6); po.userData.t = 0.6; br.add(po); }
+      var rl = box(0.12, 0.12, L, woodM, cx * T + bx, gy + 1.15, (z0 + z1) / 2); rl.userData.t = 0.7; br.add(rl);
+    });
+    world.add(br); gv.bridgeG = br;
+    if (gv.bridge) gv.bridgeT = 1;
+    applyBridge();
+  }
+
+  /* ---------- Santuário do Ogro: puzzle das runas ---------- */
+  var rune = {open:false};
+  var RSYM = [{g:"◆", c:"#4aa8ff", n:"azul"}, {g:"▲", c:"#5fdc7a", n:"verde"}, {g:"●", c:"#ff5a4a", n:"vermelha"}, {g:"★", c:"#ffd36a", n:"dourada"}];
+  var rnPr = $("rnPrompt"), rnAct0 = null;
+  var RUNE_STEPS = $("runeSteps").innerHTML;
+  function runesOn(){ var sh = S && S.shrine; return !!(sh && (sh.force || sh.solved || S.puzzleAll || (S.bdone && S.bdone[6]))); }
+  function rnTarget(){
+    if (!S || !S.cls || S.arena || mode !== "explore" || menuOpen || S.pend > 0 || eco.open || rune.open || rwShown) return null;
+    var ct = cryptTarget(); if (ct) return ct;
+    var sh = S.shrine; if (!sh) return null;
+    var p = S.p, best = null, bd = 99, i;
+    for (i = 0; i < S.runes.length; i++){
+      var r = S.runes[i], d = Math.hypot(r.wx - p.x, r.wz - p.z);
+      if (runesOn() && !sh.solved && !r.lit && d < 3.2 && d < bd){ best = {k:"rune", r:r}; bd = d; }
+    }
+    if (!best && Math.hypot(sh.tx - p.x, sh.tz - p.z) < 3.8) best = {k:"tab"};
+    return best;
+  }
+  function rnAct(){
+    var t = rnTarget(); if (!t) return;
+    if (t.k === "tab") openTablet(); else if (t.k === "rune") touchRune(t.r); else cryptAct(t);
+  }
+  function openTablet(){
+    var sh = S.shrine; if (!sh) return;
+    var on = runesOn();
+    $("runeLead").textContent = on ? "Toque as 4 runas do mapa nesta ordem:" : "A tábua está selada. As runas ainda dormem.";
+    $("runeSeq").innerHTML = on ? sh.seq.map(function(sy, i){ var m = RSYM[sy]; return '<span style="color:' + m.c + '">' + m.g + '<small>' + (i + 1) + '</small></span>'; }).join("") : '<span style="color:#8a8680">? ? ? ?</span>';
+    $("runeSteps").innerHTML = on ? RUNE_STEPS : '<li>Primeiro conclua o <b>puzzle da ponte</b>: derrote o <b>Cavaleiro Ossudo</b> no cemitério da área 2.</li><li>Depois disso as runas despertam e a ordem aparece aqui.</li>';
+    rune.open = true; down = {}; hold.f = hold.b = hold.tl = hold.tr = hold.sl = hold.sr = 0; joyZero(); S.pmoving = false; endDrag();
+    $("runeP").hidden = false; rnPr.hidden = true;
+  }
+  function closeTablet(){ rune.open = false; $("runeP").hidden = true; }
+  $("runeX").addEventListener("click", closeTablet);
+  rnPr.addEventListener("click", function(){ rnAct(); });
+  function setRuneLook(r){
+    if (!r.orb) return;
+    r.orb.material = r.lit ? r.on : r.off;
+  }
+  function touchRune(r){
+    var sh = S.shrine; if (!sh || sh.solved || r.lit) return;
+    if (r.sym === sh.seq[sh.step]){
+      r.lit = true; setRuneLook(r); ecoSfx("note", sh.step); sh.step++;
+      burst(r.wx, hAt(r.wx, r.wz) + 2.2, r.wz, RSYM[r.sym].c, 14, 3, 0.9, 0.16, 0);
+      if (sh.step >= 4){
+        sh.solved = true; ecoSfx("ok"); woodShow("✦ Runas 4/4 — o portão do santuário se abre!");
+        say("As quatro runas brilham juntas. O portão do Santuário do Ogro começa a descer…");
+        openShrine(false);
+      } else { woodShow("✦ Runas " + sh.step + "/4"); say("A runa " + RSYM[r.sym].n + " se acende (" + sh.step + "/4)."); }
+    } else {
+      ecoSfx("err"); shake(0.1);
+      S.runes.forEach(function(q){ if (q.lit){ q.lit = false; setRuneLook(q); burst(q.wx, hAt(q.wx, q.wz) + 2.2, q.wz, "#aa3030", 8, 2, 0.7, 0.14, 0); } });
+      sh.step = 0; woodShow("✦ Ordem errada! As runas se apagaram (0/4)");
+      say("Ordem errada! Todas as runas se apagam. Releia a Tábua das Runas perto do portão do santuário.");
+    }
+    rnPr.hidden = true; render();
+  }
+  function applyShrineGate(){
+    var sh = S && S.shrine; if (!sh || !sh.gate) return;
+    var e = 1 - Math.pow(1 - clamp(sh.gateT, 0, 1), 3);
+    sh.gate.position.y = sh.gy - 3.8 * e;
+  }
+  function openShrine(instant){
+    var sh = S.shrine; if (!sh) return;
+    for (var x = sh.cx - 1; x <= sh.cx + 1; x++) S.obj[sh.cy - 3][x] = null;
+    S.enemies.forEach(function(e){ if (e.lair){ e.dormant = false; if (!instant) e.cool = 3.2; } });
+    if (instant){ sh.gateT = 1; applyShrineGate(); } else { sh.gateT = 0.001; shake(0.15); ecoSfx("gate"); }
+  }
+  function updateShrine(dt){
+    var sh = S && S.shrine;
+    if (!sh){ var t0 = rnTarget(); if (t0 && t0.txt && rnPr.textContent !== t0.txt) rnPr.textContent = t0.txt; if (rnPr.hidden === !!t0) rnPr.hidden = !t0; return; }
+    var ron = runesOn();
+    S.runes.forEach(function(r){
+      if (r.g && r.g.visible !== ron) r.g.visible = ron;
+      if (r.orb){ r.orb.position.y = 2.7 + Math.sin(clock * 2 + r.id) * 0.12; r.orb.rotation.y = clock * 1.4; }
+    });
+    if (sh.gateT > 0 && sh.gateT < 1){ sh.gateT = Math.min(1, sh.gateT + dt / 2.2); applyShrineGate(); }
+    var t = rnTarget(), want = !!t;
+    if (want){
+      var txt = t.txt ? t.txt : t.k === "tab" ? "Ler a Tábua das Runas (Enter)" : "Tocar a runa " + RSYM[t.r.sym].n + " " + RSYM[t.r.sym].g + " (Enter)";
+      if (rnPr.textContent !== txt) rnPr.textContent = txt;
+    }
+    if (rnPr.hidden === want) rnPr.hidden = !want;
+  }
+  function buildShrine(){
+    var sh = S.shrine, cx = sh.cx, cy = sh.cy, gy = sh.gy, i, k;
+    var stone = pmat("#6e6a66"), stoneD = pmat("#4c4946"), ash = pmat("#3a3633"), iron = pmat("#2c2c33");
+    function put(g, x, y, z){ g.position.set(x, y, z); world.add(g); return g; }
+    function wallAt(wi, wj){
+      var g = new THREE.Group(), hh = 3.1 + hash(wi, wj) * 0.5;
+      g.add(box(T * 0.98, hh, T * 0.7, stone, 0, hh / 2, 0)); g.add(box(T * 0.7, 0.35, T * 0.9, stoneD, 0, hh + 0.1, 0));
+      put(g, wi * T, gy - 0.05, wj * T); S.props.push({g:g, x:wi * T, z:wj * T, s:1, k:1, cr:4.5});
+    }
+    for (i = cx - 4; i <= cx + 4; i++){ if (i < cx - 1 || i > cx + 1) wallAt(i, cy - 3); wallAt(i, cy + 3); }
+    for (k = cy - 2; k <= cy + 2; k++){ wallAt(cx - 4, k); wallAt(cx + 4, k); }
+    var door = new THREE.Group();
+    door.add(box(T * 3, 3.6, 0.7, stoneD, 0, 1.8, 0));
+    for (k = 0; k < 4; k++) door.add(box(0.5, 2.6, 0.12, pmat(RSYM[k].c, {emissive:RSYM[k].c}), -3.0 + k * 2.0, 1.9, -0.4));
+    put(door, cx * T, gy, (cy - 3) * T); sh.gate = door;
+    if (sh.solved){ sh.gateT = 1; door.position.y = gy - 3.8; }
+    var fl = box(T * 8, 0.08, T * 5, ash, 0, 0, 0); fl.castShadow = false; put(fl, cx * T, gy, cy * T);
+    var tab = new THREE.Group();
+    tab.add(box(2.8, 2.4, 0.5, stone, 0, 1.2, 0)); tab.add(box(3.1, 0.3, 0.7, stoneD, 0, 2.5, 0));
+    sh.seq.forEach(function(sy, ii){ tab.add(sph(0.26, pmat(RSYM[sy].c, {emissive:RSYM[sy].c}), -1.05 + ii * 0.7, 1.45, -0.32)); });
+    put(tab, sh.tx, gy - 0.05, sh.tz); tab.rotation.y = 0.35;
+    S.runes.forEach(function(r){
+      var g = new THREE.Group(), c = RSYM[r.sym].c;
+      g.add(box(1.1, 2.0, 1.1, stone, 0, 1.0, 0)); g.add(box(1.4, 0.3, 1.4, stoneD, 0, 0.15, 0)); g.add(cone(0.7, 0.5, stoneD, 0, 2.25, 0, 4));
+      r.on = pmat(c, {emissive:c}); r.off = pmat("#55524e");
+      var shp = r.sym === 0 ? new THREE.OctahedronGeometry(0.4, 0) : r.sym === 1 ? new THREE.ConeGeometry(0.4, 0.8, 3) : r.sym === 2 ? new THREE.SphereGeometry(0.38, 10, 8) : new THREE.OctahedronGeometry(0.34, 0);
+      r.orb = mesh(shp, r.lit ? r.on : r.off, 0, 2.7, 0); r.orb.castShadow = false; if (r.sym === 3) r.orb.scale.set(1.5, 1, 1.5); g.add(r.orb);
+      g.position.set(r.wx, hAt(r.wx, r.wz) - 0.05, r.wz); g.rotation.y = hash(r.x, r.y) * 6.28; world.add(g); r.g = g;
+    });
+  }
+  function cheatRunas(solve){
+    if (!S.cls || mode !== "explore" || S.combat || !S.shrine) return;
+    var sh = S.shrine; sh.force = true;
+    if (solve && !sh.solved){ sh.solved = true; sh.step = 4; S.runes.forEach(function(r){ r.lit = true; setRuneLook(r); }); openShrine(false); }
+    S.p.x = sh.tx - 1.5; S.p.z = sh.tz - 2.5; S.p.yaw = Math.PI; S.p.y = hAt(S.p.x, S.p.z); camInit = false; reveal();
+    say(solve ? "Comando runaok: runas ativadas, o portão do santuário se abre." : "Comando runas10: você foi levado ao portão do Santuário do Ogro. Leia a tábua e procure as 4 runas.");
+    render();
+  }
+  function cheatPonte(){
+    if (!S.cls || mode !== "explore" || S.combat || !S.grave) return;
+    var gv = S.grave; S.wood = 4; S.p.x = gv.sx; S.p.z = gv.sz - 2.5; S.p.yaw = 0; S.p.y = hAt(S.p.x, S.p.z); camInit = false; reveal();
+    say("Comando ponte10: você foi levado à margem do rio, diante do cemitério, com 4 madeiras. Aperte Enter (ou toque no botão) para construir a ponte.");
+    woodShow(); render();
   }
 
   /* ---------- eventos ---------- */
@@ -4566,19 +5807,29 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
 
   /* ---------- menu inicial, opções e jogo salvo ---------- */
   var mmUp = true, SAVE_KEY = "cripta_save_v1", OPT_KEY = "cripta_opts_v1";
-  var SAVE_KEYS = ["hp", "maxHp", "atk", "def", "lvl", "xp", "picks", "pend", "coins", "superP", "potSel", "ess", "pots", "stones", "stock", "bpend", "ogreDead", "capMsg", "potions", "chestsOpened", "up", "maxZone"];
+  var SAVE_KEYS = ["hp", "maxHp", "atk", "def", "lvl", "xp", "picks", "pend", "coins", "superP", "potSel", "ess", "pots", "stones", "stock", "bpend", "bdone", "ogreDead", "capMsg", "potions", "chestsOpened", "up", "maxZone", "wood", "puzzleAll"];
   function readSave(){
-    try { var r = localStorage.getItem(SAVE_KEY); if (!r) return null; var d = JSON.parse(r); return d && d.v === 1 && d.cls && d.wseed != null ? d : null; } catch (er) { return null; }
+    try { var r = localStorage.getItem(SAVE_KEY); if (!r) return null; var d = JSON.parse(r); return d && d.v === 5 && d.n === N && d.cls && d.wseed != null ? d : null; } catch (er) { return null; }
+  }
+  function legacySave(){
+    try { var r = localStorage.getItem(SAVE_KEY); if (!r) return false; var d = JSON.parse(r); return !!(d && d.cls) && !(d.v === 5 && d.n === N); } catch (er) { return false; }
   }
   function clearSave(){ try { localStorage.removeItem(SAVE_KEY); } catch (er) {} }
   function saveGame(){
     if (!S || !S.cls || S.arena || mode !== "explore" || S.combat || S.revive || S.hp <= 0) return;
     try {
-      var d = {v:1, cls:S.cls, wseed:S.wseed, t:Date.now(), p:{x:S.p.x, z:S.p.z, yaw:S.p.yaw}};
-      SAVE_KEYS.forEach(function(k){ d[k] = JSON.parse(JSON.stringify(S[k])); });
+      var d = {v:5, n:N, cls:S.cls, wseed:S.wseed, t:Date.now(), p:{x:S.p.x, z:S.p.z, yaw:S.p.yaw}};
+      SAVE_KEYS.forEach(function(k){ if (S[k] !== undefined) d[k] = JSON.parse(JSON.stringify(S[k])); });
       d.en = S.enemies.filter(function(e){ return e.id != null; }).map(function(e){ return e.id; });
       d.ch = S.chests.map(function(c){ return c.id; });
       d.cu = S.camps.filter(function(c){ return c.used; }).map(function(c){ return c.id; });
+      d.bc = S.chests.filter(function(c){ return c.boss; }).map(function(c){ return {wx:c.wx, wz:c.wz, up:c.up, id:c.id}; });
+      d.tp = S.temple ? {sol:S.temple.solved, rd:S.temple.round, sq:S.temple.seq, gd:S.temple.guardsDone} : null;
+      d.gv = S.grave ? {br:S.grave.bridge, w:S.grave.wave} : null;
+      d.pd = S.planks ? S.planks.filter(function(q){ return q.disc; }).map(function(q){ return q.id; }) : [];
+      d.cr = S.crypt ? {lit:S.crypt.bras.map(function(b){ return b.lit ? 1 : 0; }), sol:S.crypt.solved} : null;
+      d.sh = S.shrine ? {st:S.shrine.step, sol:S.shrine.solved} : null;
+      d.pc = S.planks ? S.planks.filter(function(q){ return q.got; }).map(function(q){ return q.id; }) : [];
       d.m = S.merchant ? {x:S.merchant.x, z:S.merchant.z} : null;
       d.seen = S.seen.map(function(b){ return b ? 1 : 0; }).join("");
       localStorage.setItem(SAVE_KEY, JSON.stringify(d));
@@ -4593,13 +5844,41 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       d.en.forEach(function(i){ ke[i] = 1; }); d.ch.forEach(function(i){ kc[i] = 1; });
       S.enemies = S.enemies.filter(function(e){ return ke[e.id] || !(e.boss || e.mid || e.final); });
       S.chests = S.chests.filter(function(c){ return kc[c.id]; });
+      (d.bc || []).forEach(function(b){ S.chests.push({id:b.id, x:Math.round(b.wx / T), y:Math.round(b.wz / T), wx:b.wx, wz:b.wz, g:null, sp:null, up:b.up, boss:true}); });
       S.camps.forEach(function(c){ if (d.cu.indexOf(c.id) >= 0) c.used = true; });
+      if (d.gv && S.grave){
+        var gv0 = S.grave;
+        if (d.gv.br){ gv0.bridge = true; gv0.bridgeT = 1; bridgeTiles(); openGraveGate(true); }
+        gv0.wave = d.gv.w | 0;
+        if (gv0.wave >= 1) S.enemies = S.enemies.filter(function(e){ return !(e.guard && e.grp === "g1"); });
+        if (gv0.wave >= 2){ gv0.lidT = 1; S.enemies.forEach(function(e){ if (e.grave){ e.dormant = false; e.hidden = false; } }); }
+      }
+      if (d.tp && S.temple){
+        var tp0 = S.temple; tp0.solved = !!d.tp.sol; tp0.round = clamp(d.tp.rd | 0, 0, 2); tp0.guardsDone = !!d.tp.gd;
+        if (d.tp.sq && d.tp.sq.length === 5) tp0.seq = d.tp.sq;
+        if (tp0.guardsDone) S.enemies = S.enemies.filter(function(e){ return !(e.guard && e.grp === "t"); });
+        if (tp0.solved) openGate(true);
+        if (tp0.guardsDone) S.enemies.forEach(function(e){ if (e.temple) e.dormant = false; });
+      }
+      if (d.sh && S.shrine){
+        var sh1 = S.shrine; sh1.step = clamp(d.sh.st | 0, 0, 4); sh1.solved = !!d.sh.sol;
+        S.runes.forEach(function(r){ r.lit = sh1.solved || sh1.seq.indexOf(r.sym) < sh1.step; setRuneLook(r); });
+        if (sh1.solved) openShrine(true);
+      }
+      if (d.cr && S.crypt){
+        S.crypt.bras.forEach(function(b, bi){ b.lit = !!(d.cr.lit && d.cr.lit[bi]); setBraLook(b); });
+        if (d.cr.sol){ S.crypt.solved = true; openCrypt(true); }
+      }
       if (d.m && S.merchant){ var m = S.merchant; m.x = m.hx = m.tgt.x = d.m.x; m.z = m.hz = m.tgt.z = d.m.z; }
       S.p.x = d.p.x; S.p.z = d.p.z; S.p.yaw = d.p.yaw; S.p.y = hAt(S.p.x, S.p.z);
       if (d.seen && d.seen.length === S.seen.length) S.seen = d.seen.split("").map(function(c){ return c === "1"; });
       buildWorld(); camInit = false;
       newGame(d.cls);
       SAVE_KEYS.forEach(function(k){ if (d[k] !== undefined) S[k] = d[k]; });
+      if (!d.bdone) S.bdone = d.ogreDead ? {5:true, 6:true, 7:true} : {5:false, 6:false, 7:false};
+      syncPlanks(d.pc || []);
+      if (S.planks) S.planks.forEach(function(q){ if ((d.pd || []).indexOf(q.id) >= 0) q.disc = true; });
+      if (S.grave && S.grave.wave === 1) spawnMages(true);
       S.vhp = S.hp; S.zoneIdx = zoneIdx(S.p.x, S.p.z); S.intro = 0.8;
       reveal(); say("Jogo carregado. Bem-vindo de volta!"); render();
       return true;
@@ -4612,7 +5891,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   function mmRefresh(){
     var d = readSave(), b = $("mmCont"), t = $("mmContD");
     b.disabled = !d;
-    t.textContent = d ? (CLASSES[d.cls] ? CLASSES[d.cls].name : d.cls) + " · Nível " + d.lvl + " · " + new Date(d.t).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "Nenhum jogo salvo";
+    t.textContent = d ? (CLASSES[d.cls] ? CLASSES[d.cls].name : d.cls) + " · Nível " + d.lvl + " · " + new Date(d.t).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : (legacySave() ? "Jogo salvo do mapa antigo (incompatível com o mapa novo)" : "Nenhum jogo salvo");
   }
   function volApply(){
     AUD.vol = +$("vGeral").value / 100; AUD.vMus = +$("vMus").value / 100; AUD.vSfx = +$("vSfx").value / 100;
@@ -4645,6 +5924,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     mmShow(true);
     setInterval(saveGame, 4000);
   })();
+  $("rwOk").addEventListener("click", rwHide);
   $("again").addEventListener("click", function(){
     disposeWorld(); S = makeState(); buildWorld(); camInit = false; setMode("select");
   });
@@ -4655,6 +5935,11 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   $("shBuy2").addEventListener("click", function(){ shopBuy("super"); });
   $("shTrade").addEventListener("click", function(){ shopBuy("trade"); });
   $("shLeave").addEventListener("click", shopLeave);
+  $("shSellList").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-sell], button[data-sellall]") : null;
+    if (!b || b.disabled) return;
+    if (b.hasAttribute("data-sellall")) sellEss(b.getAttribute("data-sellall"), true); else sellEss(b.getAttribute("data-sell"), false);
+  });
   $("shEssList").addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest("button[data-ess]") : null;
     if (b && !b.disabled) buyEss(b.getAttribute("data-ess"));
@@ -4720,20 +6005,44 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     b.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
   });
 
-  var drag = null;
+  var drag = null, jst = null, JR = 56;
+  function joyZero(){ jst = null; joy.f = 0; joy.s = 0; joy.m = 0; }
   cv.addEventListener("pointerdown", function(ev){
     if (mode !== "explore") return;
-    drag = {x:ev.clientX, y:ev.clientY}; cv.classList.add("drag");
+    var touch = ev.pointerType === "touch" || ev.pointerType === "pen";
+    if (touch){
+      var r = cv.getBoundingClientRect();
+      if (ev.clientX - r.left < r.width / 2){
+        if (jst) return;
+        jst = {id:ev.pointerId, ox:ev.clientX, oy:ev.clientY};
+        try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+        return;
+      }
+    }
+    if (drag) return;
+    drag = {id:ev.pointerId, x:ev.clientX, y:ev.clientY}; cv.classList.add("drag");
     try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
     cv.focus({preventScroll:true});
   });
   cv.addEventListener("pointermove", function(ev){
-    if (!drag || mode !== "explore") return;
+    if (mode !== "explore") return;
+    if (jst && ev.pointerId === jst.id){
+      var dx = ev.clientX - jst.ox, dy = ev.clientY - jst.oy, d = Math.hypot(dx, dy);
+      if (d > JR){ jst.ox += dx / d * (d - JR); jst.oy += dy / d * (d - JR); dx = ev.clientX - jst.ox; dy = ev.clientY - jst.oy; d = JR; }
+      var m = d / JR; if (m < 0.18){ joy.f = 0; joy.s = 0; joy.m = 0; return; }
+      var k = (m - 0.18) / 0.82 / m;
+      joy.f = -dy * k / JR; joy.s = dx * k / JR; joy.m = m;
+      return;
+    }
+    if (!drag || ev.pointerId !== drag.id) return;
     S.p.yaw -= (ev.clientX - drag.x) * 0.006;
     S.pitch = clamp(S.pitch + (ev.clientY - drag.y) * 0.004, 0.02, 0.75);
     drag.x = ev.clientX; drag.y = ev.clientY;
   });
-  function endDrag(){ drag = null; cv.classList.remove("drag"); }
+  function endDrag(ev){
+    if (jst && (!ev || ev.pointerId === jst.id)) joyZero();
+    if (drag && (!ev || ev.pointerId === drag.id)){ drag = null; cv.classList.remove("drag"); }
+  }
   cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
 
   function selPick(cx, cy){
@@ -4779,7 +6088,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     if (mode === "combat" && S.combat) pushLog([m]); else if (mode === "explore") say(m);
     render();
   }
-  var CHEATS = ["nivel10", "vida10", "gold100", "pocao10", "poao10", "resetall", "essencia10", "arena", "pedra10"];
+  var CHEATS = ["nivel10", "vida10", "gold100", "pocao10", "poao10", "resetall", "essencia10", "arena", "pedra10", "palacio", "ecook", "ponte10", "runas10", "runaok", "puzzle10", "cripta10", "luzok"];
   function cheatPrefix(){
     for (var j = 1; j <= cheatBuf.length; j++){
       var suf = cheatBuf.slice(-j);
@@ -4798,7 +6107,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     var st = makeState(toArena);
     down = {}; hold.f = hold.b = hold.tl = hold.tr = hold.sl = hold.sr = 0; uiSig = "";
     disposeWorld();
-    ["lv", "obj", "dist", "U", "VH", "seen", "enemies", "chests", "camps", "merchant", "respawn"].forEach(function(k){ S[k] = st[k]; });
+    ["lv", "obj", "dist", "U", "VH", "seen", "enemies", "chests", "camps", "merchant", "respawn", "temple", "grave", "planks", "shrine", "runes", "crypt"].forEach(function(k){ S[k] = st[k]; });
     S.arena = !!toArena; S.p.x = st.p.x; S.p.z = st.p.z; S.p.yaw = st.p.yaw;
     S.poison = []; S.pstun = false; S.wardT = 0; S.stormT = 0; S.dodgeT = 0;
     buildWorld();
@@ -4833,7 +6142,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       for (var t = 0; t < 3; t++){ var k = PKEYS[(S.picks.length + ci + t) % 3]; if (!pickBlocked(k)){ applyPick(k); return; } }
     }
     while (S.pend > 0){ S.pend--; autoPick(); }
-    S.bpend = 0; S.ogreDead = true;
+    S.bpend = 0; S.ogreDead = true; S.bdone = {5:true, 6:true, 7:true};
     while (S.lvl < 10){ S.lvl++; autoPick(); }
     if (up) S.xp = 0;
     if (kitOn()) S.up = {fire:2, ward:2, storm:2};
@@ -4846,8 +6155,20 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   document.addEventListener("keydown", function(ev){
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (mmUp) return;
+    if (rwShown && (ev.key === "Enter" || ev.key === " " || ev.key === "Escape")){ rwHide(); ev.preventDefault(); return; }
     if (ev.target && ev.target.tagName === "INPUT") return;
     var k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key.toLowerCase();
+    if (rune.open){
+      if (k === "escape" || k === "enter" || k === " ") closeTablet();
+      ev.preventDefault(); return;
+    }
+    if (eco.open){
+      if (k === "escape") closeEco(); else if (k.length === 1 && k >= "1" && k <= "4") ecoPress(+k - 1); else if (k === "r" && eco.phase !== "play") ecoRound(false);
+      ev.preventDefault(); return;
+    }
+    if ((k === "enter" || k === " ") && mode === "explore" && ecoNear()){ openEco(); ev.preventDefault(); return; }
+    if ((k === "enter" || k === " ") && mode === "explore" && rnTarget()){ rnAct(); ev.preventDefault(); return; }
+    if ((k === "enter" || k === " ") && mode === "explore" && brNear()){ if (S.wood >= 4) buildBridge(); ev.preventDefault(); return; }
     if (luOpen && S && S.pend > 0 && mode === "explore"){
       var pm = {"1":"hp", "2":"atk", "3":"def"};
       if (k.length === 1 && cheatBuf.length === 0 && pm[k]) { doPick(pm[k]); return; }
@@ -4857,6 +6178,14 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
       cheatBuf = (cheatBuf + (k.normalize ? k.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : k)).slice(-10);
       if (cheatBuf.slice(-7) === "nivel10"){ cheatBuf = ""; cheatLevel10(); return; }
       if (cheatBuf.slice(-5) === "arena"){ cheatBuf = ""; cheatArena(); return; }
+      if (cheatBuf.slice(-7) === "runas10"){ cheatBuf = ""; cheatRunas(false); return; }
+      if (cheatBuf.slice(-6) === "runaok"){ cheatBuf = ""; cheatRunas(true); return; }
+      if (cheatBuf.slice(-7) === "ponte10"){ cheatBuf = ""; cheatPonte(); return; }
+      if (cheatBuf.slice(-7) === "palacio"){ cheatBuf = ""; cheatTemple(); return; }
+      if (cheatBuf.slice(-8) === "cripta10"){ cheatBuf = ""; cheatCripta(false); return; }
+      if (cheatBuf.slice(-5) === "luzok"){ cheatBuf = ""; cheatCripta(true); return; }
+      if (cheatBuf.slice(-8) === "puzzle10"){ cheatBuf = ""; cheatPuzzle10(); return; }
+      if (cheatBuf.slice(-5) === "ecook"){ cheatBuf = ""; cheatEcoOk(); return; }
       if (cheatBuf.slice(-8) === "resetall"){ cheatBuf = ""; resetAll(); return; }
       if (cheatBuf.slice(-6) === "vida10"){ cheatBuf = ""; cheatGod(); return; }
       if (cheatBuf === "essencia10"){ cheatBuf = ""; cheatItems("ess"); return; }
@@ -4870,7 +6199,7 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
     if (mode === "explore" && !(S && S.pend > 0)){
       if (["w", "a", "s", "d", "q", "e", "shift", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) >= 0){
         down[k] = true; if (k.indexOf("arrow") === 0) ev.preventDefault();
-      } else if (k === "p") deferPot(usePotionOutside); else if (k === "o") deferPot(useSuperOutside); else if (k === "f" && document.fullscreenEnabled && !cheatBuf) fsToggle(); else if (k === "5" && kitOn()) deferPot(function(){ if (potAct() === "super") useSuperOutside(); else usePotionOutside(); });
+      } else if (k === "p") deferPot(usePotionOutside); else if (k === "o") deferPot(useSuperOutside); else if (k === "f" && document.fullscreenEnabled && !cheatBuf) fsToggle(); else if (k === "n" && !cheatBuf) mmc.classList.toggle("big"); else if (k === "5" && kitOn()) deferPot(function(){ if (potAct() === "super") useSuperOutside(); else usePotionOutside(); });
     } else if (mode === "shop"){
       if (k === "1") shopBuy("pot"); else if (k === "2") shopBuy("super"); else if (k === "3") shopBuy("trade"); else if (k >= "4" && k <= "7") buyEss(POT_ORDER[+k - 4]); else if (k === "escape") shopLeave();
     } else if (mode === "combat"){
@@ -4890,6 +6219,3 @@ kbd{font-family:var(--font-display); background:#10161b; border:1px solid var(--
   /*DBG*/
 })();
 </script>
-
-</body>
-</html>
