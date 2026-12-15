@@ -266,6 +266,51 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
 .sktip span{display:block; font-size:13px}
 .sktip em{display:block; color:#ffb27a; font-style:normal; font-size:12px; margin-top:3px}
 .skbar button.sk{touch-action:manipulation; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none}
+#selNames{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2}
+.snm{position:absolute; left:0; top:0; white-space:nowrap; font-family:var(--font-display); font-size:15px; letter-spacing:.04em; color:#f1e6c8; text-shadow:0 1px 0 #000, 0 0 5px #000, 0 0 10px rgba(0,0,0,.8); will-change:transform; transition:color .15s}
+.snm.hv{color:#ffe08a}
+#cine{position:absolute; inset:0; z-index:60; background:#05040a; overflow:hidden; cursor:pointer; user-select:none; -webkit-user-select:none}
+#cine[hidden]{display:none}
+#cine.fly{background:transparent; cursor:default}
+#cineStage{position:absolute; inset:0}
+.cscene{position:absolute; inset:0; opacity:0; transition:opacity 1s ease}
+.cscene.on{opacity:1}
+.cscene svg.cart{position:absolute; inset:0; width:100%; height:100%; animation:ckb 14s ease-out forwards; transform-origin:50% 62%}
+@keyframes ckb{from{transform:scale(1)}to{transform:scale(1.14)}}
+.cart .wp{animation:cwp 7s linear infinite}
+@keyframes cwp{0%{transform:translate(0,0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx,0),-240px);opacity:0}}
+.cart .ring{animation:cring 3.6s ease-out infinite; transform-box:fill-box; transform-origin:center; opacity:0}
+@keyframes cring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.cart .st{animation:ctw 3.5s ease-in-out infinite alternate}
+@keyframes ctw{from{opacity:.25}to{opacity:1}}
+.cart .fl{animation:cfl 1.6s ease-in-out infinite alternate}
+@keyframes cfl{from{opacity:.65}to{opacity:1}}
+.cart .eye{animation:cfl 2.2s ease-in-out infinite alternate}
+.cart .orb{animation:cor 12s linear infinite}
+@keyframes cor{to{transform:rotate(360deg)}}
+.cart .rn{animation:crn 4.5s ease-in-out infinite; opacity:.15}
+@keyframes crn{0%,100%{opacity:.15}30%,60%{opacity:1}}
+.cart .em{animation:cem 5s linear infinite}
+@keyframes cem{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-200px);opacity:0}}
+.cart .sh{animation:csh 4s ease-in-out infinite alternate}
+@keyframes csh{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.cbar{position:absolute; left:0; right:0; height:6%; background:#000; z-index:2; pointer-events:none}
+.cbar.t{top:0}
+.cbar.b{bottom:0}
+.cgr{position:absolute; left:0; right:0; bottom:0; height:46%; background:linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0)); z-index:2; pointer-events:none}
+#cine.fly .cgr{height:30%}
+#cineTx{position:absolute; left:50%; bottom:8%; transform:translateX(-50%); width:min(92%, 760px); text-align:center; z-index:3; font-family:var(--font-display); font-size:clamp(14px, 2.6vw, 21px); line-height:1.4; color:#f1e6c8; text-shadow:0 2px 0 #000, 0 0 8px #000; pointer-events:none}
+#cineTx.ti{font-size:clamp(26px, 7vw, 64px); letter-spacing:.12em; color:#ffe08a; bottom:auto; top:40%; text-shadow:0 3px 0 #000, 0 0 24px rgba(255,200,90,.45)}
+#cineSkip{position:absolute; top:calc(6% + 8px); right:10px; z-index:5; background:rgba(10,6,14,.72); color:#f1e6c8; border:1px solid #9a762f; border-radius:4px; padding:6px 12px; font-family:var(--font-display); font-size:13px; cursor:pointer}
+#cineSkip:hover{border-color:#ffe08a; color:#ffe08a}
+#cineHint{position:absolute; bottom:2%; right:12px; z-index:3; font-size:11px; color:#9a8f78; pointer-events:none}
+#cine.fly #cineHint{display:none}
+.stage.cinehide > *:not(canvas):not(#cine){visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cscene svg.cart,.cart *{animation:none!important}}
+
+.snm::after{content:""; position:absolute; left:50%; top:100%; width:1px; height:var(--ld,0px); background:rgba(241,230,200,.6)}
+.fs .snm{font-size:19px}
+@media (max-width:640px){.snm{font-size:12px}}
 #ohp{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2}
 .ohp{position:absolute; left:0; top:0; width:84px; text-align:center; will-change:transform}
 .ohp .on{display:block; font-family:var(--font-display); font-size:11px; line-height:1.2; color:#fff; text-shadow:0 1px 0 #000, 0 0 3px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px}
@@ -416,6 +461,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     </div>
     <div class="lvlup" id="revive" hidden><h3>Você caiu!</h3><div class="sub" id="rvS">Escolha uma pedra de reviver</div><div class="cards" id="rvC"></div></div>
     <div class="xpbar" id="xpbar" hidden><i id="xpFill"></i><span id="xpTx"></span></div>
+    <div id="cine" hidden><div id="cineStage"></div><div class="cbar t"></div><div class="cbar b"></div><div class="cgr"></div><div id="cineTx"></div><button type="button" id="cineSkip">Pular história ›</button><div id="cineHint">toque ou Enter para avançar</div></div>
     <div class="mmenu" id="mmenu">
       <div class="mmbox" id="mmMain">
         <h2>Cripta dos Ecos</h2>
@@ -429,6 +475,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
         <div class="mmsl"><label for="vGeral">Volume geral</label><input type="range" id="vGeral" min="0" max="100" value="70"><span id="vGeralN">70</span></div>
         <div class="mmsl"><label for="vMus">Música</label><input type="range" id="vMus" min="0" max="100" value="100"><span id="vMusN">100</span></div>
         <div class="mmsl"><label for="vSfx">Efeitos e ambiente</label><input type="range" id="vSfx" min="0" max="100" value="100"><span id="vSfxN">100</span></div>
+        <button type="button" class="mb" id="mmSkip">Histórias: ligadas</button>
         <button type="button" class="mb" id="mmFs">Tela cheia</button>
         <div class="mmkeys">
           <div><b>W A S D</b> ou setas: andar e girar &nbsp; <b>Q E</b>: passo lateral &nbsp; <b>Shift</b>: correr</div>
@@ -442,6 +489,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     </div>
     <button type="button" class="fsb" id="fsBtn" title="Tela cheia (tecla F)" hidden>⛶ Tela cheia (F)</button>
     <div id="ohp" hidden></div>
+    <div id="selNames" hidden></div>
     <canvas id="dk" hidden></canvas>
     <div class="woodCnt" id="flameHud" hidden style="top:58px"></div>
     <div class="woodCnt" id="woodCnt" hidden></div>
@@ -489,6 +537,8 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       <button id="pickMago" data-cls="mago"><span class="t">Mago</span><span class="stats">Vida 42 · ATK 12 · DEF 3</span><span class="sk">Chuva de Raios: 3 raios, paralisa por 1 turno</span></button>
       <button id="pickArqueiro" data-cls="arqueiro"><span class="t">Arqueiro</span><span class="stats">Vida 50 · ATK 10 · DEF 2</span><span class="sk">Envenenamento (passiva) · Tiro Duplo · Esquiva Rápida · Rajada Letal</span></button>
       <button id="pickSanguinario" data-cls="sanguinario"><span class="t">Sanguinário</span><span class="stats">Vida 55 · ATK 11 · DEF 1</span><span class="sk">Sede de Sangue (passiva) · Golpe Carmesim · Marca de Sangue · Frenesi</span></button>
+      <button id="pickNecro" data-cls="necro"><span class="t">Necromante Branco</span><span class="stats">Vida 46 · ATK 10 · DEF 2</span><span class="sk">Pacto de Ossos (passiva) · Invocar Esqueleto · Muralha de Ossos · União de Ossos</span></button>
+      <button id="pickMeta" data-cls="metamorfo"><span class="t">Metamorfo</span><span class="stats">Vida 50 · ATK 10 · DEF 2</span><span class="sk">Instinto Mutável (passiva) · Forma de Lobo · Forma de Urso · Forma Ancestral</span></button>
     </div>
   </section>
 
@@ -591,10 +641,26 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     guerreiro:{name:"Guerreiro", hp:60, atk:9,  def:3, color:"#c9774a", skill:"Escudo Leal"},
     mago:     {name:"Mago",      hp:42, atk:12, def:3, color:"#6f93d8", skill:"Chuva de Raios"},
     arqueiro: {name:"Arqueiro",  hp:50, atk:10, def:2, color:"#6fae5a", skill:"Rajada Letal"},
-    sanguinario:{name:"Sanguinário", hp:55, atk:11, def:1, color:"#b3202a", skill:"Frenesi Sanguinário"}
+    sanguinario:{name:"Sanguinário", hp:55, atk:11, def:1, color:"#b3202a", skill:"Frenesi Sanguinário"},
+    necro:{name:"Necromante Branco", hp:46, atk:10, def:2, color:"#9fc4ff", skill:"União de Ossos"},
+    metamorfo:{name:"Metamorfo", hp:50, atk:10, def:2, color:"#7ec27a", skill:"Forma Ancestral"}
   };
   var TELL_TXT = {attack:"Vai atacar", heavy:"Vai carregar um golpe forte", guard:"Vai se defender"};
   var MOVES = {
+    metamorfo:{
+      basic:["Garras (muda por forma)", "Humano: Golpe de Garra, 100% em um alvo. Lobo: Mordida Feroz, 125% com 33% de chance de sangramento (20% do dano por 3 turnos). Urso: Patada Pesada, 130% com 25% de chance de atordoar por 1 turno. Ancestral: Sopro Ancestral, 150% em todos os inimigos. O primeiro golpe depois de trocar de forma causa +50%."],
+      attack:["Forma de Lobo", "Gasta o turno para virar lobo: esquiva 33% dos golpes e o básico vira Mordida Feroz. Libera na rodada 2; recarga de 2 rodadas."],
+      counter:["Forma de Urso", "Gasta o turno para virar urso: recebe 30% menos dano e ganha um escudo de 20% da vida máxima. O básico vira Patada Pesada. Libera na rodada 3; recarga de 3 rodadas."],
+      skill:["Forma Ancestral", "Gasta o turno para virar a criatura ancestral por 2 turnos: o básico vira dano em área com +50% de dano, e ganha um escudo de 25% da vida máxima. Depois volta à forma humana. Libera na rodada 4; recarga de 4 rodadas."],
+      potion:["Tomar Poção", "Bebe uma poção e recupera 25 de vida."]
+    },
+    necro:{
+      basic:["Raio Ósseo", "Um raio de energia pálida sai do cajado: 100% do ataque em um alvo. Sem recarga. Seus Servos também atacam no fim do turno (30% do seu ataque cada)."],
+      attack:["Invocar Esqueleto", "Com menos de 2 Servos: ergue mais 1 Servo e uma onda de ossos atinge todos os inimigos (75% do seu ataque); os Servos também atacam em área (50% do seu ataque cada). Com 2 Servos em campo: os Servos curam 20% da própria vida e atacam em área (30% do seu ataque cada). Com o Esqueleto Gigante ativo: paralisa o alvo escolhido por 1 turno, sem curar e sem chamar Servos. Libera na rodada 2; recarga de 2 rodadas."],
+      counter:["Muralha de Ossos", "Neste turno os golpes inimigos acertam os Servos com 50% de redução: com 1 Servo ele absorve tudo; com 2, o dano é dividido igualmente. Sem Servos, um escudo de ossos absorve 1 golpe. Com o Esqueleto Gigante ativo: ele recebe todo o dano com 75% de redução e reflete 50% do dano recebido em todos os atacantes. Libera na rodada 3; recarga de 3 rodadas."],
+      skill:["União de Ossos", "Só com 2 Servos em campo: eles se fundem num Esqueleto Gigante de duas cabeças, que causa 150% do ataque em área em todos os turnos enquanto estiver vivo. Enquanto ele existir, não dá para chamar Servos. Depois que cai, só pode se fundir de novo 4 rodadas depois e com 2 Servos. Libera na rodada 4; recarga de 4 rodadas."],
+      potion:["Tomar Poção", "Bebe uma poção e recupera 25 de vida."]
+    },
     sanguinario:{
       basic:["Corte Sangrento", "Os dois machados cortam o alvo: 100% do ataque. Sem recarga. Passiva Sede de Sangue: quanto menos vida você tem, mais dano causa (até +50%) e você rouba 15% do dano causado como vida, subindo gradualmente até 30% quanto menos vida tiver."],
       attack:["Golpe Carmesim", "Custa 10% da vida máxima (nunca mata) e desfere um golpe de 200% do ataque. Libera na rodada 2; recarga de 2 rodadas."],
@@ -624,8 +690,8 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       potion:["Tomar Poção", "Bebe a poção vermelha e recupera 25 de vida."]
     }
   };
-  var KITS = {mago:{cdl:{fire:2, ward:3, storm:4}}, guerreiro:{cdl:{fire:2, ward:3, storm:4}}, arqueiro:{cdl:{fire:2, ward:3, storm:4}}, sanguinario:{cdl:{fire:2, ward:3, storm:4}}};
-  var SNAME = {mago:{fire:"Bola de Fogo", ward:"Defesa Mágica", storm:"Chuva de Raios"}, guerreiro:{fire:"Ataque Duplo", ward:"Enraizamento Divino", storm:"Escudo Leal"}, arqueiro:{fire:"Tiro Duplo", ward:"Esquiva Rápida", storm:"Rajada Letal"}, sanguinario:{fire:"Golpe Carmesim", ward:"Marca de Sangue", storm:"Frenesi Sanguinário"}};
+  var KITS = {mago:{cdl:{fire:2, ward:3, storm:4}}, guerreiro:{cdl:{fire:2, ward:3, storm:4}}, arqueiro:{cdl:{fire:2, ward:3, storm:4}}, sanguinario:{cdl:{fire:2, ward:3, storm:4}}, necro:{cdl:{fire:2, ward:3, storm:4}}, metamorfo:{cdl:{fire:2, ward:3, storm:4}}};
+  var SNAME = {mago:{fire:"Bola de Fogo", ward:"Defesa Mágica", storm:"Chuva de Raios"}, guerreiro:{fire:"Ataque Duplo", ward:"Enraizamento Divino", storm:"Escudo Leal"}, arqueiro:{fire:"Tiro Duplo", ward:"Esquiva Rápida", storm:"Rajada Letal"}, sanguinario:{fire:"Golpe Carmesim", ward:"Marca de Sangue", storm:"Frenesi Sanguinário"}, necro:{fire:"Invocar Esqueleto", ward:"Muralha de Ossos", storm:"União de Ossos"}, metamorfo:{fire:"Forma de Lobo", ward:"Forma de Urso", storm:"Forma Ancestral"}};
   function kitOn(){ return !!KITS[S.cls]; }
   var PN = {basic:3, fire:3, storm:2, ward:3}, UK = {basic:"basic", attack:"fire", skill:"storm", counter:"ward"};
   var BASE_LV = {fire:1, ward:3, storm:5}, UP_LV = {fire:5, ward:6, storm:7};
@@ -654,6 +720,16 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       if (upOn("fire")) r.attack = ["Golpe Carmesim II", "Custa 8% da vida máxima (nunca mata) e desfere um golpe de 250% do ataque. Recarga de 2 rodadas."];
       if (upOn("ward")) r.counter = ["Marca de Sangue II", "Igual à Marca de Sangue, mas o terror dura mais um turno: os inimigos também não atacam no turno seguinte. Recarga de 3 rodadas."];
       if (upOn("storm")) r.skill = ["Frenesi Sanguinário II", "Custa 10% da vida. Ao lançar, já causa 100% do ataque em área (alvo central 100% disso, os demais 50%). Pelos 3 turnos seguintes seu dano e seu roubo de vida aumentam 50% e seus golpes atingem em área, mas você sofre +30% de dano. Recarga de 4 rodadas."];
+    }
+    if (S.cls === "metamorfo"){
+      if (upOn("fire")) r.attack = ["Forma de Lobo II", "Esquiva 50% dos golpes e, a cada esquiva, contra-ataca com 50% do ataque. Recarga de 2 rodadas."];
+      if (upOn("ward")) r.counter = ["Forma de Urso II", "Recebe 40% menos dano, ganha escudo de 30% da vida máxima e o rugido ao transformar paraliza o alvo por 1 turno. Recarga de 3 rodadas."];
+      if (upOn("storm")) r.skill = ["Forma Ancestral II", "Dura 3 turnos e, ao terminar, volta à forma humana curando 20% da vida máxima. Recarga de 4 rodadas."];
+    }
+    if (S.cls === "necro"){
+      if (upOn("fire")) r.attack = ["Invocar Esqueleto II", "Igual ao Invocar Esqueleto, mas os Servos atacam em área com 75% do seu ataque (em vez de 50%). Recarga de 2 rodadas."];
+      if (upOn("ward")) r.counter = ["Muralha de Ossos II", "Os Servos absorvem os golpes com 75% de redução (em vez de 50%). Com o Esqueleto Gigante, igual à versão normal. Recarga de 3 rodadas."];
+      if (upOn("storm")) r.skill = ["União de Ossos II", "O Esqueleto Gigante causa 200% do ataque em área (em vez de 150%). Recarga de 4 rodadas."];
     }
     if (S.cls === "guerreiro"){
       if (upOn("fire")) r.attack = ["Ataque Duplo II", "Dois golpes de 150% do ataque, no mesmo alvo ou um em cada oponente. Recarga de 2 rodadas."];
@@ -1294,6 +1370,86 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       r.drinkArm = "L";
       eyes(r, "#1a1a1a", 0.38, false);
       r.idleR = -0.35; r.idleL = -0.1; r.lunge = 0.5;
+    } else if (key === "metamorfo"){
+      P = humanoid(r, {torso:[0.86, 0.8, 0.5], legH:0.84, legW:0.27, armL:0.76, armW:0.24, headR:0.28,
+                       leg:"#c79f78", torsoC:"#8c6a43", arm:"#d4ad86", skin:"#d4ad86", foot:"#5c4328"});
+      d = r.dims;
+      var furM = rmat(r, "#8a6a44"), furD = rmat(r, "#5c4328"), woodM = rmat(r, "#6b4a2e"), leafA = rmat(r, "#4e8a3c"), leafB = rmat(r, "#7bb04a"), boneM = rmat(r, "#efe8d2"), skinM = rmat(r, "#d4ad86"), paintM = rmat(r, "#3fae5a"), darkM = rmat(r, "#3a2418"), hr = d.hr;
+      // manto de pele nos ombros + gola de pelo
+      [1, -1].forEach(function(sd){
+        var sx = sd * (d.tw / 2 + d.armW * 0.5);
+        P.torso.add(sph(d.armW * 1.5, furM, sx, d.th - 0.02, 0));
+        [-1, 0, 1].forEach(function(k){ var tf = cone(0.07, 0.28, furD, sx + sd * 0.08, d.th - 0.2, k * 0.14, 4); tf.rotation.x = Math.PI; P.torso.add(tf); });
+      });
+      P.torso.add(cyl(d.tw * 0.4, d.tw * 0.5, 0.15, furM, 0, d.th + 0.02, 0, 10));
+      // faixa de folhas cruzando o peito
+      var strap = box(0.14, d.th * 1.3, 0.04, leafA, 0, d.th * 0.5, d.td / 2 + 0.03); strap.rotation.z = 0.7; P.torso.add(strap);
+      [-0.3, -0.1, 0.1, 0.3].forEach(function(sv, li){ var lf = cone(0.06, 0.22, li % 2 ? leafA : leafB, -0.644 * sv * d.th * 1.3, d.th * 0.5 + 0.76 * sv * d.th * 1.3, d.td / 2 + 0.07, 4); lf.rotation.z = li % 2 ? 1.1 : -1.1; P.torso.add(lf); });
+      // colar de garras
+      [-2, -1, 0, 1, 2].forEach(function(k){ var cl = cone(0.03, 0.13, boneM, k * 0.09, d.th - 0.1 + Math.abs(k) * 0.04, d.td / 2 + 0.04, 4); cl.rotation.x = Math.PI; P.torso.add(cl); });
+      // pelego nas costas
+      P.torso.add(box(d.tw * 0.8, d.th * 1.1, 0.06, furD, 0, d.th * 0.45, -d.td / 2 - 0.05));
+      [-1, 0, 1].forEach(function(k){ var pt = cone(0.09, 0.3, furD, k * 0.24, -0.05, -d.td / 2 - 0.05, 4); pt.rotation.x = Math.PI; P.torso.add(pt); });
+      // cinto e saiote curto de folhas e pele (sem vestido)
+      P.torso.add(box(d.tw * 1.06, 0.1, d.td * 1.1, woodM, 0, 0.08, 0));
+      for (var ki = 0; ki < 12; ki++){
+        var ka = ki / 12 * Math.PI * 2, kc = cone(0.1, 0.4, ki % 2 ? leafA : furM, Math.sin(ka) * 0.4, -0.1, Math.cos(ka) * 0.29, 4);
+        kc.rotation.order = "YXZ"; kc.rotation.x = Math.PI; kc.rotation.y = ka; kc.scale.set(1, 1, 0.4); P.torso.add(kc);
+      }
+      // botas e braçadeiras de pele
+      [P.legL, P.legR].forEach(function(lg){ lg.add(box(d.legW * 1.35, 0.3, d.legW * 1.35, furM, 0, -d.legH + 0.3, 0)); lg.add(box(d.legW * 1.45, 0.07, d.legW * 1.45, leafA, 0, -d.legH + 0.46, 0)); });
+      [P.armL, P.armR].forEach(function(a){ a.add(box(d.armW * 1.35, 0.2, d.armW * 1.35, furM, 0, -d.armLn * 0.8, 0)); a.add(box(d.armW * 1.45, 0.06, d.armW * 1.45, leafA, 0, -d.armLn * 0.66, 0)); });
+      // cabeça: gorro de pele, juba, folhas, chifres e pintura no rosto (rosto aparece)
+      P.head.add(mesh(new THREE.SphereGeometry(hr * 1.16, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.4), furD, 0, hr * 0.98, -hr * 0.08));
+      P.head.add(mesh(new THREE.SphereGeometry(hr * 1.16, 10, 8, Math.PI / 2 + 0.9, Math.PI * 2 - 1.8, Math.PI * 0.4, Math.PI * 0.3), furM, 0, hr * 0.98, -hr * 0.08));
+      [1, -1].forEach(function(sd){
+        var ant = cone(0.05, 0.4, woodM, sd * hr * 0.7, hr * 2.0, 0, 5); ant.rotation.z = -sd * 0.4; P.head.add(ant);
+        var lf2 = cone(0.05, 0.2, leafB, sd * hr * 0.95, hr * 1.65, 0, 4); lf2.rotation.z = -sd * 0.9; P.head.add(lf2);
+        P.head.add(box(hr * 0.5, hr * 0.08, hr * 0.1, paintM, sd * hr * 0.42, hr * 0.74, hr * 0.88));
+      });
+      var lf3 = cone(0.05, 0.22, leafA, 0, hr * 2.1, hr * 0.5, 4); lf3.rotation.x = 0.8; P.head.add(lf3);
+      P.head.add(box(hr * 0.12, hr * 0.24, hr * 0.16, skinM, 0, hr * 0.85, hr * 0.98));
+      P.head.add(box(hr * 0.3, hr * 0.06, hr * 0.08, darkM, 0, hr * 0.5, hr * 0.88));
+      eyes(r, "#ffd36a", 0.34, true);
+      var bottleM = new THREE.Group(); bottleM.visible = false; P.handL.add(bottleM); P.bottle = bottleM;
+      var bpivM = new THREE.Group(); bottleM.add(bpivM); P.bpiv = bpivM;
+      bpivM.add(cyl(0.1, 0.1, 0.34, pmat("#cfe8ff", {transparent:true, opacity:0.45}), 0, 0.12, 0.08, 10));
+      var liqM = cyl(0.085, 0.085, 0.22, pmat("#e0303a", {emissive:"#a01820"}), 0, 0.06, 0.08, 10); bpivM.add(liqM); P.liquid = liqM;
+      bpivM.add(cyl(0.04, 0.05, 0.14, pmat("#cfe8ff", {transparent:true, opacity:0.5}), 0, 0.36, 0.08, 8));
+      bpivM.add(box(0.07, 0.06, 0.07, pmat("#8a5a2b"), 0, 0.45, 0.08));
+      r.drinkArm = "L";
+      r.idleR = -0.4; r.idleL = -0.1; r.lunge = 0.6;
+      r.humanKids = r.body.children.slice(); r.dims.h0 = r.dims.height; r.forms = {};
+      // lobo
+      var wolfG = new THREE.Group(); wolfG.visible = false; r.body.add(wolfG); r.forms.lobo = wolfG;
+      var wf = rmat(r, "#8d929c"), wd = rmat(r, "#4c5058"), wl = pmat("#ffd36a", {emissive:"#ffd36a"});
+      wolfG.add(box(0.7, 0.62, 1.5, wf, 0, 0.78, 0)); wolfG.add(box(0.64, 0.5, 0.5, wd, 0, 0.9, 0.5));
+      var wh = new THREE.Group(); wh.position.set(0, 0.98, 0.85); wolfG.add(wh);
+      wh.add(box(0.46, 0.42, 0.5, wf, 0, 0, 0)); wh.add(box(0.3, 0.26, 0.42, wd, 0, -0.08, 0.38));
+      [1, -1].forEach(function(sd){ wh.add(cone(0.1, 0.28, wd, sd * 0.15, 0.34, -0.05, 4)); wh.add(box(0.07, 0.07, 0.05, wl, sd * 0.14, 0.07, 0.26)); });
+      [[1, 0.5], [-1, 0.5], [1, -0.5], [-1, -0.5]].forEach(function(q){ wolfG.add(box(0.2, 0.7, 0.22, wd, q[0] * 0.27, 0.35, q[1])); });
+      var wtail = cone(0.14, 0.7, wf, 0, 0.9, -0.95, 5); wtail.rotation.x = -1.0; wolfG.add(wtail);
+      // urso
+      var bearG = new THREE.Group(); bearG.visible = false; r.body.add(bearG); r.forms.urso = bearG;
+      var bf = rmat(r, "#6e4b2e"), bd = rmat(r, "#3f2a18"), bc2 = rmat(r, "#e8dcc0");
+      bearG.add(box(1.15, 1.0, 1.7, bf, 0, 1.0, 0)); bearG.add(box(0.9, 0.5, 0.8, bf, 0, 1.55, 0.3));
+      var bh = new THREE.Group(); bh.position.set(0, 1.3, 1.05); bearG.add(bh);
+      bh.add(box(0.7, 0.62, 0.6, bf, 0, 0, 0)); bh.add(box(0.36, 0.28, 0.34, bd, 0, -0.1, 0.42));
+      [1, -1].forEach(function(sd){ bh.add(sph(0.13, bd, sd * 0.28, 0.36, -0.05)); bh.add(box(0.07, 0.07, 0.05, wl, sd * 0.17, 0.1, 0.3)); });
+      [[1, 0.6], [-1, 0.6], [1, -0.6], [-1, -0.6]].forEach(function(q){ bearG.add(box(0.38, 0.95, 0.4, bd, q[0] * 0.42, 0.48, q[1])); bearG.add(box(0.3, 0.06, 0.1, bc2, q[0] * 0.42, 0.04, q[1] + 0.22)); });
+      // ancestral (dragão)
+      var ancG = new THREE.Group(); ancG.visible = false; r.body.add(ancG); r.forms.ancestral = ancG;
+      var af = rmat(r, "#3f9a58"), ad = rmat(r, "#1f5a34"), ag = rmat(r, "#e0c060"), ae = pmat("#9fffd0", {emissive:"#4affb0"});
+      ancG.add(box(0.95, 0.85, 2.0, af, 0, 1.2, 0)); ancG.add(box(0.7, 0.4, 1.7, ag, 0, 0.9, 0.05));
+      var nk = box(0.4, 0.9, 0.4, af, 0, 1.9, 1.0); nk.rotation.x = 0.4; ancG.add(nk);
+      var ah = new THREE.Group(); ah.position.set(0, 2.45, 1.3); ancG.add(ah);
+      ah.add(box(0.55, 0.45, 0.65, af, 0, 0, 0)); ah.add(box(0.38, 0.22, 0.5, ad, 0, -0.1, 0.5));
+      [1, -1].forEach(function(sd){ var hn = cone(0.07, 0.5, ag, sd * 0.2, 0.38, -0.1, 5); hn.rotation.x = -0.5; ah.add(hn); ah.add(box(0.09, 0.09, 0.06, ae, sd * 0.16, 0.1, 0.32)); });
+      [[1, 0.65], [-1, 0.65], [1, -0.65], [-1, -0.65]].forEach(function(q){ ancG.add(box(0.28, 0.85, 0.3, ad, q[0] * 0.5, 0.42, q[1])); });
+      var atl = cone(0.28, 1.5, af, 0, 1.0, -1.5, 6); atl.rotation.x = -1.35; ancG.add(atl);
+      for (var si = 0; si < 5; si++) ancG.add(cone(0.1, 0.32, ag, 0, 1.75, 0.7 - si * 0.38, 4));
+      var wingM = rmat(r, "#2c7a46"); r.wings = [];
+      [1, -1].forEach(function(sd){ var wg = new THREE.Group(); wg.position.set(sd * 0.45, 1.65, 0.1); wg.add(box(1.7, 0.05, 1.2, wingM, sd * 0.85, 0.1, -0.1)); ancG.add(wg); r.wings.push(wg); wg.userData.sd = sd; });
     } else if (key === "sanguinario"){
       P = humanoid(r, {torso:[1.05, 0.82, 0.58], legH:0.82, legW:0.34, armL:0.8, armW:0.31, headR:0.28,
                        leg:"#3a2b22", torsoC:"#c08a68", arm:"#c08a68", skin:"#c9946f", foot:"#2a1f1a"});
@@ -1323,6 +1479,60 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
         h.add(cone(0.05, 0.18, steelS, 0, -0.18, 0.96, 4));
       });
       r.dual = true; r.idleR = -0.5; r.idleL = -0.5;
+    } else if (key === "necro"){
+      P = humanoid(r, {torso:[0.8, 0.8, 0.5], legH:0.82, legW:0.26, armL:0.74, armW:0.24, headR:0.29,
+                       leg:"#15111d", torsoC:"#201a2e", arm:"#201a2e", skin:"#a9b5a2", foot:"#0f0c15"});
+      d = r.dims;
+      var robeN = rmat(r, "#1d1729"), trimN = rmat(r, "#5a2f86"), boneN = rmat(r, "#e6dfc6"), darkN = rmat(r, "#0c0a12"), skinN = rmat(r, "#a9b5a2"), toothN = rmat(r, "#f2edd8"), hr = d.hr;
+      r.body.add(cyl(0.44, 0.74, 1.3, robeN, 0, 0.74, 0, 10));
+      r.body.add(cyl(0.745, 0.745, 0.07, trimN, 0, 0.12, 0, 10));
+      for (var ti = 0; ti < 10; ti++){ var ta = ti / 10 * Math.PI * 2, tc = cone(0.1, 0.26, robeN, Math.sin(ta) * 0.72, 0.1, Math.cos(ta) * 0.72, 4); tc.rotation.x = Math.PI; r.body.add(tc); }
+      P.torso.add(box(d.tw * 1.04, 0.1, d.td * 1.1, trimN, 0, 0.08, 0));
+      [0.68, 0.6].forEach(function(yy){ P.torso.add(box(d.tw * 0.5, 0.035, 0.03, boneN, 0, yy, d.td / 2 + 0.02)); });
+      P.torso.add(sph(0.11, boneN, 0, 0.12, d.td / 2 + 0.1));
+      [1, -1].forEach(function(sd){ P.torso.add(box(0.035, 0.04, 0.02, darkN, sd * 0.04, 0.14, d.td / 2 + 0.2)); });
+      [1, -1].forEach(function(sd){
+        var sx = sd * (d.tw / 2 + d.armW * 0.55);
+        P.torso.add(sph(d.armW * 1.1, darkN, sx, d.th - 0.02, 0));
+        var sp = cone(0.07, 0.36, boneN, sx + sd * 0.05, d.th + 0.2, 0, 5); sp.rotation.z = -sd * 0.35; P.torso.add(sp);
+        var sp2 = cone(0.05, 0.24, boneN, sx + sd * 0.02, d.th + 0.12, -0.13, 5); sp2.rotation.z = -sd * 0.5; sp2.rotation.x = -0.3; P.torso.add(sp2);
+        var col = box(0.1, 0.44, 0.3, darkN, sd * 0.3, d.th + 0.12, -0.08); col.rotation.z = -sd * 0.28; P.torso.add(col);
+      });
+      // capuz aberto na frente: o rosto aparece
+      P.head.add(mesh(new THREE.SphereGeometry(hr * 1.22, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.4), robeN, 0, hr * 0.98, -hr * 0.1));
+      P.head.add(mesh(new THREE.SphereGeometry(hr * 1.22, 10, 8, Math.PI / 2 + 0.75, Math.PI * 2 - 1.5, Math.PI * 0.4, Math.PI * 0.34), robeN, 0, hr * 0.98, -hr * 0.1));
+      var htip = cone(0.12, 0.42, robeN, 0, hr * 2.2, -hr * 0.6, 6); htip.rotation.x = -0.8; P.head.add(htip);
+      // rosto maligno: olhos fundos e vermelhos, sobrancelhas franzidas, nariz, sorriso com presas e cavanhaque
+      [1, -1].forEach(function(sd){
+        P.head.add(box(hr * 0.36, hr * 0.32, hr * 0.1, darkN, sd * hr * 0.36, hr * 1.05, hr * 0.9));
+        var brow = box(hr * 0.42, hr * 0.11, hr * 0.1, darkN, sd * hr * 0.36, hr * 1.3, hr * 0.9); brow.rotation.z = sd * 0.5; P.head.add(brow);
+        P.head.add(box(hr * 0.1, hr * 0.34, hr * 0.06, darkN, sd * hr * 0.56, hr * 0.66, hr * 0.8));
+      });
+      P.head.add(box(hr * 0.14, hr * 0.32, hr * 0.2, skinN, 0, hr * 0.82, hr * 0.98));
+      P.head.add(box(hr * 0.72, hr * 0.12, hr * 0.1, darkN, 0, hr * 0.42, hr * 0.88));
+      [-1.5, -0.5, 0.5, 1.5].forEach(function(k){ var fang = Math.abs(k) > 1; P.head.add(box(hr * 0.1, hr * (fang ? 0.22 : 0.13), hr * 0.08, toothN, k * hr * 0.16, hr * (fang ? 0.36 : 0.4), hr * 0.92)); });
+      var gt = cone(hr * 0.14, hr * 0.42, darkN, 0, hr * 0.12, hr * 0.62, 4); gt.rotation.x = Math.PI - 0.25; P.head.add(gt);
+      eyes(r, "#ff3b3b", 0.36, true);
+      var staffN = new THREE.Group(); P.handR.add(staffN); P.staff = staffN;
+      staffN.add(cyl(0.045, 0.055, 2.1, pmat("#2b2233"), 0, 0.45, 0.05, 6));
+      staffN.add(sph(0.2, pmat("#e6dfc6"), 0, 1.62, 0.05));
+      staffN.add(box(0.14, 0.07, 0.1, pmat("#e6dfc6"), 0, 1.48, 0.17));
+      [1, -1].forEach(function(sd){
+        staffN.add(box(0.06, 0.08, 0.05, pmat("#7dff7a", {emissive:"#2fd04a"}), sd * 0.07, 1.65, 0.23));
+        var hn = cone(0.04, 0.22, pmat("#2b2233"), sd * 0.17, 1.8, 0.05, 4); hn.rotation.z = -sd * 0.5; staffN.add(hn);
+      });
+      var orbMN = pmat("#7dff7a", {emissive:"#2fd04a"});
+      var orbN = sph(0.1, orbMN, 0, 1.97, 0.05); staffN.add(orbN); P.orb = orbN; r.orbM = orbMN;
+      var oflN = cone(0.2, 0.6, pmat("#7dff7a", {emissive:"#2fd04a", transparent:true, opacity:0.6}), 0, 2.2, 0.05, 6);
+      oflN.visible = false; staffN.add(oflN); P.oflame = oflN;
+      var bottleN = new THREE.Group(); bottleN.visible = false; P.handL.add(bottleN); P.bottle = bottleN;
+      var bpivN = new THREE.Group(); bottleN.add(bpivN); P.bpiv = bpivN;
+      bpivN.add(cyl(0.1, 0.1, 0.34, pmat("#cfe8ff", {transparent:true, opacity:0.45}), 0, 0.12, 0.08, 10));
+      var liqN = cyl(0.085, 0.085, 0.22, pmat("#e0303a", {emissive:"#a01820"}), 0, 0.06, 0.08, 10); bpivN.add(liqN); P.liquid = liqN;
+      bpivN.add(cyl(0.04, 0.05, 0.14, pmat("#cfe8ff", {transparent:true, opacity:0.5}), 0, 0.36, 0.08, 8));
+      bpivN.add(box(0.07, 0.06, 0.07, pmat("#8a5a2b"), 0, 0.45, 0.08));
+      r.drinkArm = "L";
+      r.idleR = -0.35; r.idleL = -0.1; r.lunge = 0.5;
     } else {
       P = humanoid(r, {torso:[0.82, 0.8, 0.46], legH:0.88, legW:0.26, armL:0.76, armW:0.22, headR:0.27,
                        leg:"#2b3a26", torsoC:"#3f5a35", arm:"#3f5a35", skin:"#d9ad8a", foot:"#1e2a1a"});
@@ -2131,7 +2341,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
   }
 
   /* ---------- sons dos personagens ---------- */
-  var CVOICE = {guerreiro:{f:105, r:0.25, fm:650}, arqueiro:{f:135, r:0.2, fm:800}, mago:{f:190, r:0.1, fm:950}, sanguinario:{f:85, r:0.6, fm:550}};
+  var CVOICE = {guerreiro:{f:105, r:0.25, fm:650}, arqueiro:{f:135, r:0.2, fm:800}, mago:{f:190, r:0.1, fm:950}, sanguinario:{f:85, r:0.6, fm:550}, necro:{f:118, r:0.2, fm:700}, metamorfo:{f:150, r:0.35, fm:650}};
   function pVoice(kind, V, t, o, low){
     var f = V.f, fm = V.fm, sg = V.r > 0.5;
     if (kind === "effort"){
@@ -2170,6 +2380,14 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
         }
         break;
       case "clang": clink(t, 0.9, o, 0.9); break;
+      case "ncray": sweep(t, [[0, 520], [1, 900]], 0.24, 0.3, "triangle", o, 1500, 1.5); audNoise(t + 0.2, 0.12, "bandpass", 2400, 1200, 2, 0.35, o); clink(t + 0.22, 0.35, o, 0.9); break;
+      case "ncsum": swellNoise(t, 0.5, "bandpass", 300, 900, 0.3, o, 0.6); for (i = 0; i < 4; i++) clink(t + 0.15 + i * 0.08, 0.5, o, 0.7 + i * 0.1); audTone(t, 90, 60, 0.5, 0.35, "sine", o); break;
+      case "ncwall": swellNoise(t, 0.6, "bandpass", 700, 1600, 0.25, o, 0.4); for (i = 0; i < 5; i++) clink(t + 0.05 + i * 0.07, 0.55, o, 0.6 + i * 0.08); audTone(t, 70, 50, 0.4, 0.4, "sine", o); break;
+      case "ncboom": audTone(t, 80, 30, 0.5, 0.9, "sine", o); audNoise(t, 0.3, "bandpass", 1800, 600, 1.5, 0.7, o); for (i = 0; i < 6; i++) clink(t + 0.03 + i * 0.05, 0.6, o, 0.5 + (i % 3) * 0.2); break;
+      case "mtshift": swellNoise(t, 0.5, "bandpass", 200, 900, 0.35, o, 0.5); sweep(t, [[0, 110], [1, 70]], 0.5, 0.5, "sawtooth", o, 600, 2); audNoise(t + 0.3, 0.25, "bandpass", 1500, 400, 2, 0.3, o); break;
+      case "mtbite": audNoise(t, 0.12, "bandpass", 2600, 1200, 3, 0.5, o); sweep(t, [[0, 220], [1, 140]], 0.2, 0.4, "sawtooth", o, 900, 2); audTone(t + 0.08, 120, 60, 0.15, 0.4, "sine", o); break;
+      case "mtbear": audTone(t, 70, 38, 0.4, 0.9, "sine", o); sweep(t, [[0, 90], [1, 60]], 0.45, 0.5, "sawtooth", o, 500, 2); audNoise(t, 0.2, "lowpass", 600, 200, 1, 0.5, o); break;
+      case "mtanc": sweep(t, [[0, 140], [0.5, 320], [1, 110]], 0.9, 0.55, "sawtooth", o, 900, 2.5); swellNoise(t, 0.9, "bandpass", 400, 1800, 0.4, o, 0.3); audTone(t, 60, 35, 0.8, 0.8, "sine", o); break;
       case "bolt":
         sweep(t, [[0, 310], [1, 660]], a + 0.05, 0.35, "triangle", o, 1200, 1.5); sweep(t, [[0, 322], [1, 672]], a + 0.05, 0.25, "triangle", o, 1200, 1.5);
         audNoise(t + a, 0.1, "bandpass", 1800, 900, 2, 0.5, o); audTone(t + a, 900, 200, 0.14, 0.4, "triangle", o); break;
@@ -2730,9 +2948,9 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       mm0.rig.root.position.set(mm0.x, mm0.y, mm0.z); mm0.rig.root.rotation.y = mm0.yaw; world.add(mm0.rig.root);
       pickMerchantTarget(mm0, false);
     }
-    var keys = ["guerreiro", "mago", "arqueiro", "sanguinario"];
+    var keys = ["guerreiro", "mago", "arqueiro", "sanguinario", "necro", "metamorfo"];
     S.selRigs = keys.map(function(k, idx){
-      var r = classRig(k), x = S.p.x + (idx - (keys.length - 1) / 2) * 2.3, z = S.p.z;
+      var r = classRig(k), x = S.p.x + (idx - (keys.length - 1) / 2) * Math.min(2.3, 7.2 / (keys.length - 1)), z = S.p.z;
       r.root.position.set(x, hAt(x, z), z); r.root.rotation.y = 0.0; world.add(r.root);
       return r;
     });
@@ -3092,7 +3310,9 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     guerreiro:{hp:28, atk:3, def:2},
     mago:{hp:18, atk:5, def:2},
     arqueiro:{hp:22, atk:4, def:1},
-    sanguinario:{hp:24, atk:4, def:1}
+    sanguinario:{hp:24, atk:4, def:1},
+    necro:{hp:20, atk:4, def:2},
+    metamorfo:{hp:22, atk:4, def:2}
   };
   var PKEYS = ["hp", "atk", "def"], PINFO = {hp:{n:"Vida", i:"♥", f:"maxHp"}, atk:{n:"Ataque", i:"⚔", f:"atk"}, def:{n:"Defesa", i:"⛨", f:"def"}};
   function pickGain(k){ return (PICK[S.cls] || PICK.mago)[k]; }
@@ -3580,6 +3800,9 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     S.poison = []; S.pstun = false; S.wardT = 0; S.stormT = 0; S.dodgeT = 0;
     var intro = foes.length > 2 ? foes[0].name + ", " + foes[1].name + " e " + foes[2].name + " atacam juntos! (dano de cada um cai para 65%; só 1 passiva por turno)" : foes.length > 1 ? foes[0].name + " e " + foes[1].name + " atacam juntos! (dano de cada um cai para 80%; só 1 passiva por turno)" : e.name + " Nv " + e.lvl + " parte para cima de você.";
     S.combat = {final:!!e.final, necroF:e.final ? e : null, sLock:0, allyDied:false, ph2:false, slots:slots, cd:{fire:2, ward:3, storm:4}, enemy:e, foes:foes, turn:1, log:[intro], tell:"attack", act:"attack", pas:null, poisonAtk:0, use:{basic:0, fire:0, storm:0, ward:0}, healOn:false};
+    if ((S.sv && S.sv.length) || S.giant) svClear();
+    if (S.cls === "necro"){ S.combat.sv = S.sv = svMake(); svRaise(S.combat, S.sv[0], 0, true); }
+    if (S.cls === "metamorfo"){ S.combat.form = "humana"; S.combat.temp = 0; mtSetForm(S.rig, "humana"); }
     if (e.final){
       S.combat.enemy = foes[1];
       S.combat.log = ["O Necromante Demoníaco ergue dois zumbis! Derrote os zumbis para poder atacá-lo. Ele pode invocar mais."];
@@ -3675,7 +3898,9 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
   function edmg(mult, f){
     var e = f || S.combat.enemy;
     var em = e.ipas === "empower" ? 1.5 : e.ipas === "double" ? 2 : 1, dm = S.combat.final ? (e.necro ? 1 + 0.33 * S.combat.foes.filter(function(a){ return a.ally && !a.dead; }).length : 1) : foesAlive().length > 2 ? 0.65 : foesAlive().length > 1 ? 0.8 : 1;
-    return Math.max(1, Math.round(e.atk * mult * em * dm * (frenzyOn() ? 1.3 : 1) * rnd() - S.def * 0.8));
+    var dd = Math.max(1, Math.round(e.atk * mult * em * dm * (frenzyOn() ? 1.3 : 1) * rnd() - S.def * 0.8));
+    if (S.cls === "metamorfo" && S.combat && S.combat.form === "urso") dd = Math.max(1, Math.round(dd * (upOn("ward") ? 0.6 : 0.7)));
+    return dd;
   }
   function pushLog(L){
     var c = S.combat;
@@ -3699,18 +3924,117 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     p.y = hAt(p.x, p.z);
   }
 
+  /* ---------- Metamorfo: formas ---------- */
+  function mtSetForm(r, f){
+    if (!r || !r.forms) return;
+    r.mtForm = f;
+    (r.humanKids || []).forEach(function(k){ k.visible = f === "humana"; });
+    ["lobo", "urso", "ancestral"].forEach(function(n){ if (r.forms[n]) r.forms[n].visible = f === n; });
+    r.dims.height = f === "lobo" ? 1.4 : f === "urso" ? 2.0 : f === "ancestral" ? 2.9 : r.dims.h0;
+  }
+  function mtRound(c){
+    if (c.form !== "ancestral") return;
+    c.formT--;
+    if (c.formT > 0) return;
+    c.form = "humana"; c.swBonus = false;
+    mtSetForm(S.rig, "humana");
+    burst(S.p.x, S.p.y + 1, S.p.z, "#9fe6a8", 20, 4, 0.7, 0.15, 2); popRig(S.rig, S.p, "Forma humana", "info");
+    var msg = "A Forma Ancestral termina: você volta à forma humana.";
+    if (upOn("storm")){
+      var h = Math.min(S.maxHp - S.hp, Math.round(S.maxHp * 0.2));
+      if (h > 0){ S.hp += h; S.vhp = Math.min(S.maxHp, S.vhp + h); popRig(S.rig, S.p, "+" + h, "heal"); msg += " Cura " + h + " de vida."; }
+    }
+    c.log.push(msg);
+    render();
+  }
+  function mtTick(){
+    var r = S && S.rig; if (!r || !r.forms) return;
+    if (!S.combat && r.mtForm && r.mtForm !== "humana") mtSetForm(r, "humana");
+    var f = r.mtForm || "humana", g = r.forms[f];
+    if (g) g.position.y = Math.abs(Math.sin(clock * 5)) * 0.04;
+    if (r.wings) r.wings.forEach(function(w){ w.rotation.z = w.userData.sd * (0.35 + 0.25 * Math.sin(clock * 5)); });
+  }
+  /* ---------- Necromante Branco: Servos esqueletos ---------- */
+  function svMax(){ return Math.max(3, Math.round(S.maxHp * 0.3)); }
+  function svMake(){ return [0, 1].map(function(i){ return {i:i, on:false, dead:false, hp:0, max:0, vhp:0, rig:null, rev:0, fresh:false, x:0, y:0, z:0, yaw:0}; }); }
+  function ncAlive(c){ return (c && c.sv ? c.sv : []).filter(function(s){ return s.on && !s.dead && s.hp > 0; }); }
+  function svRig(){
+    var r = enemyRig("skeleton"), bc = new THREE.Color("#9fc4ff");
+    r.mats.forEach(function(m){ if (m.color && m.color.lerp) m.color.lerp(bc, 0.4); });
+    r.body.scale.set(0.78, 0.78, 0.78); r.dims.height *= 0.78;
+    return r;
+  }
+  function svPos(s){
+    var p = S.p, yw = p.yaw, side = s.i === 0 ? 1 : -1;
+    s.x = p.x + Math.cos(yw) * side * 1.7 - Math.sin(yw) * 0.3; s.z = p.z - Math.sin(yw) * side * 1.7 - Math.cos(yw) * 0.3; s.y = hAt(s.x, s.z); s.yaw = yw;
+  }
+  function svRaise(c, s, delay, quiet){
+    s.on = true; s.dead = false; s.rev = 0; s.max = svMax(); s.hp = s.max; s.vhp = s.max; s.fresh = !quiet; s.def = Math.round(S.def * 0.3); s.atk = Math.max(1, Math.round(S.atk * 0.3));
+    sched(delay || 0, function(){
+      if (!S || S.combat !== c || s.dead || !s.on) return;
+      if (s.rig && s.rig.root.parent) s.rig.root.parent.remove(s.rig.root);
+      s.rig = svRig(); svPos(s); s.rig.root.position.set(s.x, s.y, s.z); s.rig.root.rotation.y = S.p.yaw; world.add(s.rig.root);
+      burst(s.x, s.y + 0.9, s.z, "#bfe4ff", 16, 3.5, 0.7, 0.15, 0); shockRing(s.x, s.y, s.z, "#9fc4ff", 1.8, 0.45);
+      if (AUD.ctx) pSnd("ncsum");
+      if (!quiet) popRig(s.rig, s, "Servo!", "mag");
+      render();
+    });
+  }
+  function svClear(){
+    (S.sv || []).forEach(function(s){ if (s.rig && s.rig.root.parent) s.rig.root.parent.remove(s.rig.root); s.rig = null; if (s._ohp && s._ohp.parentNode) s._ohp.parentNode.removeChild(s._ohp); });
+    S.sv = [];
+    if (S.giant){ if (S.giant.rig && S.giant.rig.root.parent) S.giant.rig.root.parent.remove(S.giant.rig.root); if (S.giant._ohp && S.giant._ohp.parentNode) S.giant._ohp.parentNode.removeChild(S.giant._ohp); S.giant = null; }
+  }
+  function ncTargets(c){ var g = c.giant; return ncAlive(c).concat(g && g.on && !g.dead && g.hp > 0 ? [g] : []); }
+  function ncFuseOk(c){ return !!c && !(c.giant && c.giant.on) && ncAlive(c).length >= 2 && c.turn >= (c.giantLock || 0); }
+  function gRig(){
+    var r = enemyRig("skeleton"), bc = new THREE.Color("#9fc4ff"), P = r.parts;
+    r.mats.forEach(function(m){ if (m.color && m.color.lerp) m.color.lerp(bc, 0.5); });
+    if (P.head.clone){ var h2 = P.head.clone(); P.head.position.x = -0.34; h2.position.x = 0.34; P.torso.add(h2); }
+    r.body.scale.set(1.9, 1.9, 1.9); r.dims.height *= 1.9;
+    return r;
+  }
+  function gPos(g){
+    var p = S.p, yw = p.yaw;
+    g.x = p.x + Math.cos(yw) * 2.6 - Math.sin(yw) * 0.8; g.z = p.z - Math.sin(yw) * 2.6 - Math.cos(yw) * 0.8; g.y = hAt(g.x, g.z); g.yaw = yw;
+  }
+  function ncRound(c){
+    (c.sv || []).forEach(function(s){
+      if (s.on && s.dead && s.rev > 0){ s.rev--; if (s.rev <= 0) svRaise(c, s, 0, false); }
+      s.fresh = false;
+    });
+  }
+  function svTick(dt){
+    if (!S) return;
+    mtTick();
+    if (!S.combat){ if ((S.sv && S.sv.length) || S.giant) svClear(); return; }
+    (S.combat.sv || []).forEach(function(s){
+      var r = s.rig; if (!r) return;
+      svPos(s); r.root.position.set(s.x, s.y, s.z);
+      r.root.rotation.y = angLerp(r.root.rotation.y, S.p.yaw, Math.min(1, dt * 10));
+      updateRig(r, dt, false, clock);
+    });
+    var g = S.combat.giant;
+    if (g && g.rig){
+      gPos(g); g.rig.root.position.set(g.x, g.y, g.z);
+      g.rig.root.rotation.y = angLerp(g.rig.root.rotation.y, S.p.yaw, Math.min(1, dt * 10));
+      updateRig(g.rig, dt, false, clock);
+    }
+  }
+
   function act(action, force){
     if (mode !== "combat" || !S.combat || S.revive || (busy() && !force)) return;
     var c = S.combat, e = c.enemy, ea = e.iact, L = [], enemyActs = true, guard = ea === "guard", wbar = null, barMade = false;
     var pr = S.rig, er = e.rig, t = 0, lastHitE = 0, lastHitP = 0, stunNow = false, stunX = [], terrorX = (S.combat.terrorExtra || []).filter(function(f){ return !f.dead && f.hp > 0; });
     S.combat.terrorExtra = null;
-    var kit = KITS[S.cls] || null, isMg = S.cls === "mago", isWr = S.cls === "guerreiro", isAr = S.cls === "arqueiro", isSg = S.cls === "sanguinario", shieldOn = false, shieldMult = 0, dodgeOn = false, carryDodge = isAr && S.dodgeT > 0, dodgeCast = false;
+    var kit = KITS[S.cls] || null, isMg = S.cls === "mago", isWr = S.cls === "guerreiro", isAr = S.cls === "arqueiro", isSg = S.cls === "sanguinario", isNc = S.cls === "necro", isMt = S.cls === "metamorfo", wallNow = false, wallReflect = false, wallShield = 0, summonNow = false, areaMulN = 0.5, shieldOn = false, shieldMult = 0, dodgeOn = false, carryDodge = isAr && S.dodgeT > 0, dodgeCast = false;
     var wardOn = S.wardT > 0 && isMg, stormOn = S.stormT > 0 && isMg, stormCast = false, wardNow = false, shockOn = false;
     if (wardOn && action === "counter") return;
     var hpBefore = e.hp, hpSum0 = c.foes.reduce(function(a, f){ return a + f.hp; }, 0);
     c.arcaneNow = hasPot("evilmage") && action !== "potion" && action !== "super" && action !== "flee" && action !== "skip" && Math.random() < 0.2;
     if (c.slimeCd > 0) c.slimeCd--;
     var SLOTK = {attack:"fire", counter:"ward", skill:"storm"};
+    if (isNc && action === "skill" && !ncFuseOk(c)) return;
     if (kit && SLOTK[action]){
       var slk = SLOTK[action];
       if (!skillOn(slk) || c.turn < c.cd[slk]) return;
@@ -3731,10 +4055,10 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       L.push("Poder dobrado! Esta habilidade causa +100% de dano.");
       sched(0.05, function(){ popRig(pr, S.p, "+100% de dano!", "crit"); burst(S.p.x, S.p.y + 1.4, S.p.z, "#ffd36a", 16, 4, 0.7, 0.15, 0); });
     }
-    var dodgeNow = c.pas === "dodge" && !isAr && (action === "basic" || (isMg && action === "skill") || (!isMg && !isWr && !isSg && (action === "attack" || action === "skill"))), dodgeShown = false;
+    var dodgeNow = c.pas === "dodge" && !isAr && (action === "basic" || (isMg && action === "skill") || (!isMg && !isWr && !isSg && !isNc && !isMt && (action === "attack" || action === "skill"))), dodgeShown = false;
     function off(d){ return guard ? Math.max(1, Math.ceil(d / 2)) : d; }
     function hpE(d){ if (dodgeNow) return; e.hp = Math.max(0, e.hp - d); }
-    function hpP(d){ if (S.god) return; S.hp = Math.max(0, S.hp - d); }
+    function hpP(d){ if (S.god) return; var ab = (isMt && c.temp > 0) ? Math.min(c.temp, d) : 0; if (ab){ c.temp -= ab; c.lastAbs = ab; } S.hp = Math.max(0, S.hp - (d - ab)); }
     function healP(h, dl){
       var real = Math.min(h, S.maxHp - S.hp);
       if (real <= 0) return 0;
@@ -3805,11 +4129,63 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     function visP(d, dl){
       lastHitP = Math.max(lastHitP, dl);
       var fk = curFoe ? curFoe.key : "";
-      sched(dl, function(){ pSnd("impact", fk); S.vhp = S.god ? S.hp : Math.max(0, S.vhp - d); pr.tint = TINTS.red; pr.hit = 0.35; popRig(pr, S.p, "-" + d, "hurt"); render(); });
+      var abs = (c && c.lastAbs) || 0; if (c) c.lastAbs = 0; var dv = Math.max(0, d - abs);
+      sched(dl, function(){ pSnd("impact", fk); S.vhp = S.god ? S.hp : Math.max(0, S.vhp - dv); pr.tint = TINTS.red; pr.hit = 0.35; popRig(pr, S.p, dv > 0 ? "-" + dv + (abs ? " (escudo " + abs + ")" : "") : "Escudo! -" + abs, "hurt"); render(); });
     }
     function bolt(dl, color, size){ sched(dl, function(){ shoot(pr, S.p, er, e, color, size, 0.25); }); }
     function playP(dl, n){ sched(dl, function(){ rigPlay(pr, n); }); }
     function playE(dl, n){ sched(dl, function(){ rigPlay(er, n); }); }
+    function ncAfter(){
+      if (!isNc || action === "flee") return;
+      var g = c.giant, base = t + 0.1;
+      if (g && g.on && !g.dead && g.hp > 0){
+        var fsG = tgtFoes().filter(function(f){ return f.hp > 0; }), totG = {};
+        sched(base, function(){ if (g.rig) rigPlay(g.rig, "heavy"); });
+        fsG.forEach(function(f, i){
+          var land = base + HIT.heavy + i * 0.07; lastHitE = Math.max(lastHitE, land);
+          if (f.ipas === "dodge"){ sched(land - 0.15, function(){ rigPlay(f.rig, "dodge"); }); sched(land, function(){ popRig(f.rig, f, "Esquivou!", "info"); }); return; }
+          var dm = Math.max(1, Math.round(pdmg(g.mul, false, f)));
+          if (f.iact === "guard") dm = Math.max(1, Math.ceil(dm / 2));
+          f.hp = Math.max(0, f.hp - dm); totG[f.name] = (totG[f.name] || 0) + dm;
+          sched(land, function(){ f.vhp = Math.max(0, f.vhp - dm); f.rig.tint = TINTS.mag; f.rig.hit = 0.35; popRig(f.rig, f, "-" + dm, "crit"); shockRing(f.x, f.y, f.z, "#bfe4ff", 2.4, 0.45); burst(f.x, f.y + f.rig.dims.height * 0.5, f.z, "#efe6cf", 10, 4, 0.5, 0.12, 3); shake(0.1); render(); });
+        });
+        L.push("O Esqueleto Gigante ataca em área (" + Math.round(g.mul * 100) + "%): " + (Object.keys(totG).map(function(k){ return k + " " + totG[k]; }).join(" + ") || "ninguém foi atingido") + ".");
+        t = Math.max(t, base + 1.0);
+        return;
+      }
+      if (summonNow){
+        var live2 = ncAlive(c), mulS = areaMulN, fsS = tgtFoes().filter(function(f){ return f.hp > 0; }), totS = {};
+        live2.forEach(function(sv, k){
+          var at = base + k * 0.35;
+          sched(at, function(){ if (sv.rig) rigPlay(sv.rig, "attack"); });
+          fsS.forEach(function(f, i){
+            var land = at + HIT.attack + i * 0.06; lastHitE = Math.max(lastHitE, land);
+            if (f.ipas === "dodge"){ sched(land, function(){ popRig(f.rig, f, "Esquivou!", "info"); }); return; }
+            var dm = Math.max(1, Math.round(pdmg(mulS, false, f)));
+            if (f.iact === "guard") dm = Math.max(1, Math.ceil(dm / 2));
+            f.hp = Math.max(0, f.hp - dm); totS[f.name] = (totS[f.name] || 0) + dm;
+            sched(land, function(){ f.vhp = Math.max(0, f.vhp - dm); f.rig.tint = TINTS.mag; f.rig.hit = 0.35; popRig(f.rig, f, "-" + dm, ""); burst(f.x, f.y + f.rig.dims.height * 0.5, f.z, "#efe6cf", 6, 3, 0.4, 0.11, 0); render(); });
+          });
+          t = Math.max(t, at + 0.7);
+        });
+        if (live2.length) L.push("Os Servos atacam em área (" + Math.round(mulS * 100) + "% cada): " + (Object.keys(totS).map(function(k){ return k + " " + totS[k]; }).join(" + ") || "ninguém foi atingido") + ".");
+        return;
+      }
+      var live = ncAlive(c).filter(function(sv){ return !sv.fresh && sv.rig; });
+      if (!live.length) return;
+      var tg = e.hp > 0 ? e : tgtFoes().filter(function(f){ return f.hp > 0; })[0];
+      if (!tg) return;
+      var parts = [];
+      live.forEach(function(sv, k){
+        var at = base + k * 0.35, land = at + HIT.attack, dm = Math.max(1, pdmg(0.3, false, tg));
+        if (tg.iact === "guard") dm = Math.max(1, Math.ceil(dm / 2));
+        tg.hp = Math.max(0, tg.hp - dm); parts.push(dm);
+        sched(at, function(){ if (sv.rig) rigPlay(sv.rig, "attack"); });
+        sched(land, function(){ tg.vhp = Math.max(0, tg.vhp - dm); tg.rig.tint = TINTS.mag; tg.rig.hit = 0.35; popRig(tg.rig, tg, "-" + dm, ""); burst(tg.x, tg.y + tg.rig.dims.height * 0.55, tg.z, "#efe6cf", 6, 3, 0.4, 0.11, 0); render(); });
+        lastHitE = Math.max(lastHitE, land); t = Math.max(t, at + 0.7);
+      });
+      L.push("Os Servos atacam " + tg.name + ": " + parts.join(" + ") + " de dano.");
+    }
     function foeTurn(f, start, isOther){
       curFoe = f;
       var fr = f.rig, fa = f.iact, fp = f.ipas, ranged = f.key === "evilmage" || f.key === "necro", wardHere = wardOn || wardNow, fend = start;
@@ -3823,15 +4199,66 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
         L.push(f.name + " prepara um golpe de dano duplo!");
         start += 0.5;
       }
-      var potDodge = !dodgeOn && (fa === "attack" || fa === "heavy") && hasPot("skeleton") && Math.random() < 0.3;
-      if ((dodgeOn || potDodge) && (fa === "attack" || fa === "heavy")){
+      var mtD = isMt && c.form === "lobo" && !dodgeOn && (fa === "attack" || fa === "heavy") && Math.random() < (upOn("fire") ? 0.5 : 0.33);
+      var potDodge = !dodgeOn && !mtD && (fa === "attack" || fa === "heavy") && hasPot("skeleton") && Math.random() < 0.3;
+      if ((dodgeOn || potDodge || mtD) && (fa === "attack" || fa === "heavy")){
         var hitA = fa === "heavy" ? HIT.heavy : HIT.attack;
         L.push(f.name + (fa === "heavy" ? " desfere um golpe forte" : " ataca") + ", mas você esquiva!");
+        if (mtD && upOn("fire") && !nImm(f)){
+          var cdm = Math.max(1, Math.round(pdmg(0.5, false, f))); f.hp = Math.max(0, f.hp - cdm); lastHitE = Math.max(lastHitE, start + hitA + 0.4);
+          L.push("Contra-ataque do lobo: " + cdm + " de dano em " + f.name + ".");
+          sched(start + hitA + 0.3, function(){ f.vhp = Math.max(0, f.vhp - cdm); fr.tint = TINTS.red; fr.hit = 0.35; popRig(fr, f, "-" + cdm, "crit"); render(); });
+        }
         sched(start, function(){ rigPlay(fr, fa); });
         sched(Math.max(0, start + hitA - 0.3), function(){ rigPlay(pr, "leap"); });
         sched(start + hitA, function(){ popRig(pr, S.p, "Esquivou!", "info"); burst(S.p.x, S.p.y + 0.2, S.p.z, "#cfd6a0", 8, 2, 0.5, 0.12, 4); });
         if (ranged) sched(start + hitA - 0.3, function(){ shoot(fr, f, pr, S.p, "#c05bff", 0.26, 0.3); });
         return start + (fa === "heavy" ? 0.95 : 0.7);
+      }
+      if (isNc && (fa === "attack" || fa === "heavy")){
+        var hitN = start + (fa === "heavy" ? HIT.heavy : HIT.attack), endN = start + (fa === "heavy" ? 0.95 : 0.7), gW2 = !!(c.giant && c.giant.on && !c.giant.dead), victims = [];
+        if (wallNow){
+          victims = gW2 ? [c.giant] : ncAlive(c);
+          if (!victims.length && wallShield > 0){
+            wallShield--;
+            L.push("O escudo de ossos absorve o golpe de " + f.name + ".");
+            sched(start, function(){ rigPlay(fr, fa); });
+            if (ranged) sched(hitN - 0.3, function(){ shoot(fr, f, pr, S.p, "#c05bff", 0.26, 0.3); });
+            sched(hitN, function(){ pSnd("block"); burst(S.p.x, S.p.y + 1.3, S.p.z, "#efe6cf", 14, 5, 0.5, 0.16, 6); popRig(pr, S.p, "Bloqueado!", "info"); shake(0.1); });
+            return endN;
+          }
+        } else {
+          var cand = ncTargets(c);
+          if (cand.length && Math.random() < (gW2 ? 0.5 : 0.33)) victims = [cand[Math.floor(Math.random() * cand.length)]];
+        }
+        if (victims.length){
+          var rawN = edmg(fa === "heavy" ? 1.8 : 1, f), frac = !wallNow ? 1 : gW2 ? 0.25 : upOn("ward") ? 0.25 : 0.5;
+          var pre0 = rawN + S.def * 0.8, eachOf = function(tv){ return Math.max(1, Math.ceil((pre0 - (tv.def || 0) * 0.8) * frac / victims.length)); }, each = eachOf(victims[0]), totalTaken = 0;
+          L.push(f.name + (fa === "heavy" ? " desfere um golpe forte" : " ataca") + (victims.length > 1 ? " nos Servos" : victims[0].isG ? " no Esqueleto Gigante" : " em um Servo") + ": " + each + " de dano" + (victims.length > 1 ? " em cada" : "") + (wallNow ? " (Muralha de Ossos)" : "") + ".");
+          sched(start, function(){ rigPlay(fr, fa); });
+          if (ranged) sched(hitN - 0.3, function(){ if (victims[0].rig) shoot(fr, f, victims[0].rig, victims[0], "#c05bff", 0.26, 0.3); });
+          victims.forEach(function(tv){
+            var dmN = Math.min(tv.hp, eachOf(tv)); tv.hp -= dmN; totalTaken += dmN;
+            sched(hitN, function(){
+              tv.vhp = Math.max(0, tv.vhp - dmN);
+              if (tv.rig){ tv.rig.tint = TINTS.red; tv.rig.hit = 0.35; popRig(tv.rig, tv, "-" + dmN, "hurt"); burst(tv.x, tv.y + 0.8, tv.z, "#efe6cf", 8, 3, 0.4, 0.11, 2); }
+              render();
+            });
+            if (tv.hp <= 0){
+              tv.dead = true;
+              if (tv.isG){ tv.on = false; c.giantLock = c.turn + 4; L.push("O Esqueleto Gigante desmorona! Só poderá se fundir de novo daqui a 4 rodadas, com 2 Servos em campo."); }
+              else { tv.rev = 3; L.push("Um Servo se desfaz em ossos (volta em 3 rodadas)."); }
+              sched(hitN + 0.15, function(){ if (tv.rig){ rigDie(tv.rig); dying.push({rig:tv.rig, t:1.4}); tv.rig = null; } render(); });
+            }
+          });
+          if (wallNow && gW2 && !nImm(f)){
+            var rfN = Math.max(1, Math.round(totalTaken * 0.5));
+            f.hp = Math.max(0, f.hp - rfN); lastHitE = Math.max(lastHitE, hitN + 0.35);
+            L.push("O Esqueleto Gigante reflete " + rfN + " de dano em " + f.name + ".");
+            sched(hitN + 0.3, function(){ f.vhp = Math.max(0, f.vhp - rfN); fr.tint = TINTS.mag; fr.hit = 0.35; popRig(fr, f, "-" + rfN, "mag"); render(); });
+          }
+          return endN;
+        }
       }
       var paraNow = fp === "para" && (fa === "attack" || fa === "heavy") && !shieldOn && !wardHere;
       function wardHitF(raw, hitAt, take){
@@ -4022,6 +4449,127 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       });
       L.push("Marca de Sangue" + (up2 ? " II" : "") + ": você paga " + cost2 + " de vida, aterroriza e marca " + tgM.map(function(f){ return f.name; }).join(" e ") + " por 2 turnos; ao fim, cada marca explode com o dano sofrido.");
       t = 0.9;
+    } else if (action === "basic" && isNc){
+      var nb = off(pdmg(1)); hpE(nb);
+      L.push(guard ? "Raio Ósseo acerta " + e.name + ", que estava em guarda: " + nb + " de dano." : "Raio Ósseo: " + nb + " de dano.");
+      playP(0, "attack"); sched(0.15, function(){ pSnd("ncray"); }); bolt(0.22, "#cfe8ff", 0.28);
+      sched(0.47, function(){ if (!dodgeNow) burst(e.x, e.y + er.dims.height * 0.55, e.z, "#efe6cf", 10, 3, 0.45, 0.12, 0); });
+      visE(nb, 0.47, "mag", "mag"); t = 0.8;
+    } else if (action === "attack" && isNc){
+      var gOn = !!(c.giant && c.giant.on && !c.giant.dead), up1n = upOn("fire"), nLive = ncAlive(c).length;
+      playP(0, "castFire");
+      if (gOn){
+        stunNow = true;
+        sched(0.3, function(){ pSnd("ncboom"); if (c.giant && c.giant.rig){ rigPlay(c.giant.rig, "heavy"); popRig(c.giant.rig, c.giant, "Paralisia!", "bolt"); } });
+        L.push("Invocar Esqueleto: o Esqueleto Gigante paralisa " + e.name + " por 1 turno (sem cura e sem novos Servos).");
+        t = 1.0;
+      } else if (nLive < 2){
+        var freeS = c.sv.filter(function(sv){ return !(sv.on && !sv.dead); });
+        sched(0.25, function(){ pSnd("ncsum"); });
+        svRaise(c, freeS[0], 0.55, false);
+        summonNow = true; areaMulN = up1n ? 0.75 : 0.5;
+        var fsA = tgtFoes().slice(), totA = {};
+        sched(0.35, function(){ shockRing(S.p.x, S.p.y, S.p.z, "#bfe4ff", 3.4, 0.5); });
+        fsA.forEach(function(f, i){
+          var land = 0.5 + i * 0.07; lastHitE = Math.max(lastHitE, land);
+          if (f.ipas === "dodge"){ sched(land - 0.15, function(){ rigPlay(f.rig, "dodge"); }); sched(land, function(){ popRig(f.rig, f, "Esquivou!", "info"); }); return; }
+          var dmA = Math.max(1, Math.round(pdmg(0.75, false, f)));
+          if (f.iact === "guard") dmA = Math.max(1, Math.ceil(dmA / 2));
+          f.hp = Math.max(0, f.hp - dmA); totA[f.name] = (totA[f.name] || 0) + dmA;
+          sched(land, function(){ f.vhp = Math.max(0, f.vhp - dmA); f.rig.tint = TINTS.mag; f.rig.hit = 0.35; popRig(f.rig, f, "-" + dmA, "mag"); burst(f.x, f.y + f.rig.dims.height * 0.5, f.z, "#efe6cf", 10, 4, 0.5, 0.12, 3); render(); });
+        });
+        L.push("Invocar Esqueleto" + (up1n ? " II" : "") + ": um Servo se ergue do chão e a onda de ossos atinge todos (75%): " + (Object.keys(totA).map(function(k){ return k + " " + totA[k]; }).join(" + ") || "ninguém foi atingido") + ".");
+        t = 1.0;
+      } else {
+        var healedN = 0; summonNow = true; areaMulN = 0.3;
+        ncAlive(c).forEach(function(sv){
+          var hh = Math.min(sv.max - sv.hp, Math.round(sv.max * 0.2)); if (hh <= 0) return;
+          sv.hp += hh; healedN += hh;
+          sched(0.6, function(){ sv.vhp = Math.min(sv.max, sv.vhp + hh); if (sv.rig) popRig(sv.rig, sv, "+" + hh, "heal"); healFx(sv); render(); });
+        });
+        L.push("Invocar Esqueleto: os dois Servos já estão em campo: eles recuperam 20% da própria vida (" + healedN + " no total) e atacam em área (30% do seu ataque cada).");
+        t = 1.0;
+      }
+    } else if (action === "counter" && isNc){
+      var gW = !!(c.giant && c.giant.on && !c.giant.dead), nLiveW = ncAlive(c).length;
+      wallNow = true; wallReflect = gW; wallShield = (!gW && !nLiveW) ? 1 : 0;
+      playP(0, "ward");
+      sched(0.3, function(){ pSnd("ncwall"); shockRing(S.p.x, S.p.y, S.p.z, "#efe6cf", 2.6, 0.6); burst(S.p.x, S.p.y + 0.6, S.p.z, "#efe6cf", 18, 4, 0.7, 0.15, 3); ncTargets(c).forEach(function(sv){ shockRing(sv.x, sv.y, sv.z, "#bfe4ff", 1.8, 0.5); }); });
+      var redW = upOn("ward") ? 75 : 50;
+      L.push("Muralha de Ossos" + (upOn("ward") ? " II" : "") + ": " + (gW ? "o Esqueleto Gigante recebe todo o dano com 75% de redução e reflete 50% do dano recebido." : wallShield ? "um escudo de ossos absorve o próximo golpe." : nLiveW > 1 ? "os dois Servos dividem o dano igualmente, com " + redW + "% de redução." : "o Servo absorve todo o dano com " + redW + "% de redução."));
+      t = 0.9;
+    } else if (action === "skill" && isNc){
+      var up3n = upOn("storm"), gmax = Math.max(8, Math.round(S.maxHp)), liveF = ncAlive(c).slice();
+      playP(0, "castStorm");
+      liveF.forEach(function(sv, k){
+        sv.on = false; sv.dead = false; sv.rev = 0;
+        sched(0.5, function(){ if (sv.rig){ burst(sv.x, sv.y + 0.9, sv.z, "#bfe4ff", 14, 4, 0.6, 0.14, 0); rigDie(sv.rig); dying.push({rig:sv.rig, t:0.1}); sv.rig = null; } });
+      });
+      var G = {isG:true, on:true, dead:false, def:S.def, hp:gmax, max:gmax, vhp:gmax, rig:null, mul:up3n ? 2 : 1.5, x:0, y:0, z:0, yaw:0};
+      c.giant = S.giant = G;
+      sched(0.8, function(){
+        if (S.combat !== c || G.dead) return;
+        G.rig = gRig(); gPos(G); G.rig.root.position.set(G.x, G.y, G.z); G.rig.root.rotation.y = S.p.yaw; world.add(G.rig.root);
+        pSnd("ncboom"); burst(G.x, G.y + 1.4, G.z, "#efe6cf", 30, 6, 0.8, 0.18, 3); shockRing(G.x, G.y, G.z, "#bfe4ff", 4.2, 0.6); shake(0.2);
+        popRig(G.rig, G, "União!", "crit"); render();
+      });
+      L.push("União de Ossos" + (up3n ? " II" : "") + ": os dois Servos se fundem num Esqueleto Gigante de duas cabeças (vida " + gmax + "), que ataca em área (" + Math.round(G.mul * 100) + "%) a cada turno.");
+      t = 1.3;
+    } else if (action === "basic" && isMt){
+      var fmM = c.form || "humana", mulM = 1, nameM = "Golpe de Garra", swM = false;
+      if (fmM === "lobo"){ mulM = 1.25; nameM = "Mordida Feroz"; }
+      else if (fmM === "urso"){ mulM = 1.3; nameM = "Patada Pesada"; }
+      else if (fmM === "ancestral"){ mulM = 1.5; nameM = "Sopro Ancestral"; }
+      if (c.swBonus){ mulM *= 1.5; c.swBonus = false; swM = true; }
+      playP(0, fmM === "ancestral" ? "castStorm" : "attack");
+      sched(0.15, function(){ pSnd(fmM === "urso" ? "mtbear" : fmM === "ancestral" ? "mtanc" : "mtbite"); });
+      if (swM) sched(0.1, function(){ popRig(pr, S.p, "Golpe inicial!", "crit"); });
+      if (fmM === "ancestral"){
+        var fsM = tgtFoes().slice(), totM = {};
+        sched(0.35, function(){ shockRing(S.p.x, S.p.y, S.p.z, "#9fe6a8", 3.6, 0.5); });
+        fsM.forEach(function(f, i){
+          var land = 0.5 + i * 0.07; lastHitE = Math.max(lastHitE, land);
+          if (f.ipas === "dodge"){ sched(land - 0.15, function(){ rigPlay(f.rig, "dodge"); }); sched(land, function(){ popRig(f.rig, f, "Esquivou!", "info"); }); return; }
+          var dmM = Math.max(1, Math.round(pdmg(mulM, false, f)));
+          if (f.iact === "guard") dmM = Math.max(1, Math.ceil(dmM / 2));
+          f.hp = Math.max(0, f.hp - dmM); totM[f.name] = (totM[f.name] || 0) + dmM;
+          sched(land, function(){ f.vhp = Math.max(0, f.vhp - dmM); f.rig.tint = TINTS.mag; f.rig.hit = 0.35; popRig(f.rig, f, "-" + dmM, "crit"); burst(f.x, f.y + f.rig.dims.height * 0.5, f.z, "#9fe6a8", 10, 4, 0.5, 0.12, 3); render(); });
+        });
+        L.push("Sopro Ancestral" + (swM ? " (golpe inicial +50%)" : "") + ": " + (Object.keys(totM).map(function(k){ return k + " " + totM[k]; }).join(" + ") || "ninguém foi atingido") + ".");
+        t = 1.0;
+      } else {
+        var nbM = off(pdmg(mulM)); hpE(nbM);
+        L.push((guard ? nameM + " acerta " + e.name + ", que estava em guarda: " : nameM + (swM ? " (golpe inicial +50%)" : "") + ": ") + nbM + " de dano.");
+        visE(nbM, HIT.attack, "red"); t = 0.7;
+        if (!dodgeNow && fmM === "lobo" && Math.random() < 0.33){
+          e.venom.push({t:3, d:Math.max(1, Math.round(nbM * 0.2))});
+          L.push("A mordida deixa " + e.name + " sangrando (20% do dano por 3 turnos).");
+          sched(HIT.attack + 0.2, function(){ popRig(er, e, "Sangrando!", "poison"); });
+        }
+        if (!dodgeNow && fmM === "urso" && Math.random() < 0.25){
+          stunNow = true; L.push("A patada atordoa " + e.name + " por 1 turno!");
+        }
+      }
+    } else if ((action === "attack" || action === "counter" || action === "skill") && isMt){
+      var nfM = action === "attack" ? "lobo" : action === "counter" ? "urso" : "ancestral", colM = action === "attack" ? "#cfd6e6" : action === "counter" ? "#d9a066" : "#9fe6a8";
+      c.form = nfM; c.swBonus = true;
+      playP(0, "castFire");
+      sched(0.45, function(){
+        mtSetForm(pr, nfM); pSnd("mtshift");
+        burst(S.p.x, S.p.y + 1, S.p.z, colM, 30, 5, 0.8, 0.18, 2); shockRing(S.p.x, S.p.y, S.p.z, colM, 2.8, 0.5);
+        popRig(pr, S.p, nfM === "lobo" ? "Forma de Lobo!" : nfM === "urso" ? "Forma de Urso!" : "Forma Ancestral!", "crit"); render();
+      });
+      if (nfM === "lobo"){
+        L.push("Você se transforma em lobo: " + (upOn("fire") ? "50%" : "33%") + " de esquiva" + (upOn("fire") ? " com contra-ataque" : "") + " e Mordida Feroz. O próximo golpe causa +50%.");
+      } else if (nfM === "urso"){
+        var shM = Math.round(S.maxHp * (upOn("ward") ? 0.3 : 0.2)); c.temp = Math.max(c.temp || 0, shM);
+        if (upOn("ward")){ stunNow = true; }
+        L.push("Você se transforma em urso: " + (upOn("ward") ? "40" : "30") + "% menos dano e escudo de " + shM + " de vida" + (upOn("ward") ? "; o rugido paraliza " + e.name + " por 1 turno" : "") + ". O próximo golpe causa +50%.");
+      } else {
+        var shA = Math.round(S.maxHp * 0.25); c.temp = Math.max(c.temp || 0, shA); c.formT = (upOn("storm") ? 3 : 2) + 1;
+        L.push("Você se transforma na criatura ancestral por " + (upOn("storm") ? 3 : 2) + " turnos: o básico vira dano em área (+50%) e você ganha escudo de " + shA + " de vida. O próximo golpe causa +50%.");
+      }
+      t = 1.0;
     } else if (action === "basic" && isWr){
       var wb = off(pdmg(1)); hpE(wb);
       L.push(guard ? "Golpe de Espada acerta " + e.name + ", que estava em guarda: " + wb + " de dano." : "Golpe de Espada: " + wb + " de dano.");
@@ -4255,6 +4803,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     }
     if (wardOn) S.wardT = 0;
     if (isSg) sangAfter();
+    if (isNc) ncAfter();
 
     c.foes.forEach(function(f){ if (f.hp <= 0 && markDead(f, lastHitE) && f !== e) L.push(f.name + " foi derrotado!"); });
     var aliveF = c.foes.filter(function(f){ return !f.dead; });
@@ -4374,7 +4923,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
 
     if (isSg) sangEnd();
     sched(end + 0.05, function(){
-      c.turn++; necroRound(c); nextIntent();
+      c.turn++; necroRound(c); if (isNc) ncRound(c); if (isMt) mtRound(c); nextIntent();
       if (kitOn()){
         var nm = SNAME[S.cls], rd = [];
         ["fire", "ward", "storm"].forEach(function(k){ if (c.cd[k] === c.turn && skillOn(k)) rd.push(nm[k]); });
@@ -4576,9 +5125,13 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     foes.forEach(killFoe);
     var R = {t:"Vitória!", sub:names.join(" e "), xp:0, gold:coinGain, items:[], notes:[]};
     if (boss){
-      mode = "win"; clearSave(); render();
-      $("endT").textContent = "Você venceu!";
-      $("endP").textContent = "O Necromante Demoníaco caiu e os mortos silenciaram. Você chegou ao fim das terras no nível " + S.lvl + ", com " + S.potions + " poção(ões) sobrando.";
+      clearSave(); mode = "story"; S.pmoving = false; render();
+      var endFn = function(){
+        mode = "win"; render();
+        $("endT").textContent = "Você venceu!";
+        $("endP").textContent = "O Necromante Demoníaco caiu e os mortos silenciaram. Você chegou ao fim das terras no nível " + S.lvl + ", com " + S.potions + " poção(ões) sobrando.";
+      };
+      cinePlay(endStory(), endFn);
       return;
     }
     var wkTxt = templeWake(foes) || graveWake(foes);
@@ -4653,10 +5206,10 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     $("pcHpTx").textContent = hp + " / " + S.maxHp;
     bar("pcHp", hp, S.maxHp); $("pcHp").style.background = hp / S.maxHp < 0.3 ? "var(--danger)" : "var(--ok)";
     $("pcName").textContent = c.name + " · Nv " + S.lvl;
-    $("pcard").title = S.cls === "arqueiro" ? "Passiva Envenenamento: cada ataque em alvo único gera 1 acúmulo de veneno (máx. 5): 20% do dano por turno, durante 5 turnos." : S.cls === "guerreiro" ? "Passiva Pele de Ferro: 33% de chance de reduzir 50% do dano recebido e refletir 50% dele." : S.cls === "sanguinario" ? "Passiva Sede de Sangue: quanto menos vida, mais dano (até +50%). Você rouba 15% do dano causado como vida, subindo gradualmente até 30% conforme a vida cai." : "";
+    $("pcard").title = S.cls === "arqueiro" ? "Passiva Envenenamento: cada ataque em alvo único gera 1 acúmulo de veneno (máx. 5): 20% do dano por turno, durante 5 turnos." : S.cls === "guerreiro" ? "Passiva Pele de Ferro: 33% de chance de reduzir 50% do dano recebido e refletir 50% dele." : S.cls === "sanguinario" ? "Passiva Sede de Sangue: quanto menos vida, mais dano (até +50%). Você rouba 15% do dano causado como vida, subindo gradualmente até 30% conforme a vida cai." : S.cls === "necro" ? "Passiva Pacto de Ossos: você luta ao lado de até 2 Servos esqueletos (começa o combate com 1), com 30% da sua vida, ataque e defesa. Eles atacam no fim do turno com 30% do seu ataque, podem ser alvo dos inimigos (33% de chance) e voltam 3 rodadas depois de caírem. O Esqueleto Gigante tem 100% da sua vida, ataque e defesa." : S.cls === "metamorfo" ? "Passiva Instinto Mutável: o primeiro golpe depois de trocar de forma causa +50% de dano. Cada forma muda o ataque básico; trocar de forma gasta o turno." : "";
     $("pcPots").textContent = S.pots.length ? "Poções: " + S.pots.map(function(k){ return POTS[k].short; }).join(" · ") : "";
     $("pcStats").innerHTML = "atk <b>" + S.atk + "</b><br>vida <b>" + S.maxHp + "</b><br>defesa <b>" + S.def + "</b>";
-    $("pcSt").textContent = (S.poison && S.poison.length ? "Veneno x" + S.poison.length + " " : "") + (S.pstun ? "Paralisado" : "") + (S.dodgeT > 0 && S.combat ? "Distante (esquivando)" : "") + (S.cls === "sanguinario" && S.combat && S.combat.frenzy > 0 ? "Frenesi (" + S.combat.frenzy + ")" : "");
+    $("pcSt").textContent = (S.poison && S.poison.length ? "Veneno x" + S.poison.length + " " : "") + (S.pstun ? "Paralisado" : "") + (S.dodgeT > 0 && S.combat ? "Distante (esquivando)" : "") + (S.cls === "sanguinario" && S.combat && S.combat.frenzy > 0 ? "Frenesi (" + S.combat.frenzy + ")" : "") + (S.cls === "necro" && S.combat && S.combat.sv ? (S.combat.giant && S.combat.giant.on ? "Gigante " + S.combat.giant.hp + "/" + S.combat.giant.max : "Servos " + ncAlive(S.combat).length + "/2") : "") + (S.cls === "metamorfo" && S.combat ? "Forma: " + ({humana:"Humana", lobo:"Lobo", urso:"Urso", ancestral:"Ancestral"}[S.combat.form || "humana"]) + (S.combat.form === "ancestral" ? " (" + S.combat.formT + ")" : "") + (S.combat.temp > 0 ? " · Escudo " + S.combat.temp : "") : "");
   }
 
   function updatePanels(){
@@ -4702,7 +5255,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       $("tellV").textContent = (oth ? e.name + ": " : "") + TELL_TXT[c.tell] + (oth ? " | " + oth.name + ": " + TELL_TXT[oth.itell] : "");
       var isM = kitOn(), cdv = c.cd;
       $("aBasic").hidden = !isM; $("aFlee").classList.toggle("wide", !isM);
-      var rF = !isM || (skillOn("fire") && c.turn >= cdv.fire), rW = !isM || (skillOn("ward") && c.turn >= cdv.ward), rS = isM ? (skillOn("storm") && c.turn >= cdv.storm) : ready;
+      var rF = !isM || (skillOn("fire") && c.turn >= cdv.fire), rW = !isM || (skillOn("ward") && c.turn >= cdv.ward), rS = isM ? (skillOn("storm") && c.turn >= cdv.storm && (S.cls !== "necro" || ncFuseOk(c))) : ready;
       $("aBasic").disabled = b;
       $("aAttack").disabled = b || !rF; $("aCounter").disabled = b || S.wardT > 0 || !rW;
       $("aSkill").disabled = b || !rS;
@@ -4753,6 +5306,14 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     storm:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 29a8 8 0 0 1 1-16 10 10 0 0 1 19 3 6.500 6.500 0 0 1-1 13z" fill="#7d8aa6"/><path d="M27 21l-8 12h5l-3 11 12-15h-6l4-8z" fill="#ffe36a" stroke="#fff3a0" stroke-width="1"/></svg>',
     spotion:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="4" width="8" height="7" rx="1.500" fill="#e0b84a"/><path d="M21 11h6v8l9 14a6 6 0 0 1-5 9H17a6 6 0 0 1-5-9l9-14z" fill="#c9d3dc" fill-opacity=".35" stroke="#ffe08a" stroke-width="1.800"/><path d="M16 30h16l4 5a5 5 0 0 1-4 7H17a5 5 0 0 1-4-7z" fill="#3a7bd5"/><path d="M24 14l1.600 3.400 3.700.4-2.800 2.500.8 3.600-3.300-1.900-3.300 1.900.8-3.600-2.800-2.500 3.700-.4z" fill="#ffe08a" transform="translate(0 6) scale(.9) translate(2.600 0)"/></svg>',
     potion:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="5" width="8" height="6" rx="1.500" fill="#c9b79a"/><path d="M21 11h6v8l9 14a6 6 0 0 1-5 9H17a6 6 0 0 1-5-9l9-14z" fill="#c9d3dc" fill-opacity=".35" stroke="#dfe7ee" stroke-width="1.500"/><path d="M16 30h16l4 5a5 5 0 0 1-4 7H17a5 5 0 0 1-4-7z" fill="#e0383a"/></svg>',
+    nray:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="34" cy="14" r="9" fill="#8fd0ff" fill-opacity=".35"/><path d="M8 40L32 16" stroke="#efe8d2" stroke-width="5" stroke-linecap="round"/><circle cx="7" cy="42" r="3.5" fill="#efe8d2"/><circle cx="12" cy="44" r="3" fill="#efe8d2"/><circle cx="34" cy="14" r="5" fill="#bfe4ff"/></svg>',
+    nservo:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-9 0-15 6-15 14 0 5 3 8 6 10v6h18v-6c3-2 6-5 6-10 0-8-6-14-15-14z" fill="#efe8d2" stroke="#9fc4ff" stroke-width="2"/><circle cx="17.500" cy="20" r="4" fill="#222a44"/><circle cx="30.500" cy="20" r="4" fill="#222a44"/><path d="M22 27l2-3 2 3z" fill="#222a44"/><path d="M19 35v7M24 35v7M29 35v7" stroke="#efe8d2" stroke-width="3"/></svg>',
+    nwall:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V14M18 42V8M28 42V8M38 42V14" stroke="#efe8d2" stroke-width="5" stroke-linecap="round"/><path d="M6 24h36M6 33h36" stroke="#9fc4ff" stroke-width="3"/></svg>',
+    nboom:'<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#bfe4ff" stroke-width="3" stroke-linecap="round"><path d="M24 2v8M24 38v8M2 24h8M38 24h8M8 8l6 6M34 34l6 6M40 8l-6 6M14 34l-6 6"/></g><circle cx="24" cy="24" r="10" fill="#efe8d2"/><circle cx="20.500" cy="23" r="2.500" fill="#222a44"/><circle cx="27.500" cy="23" r="2.500" fill="#222a44"/><path d="M21 30h6" stroke="#222a44" stroke-width="2"/></svg>',
+    mtclaw:'<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#e8dcc0" stroke-width="4.500" stroke-linecap="round"><path d="M12 8l10 32"/><path d="M22 6l10 34"/><path d="M32 8l10 32"/></g></svg>',
+    mtwolf:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8l8 8h16l8-8-2 16-6 10-8 6-8-6-6-10z" fill="#9aa0ac" stroke="#4c5058" stroke-width="2"/><path d="M18 24l4 3 4-3" stroke="#222" stroke-width="2.500" fill="none"/><circle cx="17" cy="21" r="2" fill="#ffd36a"/><circle cx="31" cy="21" r="2" fill="#ffd36a"/></svg>',
+    mtbear:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="#6e4b2e"/><circle cx="37" cy="11" r="6" fill="#6e4b2e"/><circle cx="24" cy="25" r="16" fill="#8a5e38" stroke="#3f2a18" stroke-width="2"/><ellipse cx="24" cy="31" rx="7" ry="5.500" fill="#d9b88a"/><circle cx="24" cy="29" r="2.500" fill="#222"/><circle cx="17" cy="20" r="2" fill="#222"/><circle cx="31" cy="20" r="2" fill="#222"/></svg>',
+    mtanc:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5 12 13-3-8 11 8 12-13-3-5 12-5-12-13 3 8-12-8-11 13 3z" fill="#e0c060" stroke="#3f9a58" stroke-width="2.500"/><circle cx="24" cy="24" r="6" fill="#3f9a58"/></svg>',
     sword:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 6l6-1-1 6-17 17-5-5z" fill="#d9e2ea"/><path d="M14 24l10 10-3.500 3.500-10-10z" fill="#c9923a"/><path d="M12 33l3 3-6 6-3-3z" fill="#7a4a24"/></svg>',
     shield:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 5v13c0 10-7 17-16 21C15 39 8 32 8 22V9z" fill="#8a8f99" stroke="#dfe5ec" stroke-width="2"/><path d="M24 4v39" stroke="#dfe5ec" stroke-width="2"/></svg>',
     twin:'<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="10" y1="8" x2="35" y2="35" stroke="#e0e8ee" stroke-width="5" stroke-linecap="round"/><line x1="38" y1="8" x2="13" y2="35" stroke="#cfd8e0" stroke-width="5" stroke-linecap="round"/><line x1="27" y1="36" x2="40" y2="31" stroke="#c9923a" stroke-width="4" stroke-linecap="round"/><line x1="21" y1="36" x2="8" y2="31" stroke="#c9923a" stroke-width="4" stroke-linecap="round"/></svg>',
@@ -4780,6 +5341,14 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     if (S.cls === "guerreiro") return [
       {n:1, act:"basic", icon:"sword", key:null, name:"Golpe de Espada"}, {n:2, act:"attack", icon:"twin", key:"fire", name:"Ataque Duplo"},
       {n:3, act:"counter", icon:"root", key:"ward", name:"Enraizamento Divino"}, {n:4, act:"skill", icon:"lshield", key:"storm", name:"Escudo Leal"},
+      {n:5, act:"potion", icon:"potion", key:null, name:"Poção", pot:true}];
+    if (S.cls === "metamorfo") return [
+      {n:1, act:"basic", icon:"mtclaw", key:null, name:"Garras"}, {n:2, act:"attack", icon:"mtwolf", key:"fire", name:"Forma de Lobo"},
+      {n:3, act:"counter", icon:"mtbear", key:"ward", name:"Forma de Urso"}, {n:4, act:"skill", icon:"mtanc", key:"storm", name:"Forma Ancestral"},
+      {n:5, act:"potion", icon:"potion", key:null, name:"Poção", pot:true}];
+    if (S.cls === "necro") return [
+      {n:1, act:"basic", icon:"nray", key:null, name:"Raio Ósseo"}, {n:2, act:"attack", icon:"nservo", key:"fire", name:"Invocar Esqueleto"},
+      {n:3, act:"counter", icon:"nwall", key:"ward", name:"Muralha de Ossos"}, {n:4, act:"skill", icon:"nboom", key:"storm", name:"União de Ossos"},
       {n:5, act:"potion", icon:"potion", key:null, name:"Poção", pot:true}];
     if (S.cls === "sanguinario") return [
       {n:1, act:"basic", icon:"axes", key:null, name:"Corte Sangrento"}, {n:2, act:"attack", icon:"crimson", key:"fire", name:"Golpe Carmesim"},
@@ -4872,6 +5441,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
           else if (!skillOn(k)) cap = "Nv " + BASE_LV[k];
           else if (a === "counter" && S.wardT > 0) cap = "ativa";
           else if (c.turn < c.cd[k]) cap = "turno " + c.cd[k];
+          else if (S.cls === "necro" && a === "skill" && !ncFuseOk(c)) cap = c.giant && c.giant.on ? "ativo" : c.turn < (c.giantLock || 0) ? "turno " + c.giantLock : "2 Servos";
           else on = true;
         } else if (a === "skill"){
           on = nmReady(c); if (!on) cap = "turno " + nmNext(c);
@@ -4987,6 +5557,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     updateGrave(dt);
     updateShrine(dt);
     updateCrypt(dt);
+    svTick(dt);
 
     var i, p = S.p;
     if (mode !== "explore" && mode !== "combat") p.y = hAt(p.x, p.z);
@@ -5024,6 +5595,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     scene.background.copy(atmo); scene.fog.color.copy(atmo);
     camLiftCur += (camLiftTarget - camLiftCur) * Math.min(1, dt * 6);
     if (mode === "select") selectCam(dt);
+    else if (mode === "fly") flyCam(dt);
     else if (mode === "combat") combatCam(dt);
     else followCam(dt);
     if (shakeAmt > 0.003){
@@ -5099,6 +5671,37 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     }
     S.propsDirty = inC || dirty;
   }
+  var snHost = null;
+  function selNamesUpdate(){
+    if (!snHost) snHost = $("selNames");
+    if (mode !== "select" || !S || !S.selRigs || !S.selRigs.length){ if (!snHost.hidden){ snHost.hidden = true; snHost.innerHTML = ""; } return; }
+    snHost.hidden = false;
+    camera.updateMatrixWorld();
+    var w = cv.clientWidth, h = cv.clientHeight, items = [];
+    S.selRigs.forEach(function(r){
+      var el = r._snm;
+      if (!el){ el = r._snm = document.createElement("div"); el.className = "snm"; el.textContent = (CLASSES[r.kind] && CLASSES[r.kind].name) || r.kind; }
+      if (el.parentNode !== snHost) snHost.appendChild(el);
+      var p = r.root.position;
+      _v.set(p.x, p.y + (r.dims.height || 1.8) + 0.5, p.z).project(camera);
+      if (_v.z > 1){ el.style.display = "none"; return; }
+      el.style.display = "";
+      el.classList.toggle("hv", r === S.selOver);
+      items.push({el:el, x:(_v.x * 0.5 + 0.5) * w, y:(-_v.y * 0.5 + 0.5) * h, w:el.offsetWidth || 100, lv:0});
+    });
+    // nomes que se encostariam sobem para outra linha (com um fio até a cabeça), nunca se sobrepõem
+    items.sort(function(a, b){ return a.x - b.x; });
+    var lastR = [], step = (el0 => (el0 ? el0.offsetHeight : 20) + 6)(items[0] && items[0].el);
+    items.forEach(function(it){
+      var L = 0, left = it.x - it.w / 2;
+      while (lastR[L] !== undefined && left < lastR[L] + 8) L++;
+      lastR[L] = it.x + it.w / 2; it.lv = L;
+    });
+    items.forEach(function(it){
+      it.el.style.setProperty("--ld", (it.lv * step) + "px");
+      it.el.style.transform = "translate(" + it.x.toFixed(1) + "px," + (it.y - it.lv * step).toFixed(1) + "px) translate(-50%,-100%)";
+    });
+  }
   var ohpHost = null;
   function ohpUpdate(){
     if (!ohpHost) ohpHost = $("ohp");
@@ -5122,6 +5725,19 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       el._i.style.width = Math.max(0, Math.min(100, f.vhp / f.maxHp * 100)).toFixed(1) + "%";
       el.classList.toggle("sel", f === c.enemy); el.classList.toggle("prot", !!nImm(f));
     });
+    (c.sv || []).concat(c.giant ? [c.giant] : []).forEach(function(sv){
+      var el = sv._ohp;
+      if (!el){ el = sv._ohp = document.createElement("div"); el.className = "ohp"; el.innerHTML = '<span class="on"></span><div class="ob"><i></i></div>'; el._n = el.firstChild; el._i = el.querySelector("i"); el._n.textContent = sv.isG ? "Esqueleto Gigante" : "Servo"; }
+      if (el.parentNode !== ohpHost) ohpHost.appendChild(el);
+      var r = sv.rig;
+      if (!r || !sv.on || sv.dead || sv.vhp <= 0 || !r.root.parent){ el.style.display = "none"; return; }
+      var p = r.root.position;
+      _v.set(p.x, p.y + (r.dims.height || 1.4) + 0.4, p.z).project(camera);
+      if (_v.z > 1){ el.style.display = "none"; return; }
+      el.style.display = "";
+      el.style.transform = "translate(" + ((_v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-_v.y * 0.5 + 0.5) * h).toFixed(1) + "px) translate(-50%,-100%)";
+      el._i.style.width = Math.max(0, Math.min(100, sv.vhp / Math.max(1, sv.max) * 100)).toFixed(1) + "%";
+    });
   }
   function frame(ts){
     var raw = ((ts - last) / 1000) || 0, dt = Math.min(0.05, raw); last = ts;
@@ -5133,6 +5749,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     if (!menuOpen) updateProps(dt);
     renderer.render(scene, camera);
     ohpUpdate();
+    selNamesUpdate();
     requestAnimationFrame(frame);
   }
 
@@ -5797,10 +6414,10 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
 
   /* ---------- eventos ---------- */
   document.querySelectorAll(".classes button").forEach(function(b){
-    b.addEventListener("click", function(){ if (mode === "select") newGame(b.getAttribute("data-cls")); });
+    b.addEventListener("click", function(){ if (mode === "select") classStory(b.getAttribute("data-cls")); });
     function show(){
       if (mode !== "select") return;
-      S.selRigs.forEach(function(r){ if (r.kind === b.getAttribute("data-cls")) rigPlay(r, r.kind === "mago" ? "castFire" : r.kind === "arqueiro" ? "shoot" : "attack"); });
+      S.selRigs.forEach(function(r){ if (r.kind === b.getAttribute("data-cls")) rigPlay(r, r.kind === "mago" || r.kind === "necro" ? "castFire" : r.kind === "arqueiro" ? "shoot" : "attack"); });
     }
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
   });
@@ -5903,6 +6520,313 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       if (MUS && MUS.bus) MUS.bus.gain.setTargetAtTime(0.55 * AUD.vMus, now, 0.05);
     }
   }
+/*CINE-ART-START*/
+function cRng(seed){ var s = seed || 1; return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function cHills(y0, amp, ph, ph2){
+  var d = "M0 900 L0 " + y0, x;
+  for (x = 0; x <= 1600; x += 40) d += " L" + x + " " + (y0 + Math.sin(x * 0.004 + ph) * amp + Math.sin(x * 0.011 + ph2) * amp * 0.4).toFixed(1);
+  return d + " L1600 900 Z";
+}
+function cWisps(R, n, y0, y1, x0, x1){
+  var o = "", i;
+  for (i = 0; i < n; i++){
+    var x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), r = 7 + R() * 12, dur = 5 + R() * 6, dl = -R() * 9, dx = (R() - 0.5) * 90;
+    o += '<circle class="wp" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + r.toFixed(1) + '" fill="url(#wg)" style="--dx:' + dx.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + dl.toFixed(1) + 's"/>';
+  }
+  return o;
+}
+function cRings(x, y, n, col, w){
+  var o = "", i;
+  for (i = 0; i < n; i++) o += '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (w || 90) + '" fill="none" stroke="' + col + '" stroke-width="4" style="animation-delay:' + (i * 1.1).toFixed(1) + 's"/>';
+  return o;
+}
+function cHero(key, col){
+  var F = 'fill="#06040b" stroke="' + col + '" stroke-opacity=".75" stroke-width="2.5"', o = '';
+  var legs = '<path ' + F + ' d="M-28 0 L-24 -112 L-2 -112 L0 0 Z M2 0 L4 -112 L26 -112 L30 0 Z"/>';
+  if (key === "guerreiro"){
+    o = legs + '<path ' + F + ' d="M-40 -110 L-32 -204 L32 -204 L40 -110 Z"/><ellipse ' + F + ' cx="-40" cy="-200" rx="17" ry="12"/><ellipse ' + F + ' cx="40" cy="-200" rx="17" ry="12"/>' +
+      '<path ' + F + ' d="M-21 -204 Q-21 -254 0 -256 Q21 -254 21 -204 Z"/><path ' + F + ' d="M0 -256 Q32 -286 54 -252 Q32 -264 6 -248 Z"/>' +
+      '<path ' + F + ' d="M-100 -196 L-52 -206 L-52 -122 Q-76 -90 -100 -122 Z"/><path ' + F + ' d="M44 -182 L50 -350 L56 -182 Z"/><rect ' + F + ' x="36" y="-190" width="28" height="8"/>';
+  } else if (key === "mago"){
+    o = '<path ' + F + ' d="M-48 0 L-26 -204 L26 -204 L48 0 Z"/><circle ' + F + ' cx="0" cy="-226" r="20"/><path ' + F + ' d="M-46 -240 L46 -240 L2 -372 Z"/><ellipse ' + F + ' cx="0" cy="-240" rx="52" ry="9"/>' +
+      '<path ' + F + ' d="M26 -192 L64 -172 L58 -156 L20 -178 Z"/><rect ' + F + ' x="62" y="-350" width="7" height="350"/><circle class="fl" cx="65" cy="-364" r="17" fill="' + col + '"/><circle cx="65" cy="-364" r="46" fill="url(#hg)"/>';
+  } else if (key === "arqueiro"){
+    o = '<path ' + F + ' d="M-22 0 L-18 -112 L-2 -112 L0 0 Z M2 0 L4 -112 L20 -112 L24 0 Z"/><path ' + F + ' d="M-26 -112 L-20 -204 L20 -204 L26 -112 Z"/><path ' + F + ' d="M-24 -204 L-64 -50 L-22 -112 Z"/>' +
+      '<path ' + F + ' d="M-23 -204 Q-28 -254 0 -266 Q28 -254 23 -204 Z"/><path ' + F + ' d="M70 -310 Q140 -195 70 -80" fill="none" stroke="' + col + '" stroke-width="6"/><line x1="70" y1="-310" x2="70" y2="-80" stroke="' + col + '" stroke-width="2"/>' +
+      '<path ' + F + ' d="M18 -196 L72 -192 L72 -182 L18 -184 Z"/><line x1="22" y1="-188" x2="112" y2="-190" stroke="' + col + '" stroke-width="3"/><rect ' + F + ' x="-40" y="-240" width="12" height="70" transform="rotate(-18 -34 -205)"/>';
+  } else if (key === "sanguinario"){
+    o = '<path ' + F + ' d="M-34 0 L-30 -112 L-2 -112 L0 0 Z M2 0 L4 -112 L32 -112 L36 0 Z"/><path ' + F + ' d="M-54 -108 L-44 -208 L44 -208 L54 -108 Z"/>' +
+      '<path ' + F + ' d="M-26 -208 Q-28 -256 0 -262 Q28 -256 26 -208 Z"/><path ' + F + ' d="M-26 -242 L-34 -288 L-8 -256 Z"/><path ' + F + ' d="M26 -242 L34 -288 L8 -256 Z"/><path ' + F + ' d="M-11 -226 L0 -206 L11 -226 Z"/>' +
+      '<circle cx="-9" cy="-236" r="3.5" fill="#ff3b3b"/><circle cx="9" cy="-236" r="3.5" fill="#ff3b3b"/>' +
+      '<g transform="rotate(-14 -96 -170)"><rect ' + F + ' x="-99" y="-250" width="7" height="170"/><path ' + F + ' d="M-99 -250 Q-140 -240 -132 -204 Q-118 -222 -92 -220 Z"/></g>' +
+      '<g transform="rotate(14 96 -170)"><rect ' + F + ' x="92" y="-250" width="7" height="170"/><path ' + F + ' d="M99 -250 Q140 -240 132 -204 Q118 -222 92 -220 Z"/></g>';
+  } else if (key === "necro"){
+    o = '<path ' + F + ' d="M-52 0 L-24 -204 L24 -204 L52 0 Z"/><path ' + F + ' d="M-30 -204 Q-38 -262 0 -292 Q38 -262 30 -204 Z"/><ellipse cx="0" cy="-236" rx="15" ry="13" fill="#030208"/>' +
+      '<circle cx="-6" cy="-238" r="3" fill="' + col + '"/><circle cx="6" cy="-238" r="3" fill="' + col + '"/>' +
+      '<rect ' + F + ' x="62" y="-340" width="7" height="340"/><circle ' + F + ' cx="65" cy="-356" r="19"/><circle class="fl" cx="65" cy="-386" r="11" fill="#7dff7a"/><circle cx="65" cy="-386" r="40" fill="url(#hg)"/>' +
+      '<g ' + F + '><circle cx="-110" cy="-70" r="9"/><path d="M-118 -60 L-102 -60 L-104 -20 L-116 -20 Z"/><circle cx="-150" cy="-56" r="8"/><path d="M-157 -48 L-143 -48 L-145 -12 L-155 -12 Z"/></g>';
+  } else { /* metamorfo */
+    o = legs + '<path ' + F + ' d="M-36 -112 L-30 -204 L30 -204 L36 -112 Z"/><path ' + F + ' d="M-36 -112 L-44 -70 L44 -70 L36 -112 Z"/><ellipse ' + F + ' cx="-36" cy="-204" rx="24" ry="15"/><ellipse ' + F + ' cx="36" cy="-204" rx="24" ry="15"/>' +
+      '<circle ' + F + ' cx="0" cy="-230" r="19"/><path d="M-12 -244 L-30 -296 M-24 -274 L-52 -280 M12 -244 L30 -296 M24 -274 L52 -280" fill="none" stroke="' + col + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M84 0 L88 -62 L156 -66 L166 -94 L186 -100 L182 -80 L198 -72 L176 -66 L178 0 L164 0 L160 -52 L104 -52 L98 0 Z" fill="' + col + '" opacity=".32"/>';
+  }
+  return '<g>' + o + '</g>';
+}
+function cMotif(m, R, sp){
+  var o = "", i, x, c = sp.glow || "#7ac8ff";
+  if (m === "village"){
+    for (i = 0; i < 6; i++){
+      x = 160 + i * 210 + R() * 40; var w = 110 + R() * 40, h = 90 + R() * 30;
+      o += '<rect x="' + x + '" y="' + (700 - h) + '" width="' + w + '" height="' + h + '" fill="#08060f"/><path d="M' + (x - 14) + ' ' + (700 - h) + ' L' + (x + w / 2) + ' ' + (700 - h - 60) + ' L' + (x + w + 14) + ' ' + (700 - h) + ' Z" fill="#05040a"/>' +
+        '<rect class="fl" style="animation-delay:' + (R() * 2).toFixed(1) + 's" x="' + (x + w * 0.25) + '" y="' + (700 - h * 0.7) + '" width="26" height="30" fill="#ffc861"/>';
+    }
+    o += '<rect x="0" y="698" width="1600" height="210" fill="#06050c"/>' + cRings(1360, 640, 3, c, 70) + '<path d="M1330 700 L1330 620 L1360 600 L1390 620 L1390 700 Z" fill="#0b0818"/>';
+  } else if (m === "graves"){
+    for (i = 0; i < 16; i++){
+      x = 80 + (i % 8) * 190 + R() * 50; var gy = i < 8 ? 690 : 780, gh = 70 + R() * 40;
+      o += '<path d="M' + x + ' ' + gy + ' L' + x + ' ' + (gy - gh) + ' Q' + (x + 28) + ' ' + (gy - gh - 34) + ' ' + (x + 56) + ' ' + (gy - gh) + ' L' + (x + 56) + ' ' + gy + ' Z" fill="#0a0814" stroke="' + c + '" stroke-opacity=".28" stroke-width="2"/>';
+    }
+    o += cWisps(R, 14, 520, 740, 100, 1500);
+  } else if (m === "kneel"){
+    for (i = 0; i < 9; i++){ x = 60 + i * 190 + R() * 40; o += '<path d="M' + x + ' 780 L' + x + ' 720 Q' + (x + 22) + ' 690 ' + (x + 44) + ' 720 L' + (x + 44) + ' 780 Z" fill="#090712" stroke="' + c + '" stroke-opacity=".2" stroke-width="2"/>'; }
+    o += '<g transform="translate(800 780) scale(1.55) translate(-800 -780)"><path d="M700 780 Q706 660 770 628 Q800 590 842 628 Q892 660 904 780 Z" fill="#05040a" stroke="#ffd9a0" stroke-opacity=".7" stroke-width="3"/><circle cx="806" cy="630" r="28" fill="#05040a" stroke="#ffd9a0" stroke-opacity=".6" stroke-width="2"/>' +
+      '<line x1="906" y1="700" x2="906" y2="770" stroke="#201a2c" stroke-width="5"/><rect x="894" y="738" width="24" height="30" fill="#ffb347" class="fl"/><circle cx="906" cy="752" r="90" fill="url(#hg)" class="fl"/></g>' +
+      '<path d="M1000 780 L1000 700 Q1036 666 1072 700 L1072 780 Z" fill="#0a0814" stroke="' + c + '" stroke-opacity=".5" stroke-width="3"/>' + cWisps(R, 6, 600, 780, 960, 1110);
+  } else if (m === "crypt"){
+    o += '<rect x="480" y="740" width="640" height="160" fill="#07050d"/>' +
+      '<path d="M560 780 V430 Q560 270 800 270 Q1040 270 1040 430 V780 Z" fill="#0d0a18" stroke="#1c1630" stroke-width="6"/>' +
+      '<path d="M630 780 V450 Q630 340 800 340 Q970 340 970 450 V780 Z" fill="url(#hg)" class="fl"/><path d="M630 780 V450 Q630 340 800 340 Q970 340 970 450 V780 Z" fill="none" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/>';
+    for (i = 0; i < 4; i++) o += '<rect x="' + (500 + i * 40) + '" y="' + (780 + i * 20) + '" width="' + (600 - i * 80) + '" height="22" fill="#0a0814"/>';
+    o += cWisps(R, 12, 400, 780, 460, 1140);
+    o += cRings(800, 560, 3, c, 60);
+  } else if (m === "demon"){
+    o += '<circle cx="800" cy="420" r="320" fill="url(#hg)" class="fl"/>' +
+      '<path d="M560 800 L650 360 Q700 190 800 170 Q900 190 950 360 L1040 800 Z" fill="#06040b" stroke="' + c + '" stroke-opacity=".5" stroke-width="3"/>' +
+      '<path d="M690 230 Q640 140 600 120 Q650 170 700 260 Z M910 230 Q960 140 1000 120 Q950 170 900 260 Z" fill="#0b0814" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/>' +
+      '<ellipse cx="800" cy="300" rx="62" ry="56" fill="#020104"/><g class="eye"><ellipse cx="774" cy="296" rx="13" ry="7" fill="' + c + '"/><ellipse cx="826" cy="296" rx="13" ry="7" fill="' + c + '"/></g>' +
+      '<path d="M770 340 Q800 360 830 340" fill="none" stroke="' + c + '" stroke-width="3" opacity=".8"/>' +
+      '<rect x="1040" y="260" width="10" height="540" fill="#0b0814"/><circle cx="1045" cy="240" r="34" fill="#0b0814" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/><circle class="fl" cx="1045" cy="240" r="9" fill="' + c + '"/>';
+    for (i = 0; i < 4; i++) o += '<g class="orb" style="transform-origin:800px 480px;animation-duration:' + (9 + i * 3) + 's;animation-delay:-' + (i * 2.3).toFixed(1) + 's"><circle cx="' + (1060 + i * 40) + '" cy="480" r="16" fill="url(#wg)"/></g>';
+    o += cWisps(R, 10, 450, 800, 300, 1300);
+  } else if (m === "field"){
+    o += '<rect x="0" y="720" width="1600" height="180" fill="#06050c"/>';
+    for (i = 0; i < 8; i++){
+      x = 130 + i * 190 + R() * 60;
+      if (i % 2) o += '<path d="M' + x + ' 760 Q' + x + ' 700 ' + (x + 40) + ' 700 Q' + (x + 80) + ' 700 ' + (x + 80) + ' 760 Z" fill="#071008" stroke="' + c + '" stroke-opacity=".5" stroke-width="2"/><circle class="fl" cx="' + (x + 26) + '" cy="728" r="5" fill="#9dff6a"/><circle class="fl" cx="' + (x + 54) + '" cy="728" r="5" fill="#9dff6a"/>';
+      else o += '<path d="M' + x + ' 770 L' + (x + 6) + ' 700 L' + (x + 40) + ' 700 L' + (x + 46) + ' 770 Z M' + (x + 4) + ' 700 L' + (x - 16) + ' 676 L' + (x + 14) + ' 690 Z M' + (x + 42) + ' 700 L' + (x + 62) + ' 676 L' + (x + 32) + ' 690 Z" fill="#060a06" stroke="' + c + '" stroke-opacity=".4" stroke-width="2"/><circle class="fl" cx="' + (x + 14) + '" cy="716" r="4" fill="#ffd36a"/><circle class="fl" cx="' + (x + 32) + '" cy="716" r="4" fill="#ffd36a"/>';
+    }
+    o += cWisps(R, 8, 500, 740, 100, 1500);
+  } else if (m === "temple"){
+    o += '<rect x="0" y="740" width="1600" height="160" fill="#07060e"/><path d="M420 760 V380 Q420 230 800 230 Q1180 230 1180 380 V760 Z" fill="#0b0916" stroke="#1d1a30" stroke-width="6"/>' +
+      '<path d="M500 760 V400 Q500 300 800 300 Q1100 300 1100 400 V760 Z" fill="#05040a"/><rect x="740" y="700" width="120" height="70" fill="#14112a" stroke="#2a2548" stroke-width="3"/>' +
+      '<path d="M752 700 L760 470 Q800 440 840 470 L848 700 Z" fill="#100d20" stroke="' + c + '" stroke-opacity=".5" stroke-width="3"/><circle cx="800" cy="440" r="42" fill="#100d20" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/>' +
+      '<ellipse cx="800" cy="452" rx="12" ry="16" fill="#020104"/><circle class="fl" cx="784" cy="430" r="5" fill="' + c + '"/><circle class="fl" cx="816" cy="430" r="5" fill="' + c + '"/>' + cRings(800, 452, 4, c, 70) + cWisps(R, 6, 500, 760, 560, 1040);
+  } else if (m === "bridge"){
+    o += '<rect x="0" y="560" width="1600" height="250" fill="#0a1424"/>';
+    for (i = 0; i < 9; i++) o += '<path class="sh" d="M' + (R() * 1400) + ' ' + (590 + R() * 190) + ' q40 -10 80 0" fill="none" stroke="' + c + '" stroke-opacity=".35" stroke-width="3" style="animation-delay:-' + (R() * 4).toFixed(1) + 's"/>';
+    for (i = 0; i < 9; i++) o += '<rect x="' + (410 + i * 90) + '" y="' + (660 - i * 4) + '" width="76" height="28" fill="#2a1b10" stroke="#120a05" stroke-width="3" transform="skewX(-8)"/>';
+    o += '<rect x="0" y="470" width="420" height="340" fill="#07060e"/><rect x="1180" y="470" width="420" height="340" fill="#07060e"/>';
+    for (i = 0; i < 7; i++){ x = 1200 + i * 56; o += '<path d="M' + x + ' 470 V400 L' + (x + 24) + ' 380 L' + (x + 48) + ' 400 V470 Z" fill="#0a0814" stroke="' + c + '" stroke-opacity=".3" stroke-width="2"/>'; }
+    o += '<path d="M1240 470 L1250 330 L1290 330 L1300 470 Z" fill="#06040b" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/><circle cx="1270" cy="312" r="24" fill="#06040b" stroke="' + c + '" stroke-opacity=".6" stroke-width="3"/><circle class="fl" cx="1262" cy="310" r="4" fill="#ff5b5b"/><circle class="fl" cx="1280" cy="310" r="4" fill="#ff5b5b"/><rect x="1304" y="300" width="6" height="170" fill="#0a0814"/>' + cWisps(R, 8, 380, 520, 1180, 1560);
+  } else if (m === "ogre"){
+    o += '<rect x="0" y="720" width="1600" height="180" fill="#0a0504"/>' +
+      '<path d="M520 780 Q500 500 620 430 Q640 330 740 330 Q860 330 880 430 Q1000 500 980 780 Z" fill="#06030a" stroke="#ff8a3a" stroke-opacity=".5" stroke-width="3"/><circle cx="760" cy="326" r="52" fill="#06030a"/>' +
+      '<circle class="fl" cx="742" cy="322" r="6" fill="#ff7a2a"/><circle class="fl" cx="778" cy="322" r="6" fill="#ff7a2a"/><path d="M990 470 L1100 760" stroke="#0d0604" stroke-width="30"/><ellipse cx="1090" cy="740" rx="50" ry="40" fill="#0d0604"/>';
+    for (i = 0; i < 4; i++){ x = 120 + i * 120; o += '<rect x="' + x + '" y="580" width="70" height="170" rx="12" fill="#14100e" stroke="#2a2220" stroke-width="3"/><g class="rn" style="animation-delay:' + (i * 0.8).toFixed(1) + 's" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round"><path d="M' + (x + 35) + ' 610 L' + (x + 35) + ' 700 M' + (x + 14) + ' 640 L' + (x + 35) + ' 620 L' + (x + 56) + ' 640 M' + (x + 18) + ' 690 L' + (x + 52) + ' 690"/></g>'; }
+    o += '<path d="M0 0" /><g fill="#ff7a2a">';
+    for (i = 0; i < 18; i++) o += '<circle class="em" cx="' + (R() * 1600).toFixed(0) + '" cy="' + (500 + R() * 300).toFixed(0) + '" r="' + (2 + R() * 3).toFixed(1) + '" style="animation-delay:-' + (R() * 6).toFixed(1) + 's"/>';
+    o += '</g>';
+  } else if (m === "flame"){
+    o += '<circle cx="800" cy="560" r="420" fill="url(#hg)" class="fl"/><rect x="0" y="760" width="1600" height="140" fill="#04030a"/>';
+    var bx = [220, 520, 1080, 1380];
+    for (i = 0; i < 4; i++) o += '<path d="M' + (bx[i] - 34) + ' 760 L' + (bx[i] - 24) + ' 640 L' + (bx[i] + 24) + ' 640 L' + (bx[i] + 34) + ' 760 Z" fill="#0b0916" stroke="#1d1a30" stroke-width="3"/><path class="fl" d="M' + (bx[i] - 14) + ' 640 Q' + bx[i] + ' ' + (560 - i * 6) + ' ' + (bx[i] + 14) + ' 640 Z" fill="' + c + '" opacity="' + (i < 2 ? 0.95 : 0.25) + '"/>';
+    o += '<path class="fl" d="M740 770 Q690 640 760 560 Q770 620 800 600 Q780 520 830 440 Q880 540 860 600 Q900 640 870 770 Z" fill="' + c + '"/><path class="fl" d="M770 770 Q745 690 790 640 Q800 690 830 670 Q850 720 830 770 Z" fill="#e8fbff"/>' + cWisps(R, 12, 380, 760, 560, 1040);
+  } else if (m === "dawn"){
+    o += '<circle cx="800" cy="610" r="360" fill="url(#hg)"/><circle cx="800" cy="640" r="120" fill="#ffd98a"/><rect x="0" y="700" width="1600" height="200" fill="#07060c"/>' + cWisps(R, 26, 300, 700, 80, 1520);
+  } else if (m === "tower"){
+    o += '<rect x="0" y="740" width="1600" height="160" fill="#07060e"/><path d="M1040 780 L1070 230 L1170 230 L1200 780 Z" fill="#0b0916" stroke="#1d1a30" stroke-width="4"/><path d="M1060 230 L1120 100 L1180 230 Z" fill="#0a0814"/>' +
+      '<rect class="fl" x="1100" y="360" width="34" height="56" fill="#ffc861"/><rect class="fl" x="1100" y="520" width="34" height="56" fill="#7ac8ff" style="animation-delay:-.6s"/>' + cWisps(R, 8, 300, 620, 1000, 1240);
+  } else if (m === "road"){
+    o += '<rect x="0" y="720" width="1600" height="180" fill="#06050c"/><path d="M640 900 L760 720 L860 720 L1100 900 Z" fill="#0f0d18"/>';
+    for (i = 0; i < 7; i++){ x = 60 + i * 240 + R() * 60; var th = 160 + R() * 120; o += '<path d="M' + (x - 40) + ' 730 L' + x + ' ' + (730 - th) + ' L' + (x + 40) + ' 730 Z" fill="#050a06"/>'; }
+    o += '<rect x="1240" y="650" width="160" height="80" fill="#0a0814"/><circle cx="1260" cy="730" r="26" fill="#0a0814" stroke="#2a2548" stroke-width="3"/><circle cx="1380" cy="730" r="26" fill="#0a0814" stroke="#2a2548" stroke-width="3"/>';
+  } else if (m === "forest"){
+    o += '<rect x="0" y="740" width="1600" height="160" fill="#050a07"/>';
+    for (i = 0; i < 13; i++){ x = i * 130 + R() * 60; var fh = 260 + R() * 220; o += '<rect x="' + x + '" y="' + (740 - fh) + '" width="' + (26 + R() * 18) + '" height="' + fh + '" fill="#040806"/><ellipse cx="' + (x + 20) + '" cy="' + (740 - fh) + '" rx="' + (70 + R() * 30) + '" ry="' + (60 + R() * 20) + '" fill="#06100a"/>'; }
+    o += cWisps(R, 14, 420, 740, 100, 1500);
+  } else if (m === "heroHill"){
+    o += '<path d="M0 900 L0 760 Q300 700 620 730 Q900 760 1200 740 L1600 760 L1600 900 Z" fill="#06050c"/>' +
+      '<path d="M1180 760 L1210 300 L1330 300 L1360 760 Z" fill="#0b0816"/><path d="M1200 300 L1270 140 L1340 300 Z" fill="#0a0713"/><rect class="fl" x="1252" y="360" width="36" height="64" fill="#ff4a3a"/><circle cx="1270" cy="380" r="200" fill="url(#hg)" class="fl"/>';
+  }
+  return o;
+}
+function artSvg(sp){
+  var R = cRng(sp.seed || 7), pal = sp.pal || ["#070611", "#241838", "#0d0a18", "#07060d"], gl = sp.glow || "#7ac8ff", ws = sp.wisp || gl, o = [], i;
+  o.push('<svg class="cart" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset="1" stop-color="' + pal[1] + '"/></linearGradient>' +
+    '<radialGradient id="hg"><stop offset="0" stop-color="' + gl + '" stop-opacity=".85"/><stop offset=".45" stop-color="' + gl + '" stop-opacity=".25"/><stop offset="1" stop-color="' + gl + '" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="wg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="' + ws + '" stop-opacity=".7"/><stop offset="1" stop-color="' + ws + '" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient></defs>');
+  o.push('<rect width="1600" height="900" fill="url(#sk)"/>');
+  for (i = 0; i < 70; i++) o.push('<circle class="st" cx="' + (R() * 1600).toFixed(0) + '" cy="' + (R() * 520).toFixed(0) + '" r="' + (0.8 + R() * 1.6).toFixed(1) + '" fill="#fff" style="animation-delay:-' + (R() * 5).toFixed(1) + 's"/>');
+  if (sp.moon) o.push('<circle cx="' + sp.moon[0] + '" cy="' + sp.moon[1] + '" r="' + (sp.moon[2] * 2.6) + '" fill="url(#hg)" opacity=".5"/><circle cx="' + sp.moon[0] + '" cy="' + sp.moon[1] + '" r="' + sp.moon[2] + '" fill="#e9e4d2"/><circle cx="' + (sp.moon[0] - 18) + '" cy="' + (sp.moon[1] - 10) + '" r="' + (sp.moon[2] * 0.18) + '" fill="#cbc4ae"/>');
+  o.push('<path d="' + cHills(sp.hy || 600, 40, 1.1, 2.3) + '" fill="' + pal[2] + '"/><path d="' + cHills((sp.hy || 600) + 90, 34, 3.2, 0.7) + '" fill="' + pal[3] + '"/>');
+  o.push(cMotif(sp.m, R, sp));
+  if (sp.hero) o.push('<g transform="translate(' + (sp.hx || 560) + ' ' + (sp.hyy || 760) + ') scale(' + (sp.hs || 1.15) + ')">' + cHero(sp.hero, sp.hcol || gl) + '</g>');
+  if (sp.m !== "graves" && sp.m !== "crypt" && sp.m !== "demon" && sp.m !== "field" && sp.m !== "kneel" && sp.m !== "forest" && sp.m !== "temple" && sp.m !== "bridge" && sp.m !== "flame" && sp.m !== "dawn" && sp.m !== "tower") o.push(cWisps(R, 6, 400, 760, 100, 1500));
+  o.push('<rect width="1600" height="900" fill="url(#vg)"/></svg>');
+  return o.join("");
+}
+var CINE_INTRO = [
+  {tx:"Há muito tempo, a região de Eldrath era protegida por uma canção antiga: o Canto do Eco.", a:{m:"village", pal:["#050612","#1d2a4a","#0b1020","#070914"], glow:"#7ac8ff", moon:[1180, 190, 70], seed:3}},
+  {tx:"Quando alguém morria, um fragmento da sua voz ficava preso à terra… e descansava em paz.", a:{m:"graves", pal:["#050612","#1a2a52","#0a1022","#070813"], glow:"#9fd6ff", moon:[400, 170, 60], seed:5}},
+  {tx:"Um curandeiro cuidava dos mortos e guardava o Canto. Até perder a pessoa que mais amava.", a:{m:"kneel", pal:["#07060f","#2a1f3a","#0c0a16","#07060d"], glow:"#ffb347", wisp:"#9fd6ff", moon:[1300, 200, 56], seed:9}},
+  {tx:"Ele não aceitou o silêncio. Desceu à cripta e começou a arrancar os ecos dos mortos, em busca de uma única voz.", a:{m:"crypt", pal:["#06040c","#2a1038","#0b0814","#05040a"], glow:"#b05cff", wisp:"#c9a0ff", seed:11}},
+  {tx:"Cada eco roubado o corrompeu um pouco mais, até restar apenas o Necromante Demoníaco.", a:{m:"demon", pal:["#080308","#3a0f1c","#0e060e","#06030a"], glow:"#ff4a4a", wisp:"#ff8a8a", seed:13, hy:660}},
+  {tx:"Sem os ecos, as criaturas ouviram o chamado e enlouqueceram. E agora alguém, longe dali, também está ouvindo.", a:{m:"field", pal:["#060812","#1d2840","#0b1018","#070b0a"], glow:"#9dff6a", wisp:"#9fd6ff", moon:[800, 230, 90], seed:17}},
+  {title:true, tx:"CRIPTA DOS ECOS", a:{m:"crypt", pal:["#04030a","#1d0e30","#0a0712","#04030a"], glow:"#7ac8ff", wisp:"#9fd6ff", seed:21, hy:700}}
+];
+var CINE_CLASS = {
+  guerreiro: [
+    {tx:"Você jurou proteger a vila dos Campos Verdes, e por anos nenhuma ameaça passou pelo seu escudo.", a:{m:"village", hero:"guerreiro", hx:300, hs:1.1, pal:["#0a0a18","#4a3a52","#0d0c1a","#08070f"], glow:"#e8bb5a", moon:[1250, 210, 54], seed:31}},
+    {tx:"Até a noite em que um companheiro seguiu a voz da cripta e nunca voltou. Você vai trazer o silêncio de volta.", a:{m:"heroHill", hero:"guerreiro", hx:520, hcol:"#e8bb5a", pal:["#0a0610","#4a1a28","#0d0912","#07050b"], glow:"#ff4a3a", wisp:"#ffb0a0", seed:32}}
+  ],
+  mago: [
+    {tx:"Nas torres de estudo, você passou a vida decifrando as notas do Canto do Eco.", a:{m:"tower", hero:"mago", hx:420, hs:1.0, pal:["#06081a","#1f2a5a","#0a1024","#070914"], glow:"#8fd0ff", moon:[300, 200, 60], seed:41}},
+    {tx:"Se o Canto for roubado por completo, nenhum morto voltará a descansar. Só você sabe como impedir isso.", a:{m:"heroHill", hero:"mago", hx:520, hcol:"#8fd0ff", pal:["#060816","#3a1a48","#0b0a18","#07060d"], glow:"#ff4a6a", wisp:"#8fd0ff", seed:42}}
+  ],
+  arqueiro: [
+    {tx:"Você guiava caravanas pelas estradas de Eldrath, e cada trilha da floresta era sua conhecida.", a:{m:"road", hero:"arqueiro", hx:520, hs:1.1, pal:["#080a16","#3a3a4a","#0b0f14","#06080a"], glow:"#c9d6a0", moon:[1200, 190, 54], seed:51}},
+    {tx:"Então as caravanas passaram a desaparecer. Você viu o que restou delas, e jurou descobrir quem estava por trás.", a:{m:"heroHill", hero:"arqueiro", hx:520, hcol:"#c9d6a0", pal:["#080a12","#40202a","#0c0d12","#06060a"], glow:"#ff5a3a", wisp:"#c9d6a0", seed:52}}
+  ],
+  sanguinario: [
+    {tx:"Você já foi um guerreiro respeitado. Depois, as vozes dos mortos começaram a gritar na sua cabeça.", a:{m:"graves", hero:"sanguinario", hx:800, hyy:700, hs:1.25, pal:["#0c0408","#4a1018","#14080c","#0a0408"], glow:"#ff3b3b", wisp:"#ff8a8a", seed:61}},
+    {tx:"A fúria é o único jeito de calá-las. E só uma voz as comanda: a que vem da cripta.", a:{m:"heroHill", hero:"sanguinario", hx:520, hcol:"#ff3b3b", pal:["#0c0306","#5a1018","#12060a","#080306"], glow:"#ff2a2a", wisp:"#ff8a8a", seed:62}}
+  ],
+  necro: [
+    {tx:"Você aprendeu a mesma arte do Necromante Demoníaco, mas seus servos de osso o acompanham por vontade própria.", a:{m:"graves", hero:"necro", hx:800, hyy:700, hs:1.2, pal:["#05060e","#1a2a4a","#0a1020","#070810"], glow:"#9fc4ff", wisp:"#bfe0ff", moon:[1300, 180, 58], seed:71}},
+    {tx:"Você veio porque entende o que ele traiu. Ninguém tem o direito de acorrentar um eco.", a:{m:"heroHill", hero:"necro", hx:520, hcol:"#9fc4ff", pal:["#060812","#2a1038","#0b0a16","#07060d"], glow:"#b05cff", wisp:"#bfe0ff", seed:72}}
+  ],
+  metamorfo: [
+    {tx:"A floresta de Eldrath lhe ensinou a tomar a forma do lobo, do urso e do que existe antes dos nomes.", a:{m:"forest", hero:"metamorfo", hx:800, hyy:745, hs:1.2, pal:["#040a08","#17382a","#06100c","#040806"], glow:"#7ec27a", wisp:"#b6ff9a", moon:[1250, 170, 50], seed:81}},
+    {tx:"Agora os bosques murcham e os animais uivam sem parar. Você vai à fonte do chamado, na cripta, para acalmá-los.", a:{m:"heroHill", hero:"metamorfo", hx:520, hcol:"#7ec27a", pal:["#050a08","#3a1a2a","#080f0c","#050806"], glow:"#ff5a4a", wisp:"#b6ff9a", seed:82}}
+  ]
+};
+var CINE_END = [
+  {tx:"O Templo do Eco: a estátua só respondia a quem soubesse ouvir. O Rei Goblin guardava a primeira nota do Canto, e foi corrompido ao ouvir o chamado.", a:{m:"temple", pal:["#050612","#1d2a4a","#0b1020","#070914"], glow:"#7ac8ff", moon:[1300, 180, 50], seed:101}},
+  {tx:"O cemitério além do rio: a ponte era a antiga passagem dos guardiões. O Cavaleiro Ossudo, um deles, foi dominado para vigiá-la.", a:{m:"bridge", pal:["#050813","#1a2a44","#0a1020","#070914"], glow:"#9fd6ff", moon:[400, 170, 58], seed:103}},
+  {tx:"As runas do santuário eram as notas do Canto. O Ogro das Cinzas fora preso ali, e só a sua queda libertou a última nota.", a:{m:"ogre", pal:["#0c0504","#3a1408","#140806","#0a0504"], glow:"#ff8a3a", wisp:"#ffb070", seed:105}},
+  {tx:"A cripta estava escura porque o Necromante apagou a luz que sustentava os ecos. A chama azul que você levou era o último eco de esperança.", a:{m:"flame", pal:["#020208","#0a1428","#06060e","#030308"], glow:"#6ac8ff", wisp:"#bfe9ff", seed:107}},
+  {tx:"O Necromante só tinha poder porque usava os mortos como escudo. Cada criatura que você derrotou foi um eco que finalmente descansou.", a:{m:"demon", pal:["#080308","#3a0f1c","#0e060e","#06030a"], glow:"#9fd6ff", wisp:"#bfe9ff", seed:109, hy:660}},
+  {tx:"No fim, a voz que ele buscava era a mesma que chamava você. Ao cair, ele a soltou. Você a ouviu uma última vez… e depois, o silêncio.", a:{m:"dawn", pal:["#10091a","#8a4a3a","#1a0f1a","#0a0710"], glow:"#ffb36a", wisp:"#ffe6b0", seed:111, hy:640}}
+];
+var CINE_END_CLASS = {
+  guerreiro:"Seu companheiro descansou, e a vila dormiu em paz. O juramento foi cumprido.",
+  mago:"O Canto está inteiro outra vez. Você o registrou em seus livros, para que nunca mais se perca.",
+  arqueiro:"As trilhas de Eldrath voltaram a ser seguras. As caravanas voltaram a passar.",
+  sanguinario:"As vozes se calaram. Pela primeira vez em muito tempo, havia silêncio, e você pôde respirar.",
+  necro:"Os ecos libertados agradeceram. Seus servos de osso se curvaram, em respeito.",
+  metamorfo:"A floresta voltou a respirar. Os animais se calaram, e o vento voltou a ser só vento."
+};
+var CINE_END_COL = {guerreiro:"#e8bb5a", mago:"#8fd0ff", arqueiro:"#c9d6a0", sanguinario:"#ff3b3b", necro:"#9fc4ff", metamorfo:"#7ec27a"};
+/*CINE-ART-END*/
+
+  /* ---------- histórias e cinemáticas ---------- */
+  var CINE = {on:false, list:[], i:0, done:null, full:"", n:0, tm:null, adv:null, typing:false};
+  var SKIP_KEY = "cripta_skip_story";
+  function cineSkipPref(){ try { return localStorage.getItem(SKIP_KEY) === "1"; } catch (er) { return false; } }
+  function cineSkipLabel(){ var b = $("mmSkip"); if (b) b.textContent = "Histórias: " + (cineSkipPref() ? "puladas" : "ligadas"); }
+  function cineClear(){ clearInterval(CINE.tm); clearTimeout(CINE.adv); CINE.tm = null; CINE.adv = null; }
+  function cinePlay(list, done){
+    if (!list || !list.length || cineSkipPref()){ if (done) done(); return; }
+    var el = $("cine");
+    CINE.on = true; CINE.list = list; CINE.i = -1; CINE.done = done || null;
+    el.classList.remove("fly"); el.hidden = false; $("cineStage").innerHTML = ""; $("cineHint").hidden = false;
+    cineNext();
+  }
+  function cineNext(){
+    cineClear(); CINE.i++;
+    if (CINE.i >= CINE.list.length){ cineEnd(); return; }
+    var sc = CINE.list[CINE.i], st = $("cineStage"), tx = $("cineTx"), d = document.createElement("div");
+    var olds = [].slice.call(st.querySelectorAll(".cscene"));
+    d.className = "cscene"; d.innerHTML = artSvg(sc.a); st.appendChild(d);
+    void d.offsetWidth; d.classList.add("on");
+    olds.forEach(function(o){ o.classList.remove("on"); setTimeout(function(){ if (o.parentNode) o.parentNode.removeChild(o); }, 1100); });
+    tx.className = sc.title ? "ti" : ""; tx.textContent = ""; CINE.full = sc.tx; CINE.n = 0; CINE.typing = true;
+    CINE.tm = setInterval(function(){
+      CINE.n++; tx.textContent = CINE.full.slice(0, CINE.n);
+      if (CINE.n >= CINE.full.length) cineTypedDone();
+    }, sc.title ? 90 : 30);
+  }
+  function cineTypedDone(){
+    clearInterval(CINE.tm); CINE.tm = null; CINE.typing = false; $("cineTx").textContent = CINE.full;
+    CINE.adv = setTimeout(cineNext, 2200 + CINE.full.length * 14);
+  }
+  function cineClick(){ if (!CINE.on || (S && S.fly)) return; if (CINE.typing) cineTypedDone(); else cineNext(); }
+  function cineEnd(){
+    cineClear(); CINE.on = false; $("cine").hidden = true; $("cineStage").innerHTML = ""; $("cineTx").textContent = "";
+    var d = CINE.done; CINE.done = null; if (d) d();
+  }
+  function cineSkipNow(){ if (!CINE.on) return; if (S && S.fly) flyEnd(true); else cineEnd(); }
+  function cr1(a, b, c, d, s){ var s2 = s * s, s3 = s2 * s; return 0.5 * ((2 * b) + (-a + c) * s + (2 * a - 5 * b + 4 * c - d) * s2 + (-a + 3 * b - 3 * c + d) * s3); }
+  function flyPos(f, u){
+    var P = f.pts, n = P.length - 1; u = Math.max(0, Math.min(n, u));
+    var i = Math.min(n - 1, Math.floor(u)), s = u - i, p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, n)];
+    return {x:cr1(p0.x, p1.x, p2.x, p3.x, s), z:cr1(p0.z, p1.z, p2.z, p3.z, s)};
+  }
+  function startFly(){
+    if (cineSkipPref() || !S || !S.p) return;
+    var pts = [], names = [];
+    function add(x, z, nm){ if (x === undefined || z === undefined) return; pts.push({x:x, z:z}); names.push(nm); }
+    if (S.crypt) add(S.crypt.tx, S.crypt.tz, "Trono das Cinzas: a cripta do Necromante");
+    if (S.shrine) add(S.shrine.tx, S.shrine.tz, "Terras Cinzentas: o santuário do Ogro");
+    if (S.grave) add(S.grave.sx, S.grave.sz, "Ruínas Sombrias: o cemitério além do rio");
+    if (S.temple) add(S.temple.sx, S.temple.sz, "Campos Verdes: o Templo do Eco");
+    add(S.p.x, S.p.z, "Sua jornada começa aqui");
+    if (pts.length < 2) return;
+    S.fly = {t:0, pts:pts, names:names, dur:5 * (pts.length - 1) + 3, nm:-1};
+    mode = "fly"; stageEl.classList.add("cinehide");
+    var el = $("cine"); el.classList.add("fly"); el.hidden = false; CINE.on = true;
+    $("cineStage").innerHTML = ""; $("cineHint").hidden = true; $("cineTx").className = ""; $("cineTx").textContent = names[0];
+  }
+  function flyCam(dt){
+    var f = S.fly; if (!f){ followCam(dt); return; }
+    f.t = Math.min(1, f.t + dt / f.dur);
+    var n = f.pts.length - 1, e = f.t * f.t * (3 - 2 * f.t), u = e * n;
+    var c = flyPos(f, u), a = flyPos(f, u - 0.06), b = flyPos(f, u + 0.06), dx = b.x - a.x, dz = b.z - a.z, dl = Math.hypot(dx, dz) || 1;
+    dx /= dl; dz /= dl;
+    var cx = c.x - dx * 9, cz = c.z - dz * 9, cy = Math.max(hAt(cx, cz) + 4, hAt(c.x, c.z) + 11), lx = c.x + dx * 12, lz = c.z + dz * 12, ly = hAt(lx, lz) + 1.5;
+    var bl = smooth01(0.86, 1, f.t);
+    if (bl > 0){
+      var p = S.p, yaw = p.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -Math.cos(yaw), rz = Math.sin(yaw), pit = S.pitch, D = 3.5, pivotY = p.y + 1.55;
+      var gx = p.x - fx * D * Math.cos(pit) + rx * 0.95, gz = p.z - fz * D * Math.cos(pit) + rz * 0.95, gy = clampCamY(gx, gz, pivotY + D * Math.sin(pit) + 0.35);
+      var glx = p.x + fx * 6 + rx * 0.95, gly = pivotY + 0.2, glz = p.z + fz * 6 + rz * 0.95;
+      cx += (gx - cx) * bl; cy += (gy - cy) * bl; cz += (gz - cz) * bl; lx += (glx - lx) * bl; ly += (gly - ly) * bl; lz += (glz - lz) * bl;
+    }
+    camPos.set(cx, cy, cz); camLook.set(lx, ly, lz); camera.position.copy(camPos); camera.lookAt(camLook); camInit = true;
+    var seg = Math.min(f.names.length - 1, Math.round(u));
+    if (seg !== f.nm){ f.nm = seg; $("cineTx").textContent = f.names[seg]; }
+    if (f.t >= 1) flyEnd(false);
+  }
+  function flyEnd(skipped){
+    if (!S || !S.fly) return;
+    S.fly = null; stageEl.classList.remove("cinehide");
+    var el = $("cine"); el.classList.remove("fly"); el.hidden = true; $("cineTx").textContent = ""; CINE.on = false;
+    mode = "explore"; if (skipped) camInit = false; render();
+  }
+  function classStory(key){
+    if (CINE.on) return;
+    cinePlay(CINE_CLASS[key] || [], function(){ newGame(key); startFly(); });
+  }
+  function endStory(){
+    var k = S.cls, col = CINE_END_COL[k] || "#ffe08a";
+    return CINE_END.concat([{tx:CINE_END_CLASS[k] || "Os mortos descansam em paz.", a:{m:"dawn", hero:k, hx:520, hcol:col, pal:["#10091a","#8a4a3a","#1a0f1a","#0a0710"], glow:"#ffb36a", wisp:"#ffe6b0", seed:115, hy:640}}]);
+  }
+  $("cine").addEventListener("click", cineClick);
+  $("cineSkip").addEventListener("click", function(ev){ ev.stopPropagation(); cineSkipNow(); });
+  $("mmSkip").addEventListener("click", function(){ try { localStorage.setItem(SKIP_KEY, cineSkipPref() ? "0" : "1"); } catch (er) {} cineSkipLabel(); });
+  cineSkipLabel();
+
   (function(){
     try {
       var o = JSON.parse(localStorage.getItem(OPT_KEY) || "null");
@@ -5915,7 +6839,7 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
       });
     });
     volApply();
-    $("mmNew").addEventListener("click", function(){ mmShow(false); });
+    $("mmNew").addEventListener("click", function(){ cinePlay(CINE_INTRO, function(){ mmShow(false); }); });
     $("mmCont").addEventListener("click", function(){ if (loadGame()) mmShow(false); else mmRefresh(); });
     $("mmOpt").addEventListener("click", function(){ $("mmMain").hidden = true; $("mmOptBox").hidden = false; });
     $("mmBack").addEventListener("click", function(){ $("mmOptBox").hidden = true; $("mmMain").hidden = false; });
@@ -6067,14 +6991,14 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
     if (mode !== "select"){ if (S && S.selOver){ S.selOver = null; } return; }
     var pt = selPoint(ev), r = selPick(pt.x, pt.y);
     cv.style.cursor = r ? "pointer" : "";
-    if (r !== S.selOver){ S.selOver = r; if (r) rigPlay(r, r.kind === "mago" ? "castFire" : r.kind === "arqueiro" ? "shoot" : "attack"); }
+    if (r !== S.selOver){ S.selOver = r; if (r) rigPlay(r, r.kind === "mago" || r.kind === "necro" ? "castFire" : r.kind === "arqueiro" ? "shoot" : "attack"); }
   });
   cv.addEventListener("click", function(ev){
     if (mode !== "select") return;
     if (selDown && Math.hypot(ev.clientX - selDown.x, ev.clientY - selDown.y) > 8) return;
     var pt = selPoint(ev), r = selPick(pt.x, pt.y);
     cv.style.cursor = "";
-    if (r) newGame(r.kind);
+    if (r) classStory(r.kind);
   });
 
   var cheatBuf = "";
@@ -6154,6 +7078,10 @@ button .t{font-family:var(--font-title); letter-spacing:.04em}
   }
   document.addEventListener("keydown", function(ev){
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (CINE.on){
+      if (ev.key === "Escape") cineSkipNow(); else if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowRight"){ if (S && S.fly) cineSkipNow(); else cineClick(); }
+      ev.preventDefault(); return;
+    }
     if (mmUp) return;
     if (rwShown && (ev.key === "Enter" || ev.key === " " || ev.key === "Escape")){ rwHide(); ev.preventDefault(); return; }
     if (ev.target && ev.target.tagName === "INPUT") return;
